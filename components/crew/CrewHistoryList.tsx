@@ -122,7 +122,7 @@ export default function CrewHistoryList() {
           key={item.crew_member.id}
           style={{
             padding: '1rem',
-            background: 'rgba(255,255,255,0.03)',
+            background: 'rgba(0,0,0,0.03)',
             border: '1px solid var(--border)',
             borderRadius: '0.75rem',
           }}
@@ -159,7 +159,7 @@ export default function CrewHistoryList() {
                 {item.avg_rating > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                     <Star size={10} style={{ color: 'var(--amber)', fill: 'var(--amber)' }} />
-                    <span style={{ fontSize: '0.6875rem', color: 'rgba(255,255,255,0.8)' }}>
+                    <span style={{ fontSize: '0.6875rem', color: 'rgba(0,0,0,0.8)' }}>
                       {item.avg_rating.toFixed(1)}
                     </span>
                   </div>
@@ -178,7 +178,7 @@ export default function CrewHistoryList() {
                 key={idx}
                 style={{
                   padding: '0.5rem 0.75rem',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'rgba(0,0,0,0.03)',
                   borderRadius: '0.5rem',
                   display: 'flex',
                   alignItems: 'center',

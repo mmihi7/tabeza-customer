@@ -95,7 +95,7 @@ export function ReceiptModal({
         className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl"
         style={{
           backgroundColor: 'var(--ink)',
-          border: '1px solid rgba(255,255,255,0.12)',
+          border: '1px solid rgba(0,0,0,0.12)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -137,8 +137,8 @@ export function ReceiptModal({
           <div
             className="rounded-lg p-3 mb-4 text-center"
             style={{
-              backgroundColor: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              backgroundColor: 'rgba(0,0,0,0.04)',
+              border: '1px solid rgba(0,0,0,0.08)',
             }}
           >
             <p className="text-xs" style={{ color: 'var(--muted)' }}>
@@ -154,14 +154,14 @@ export function ReceiptModal({
             <div className="mb-4">
               <p
                 className="text-xs font-semibold uppercase tracking-wide mb-2"
-                style={{ color: 'rgba(255,255,255,0.35)' }}
+                style={{ color: 'rgba(0,0,0,0.35)' }}
               >
                 Orders
               </p>
               <div
                 className="rounded-lg overflow-hidden"
                 style={{
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(0,0,0,0.08)',
                 }}
               >
                 {confirmedOrders.map((item, i) => {
@@ -180,7 +180,7 @@ export function ReceiptModal({
                       style={{
                         borderBottom:
                           i < confirmedOrders.length - 1
-                            ? '1px solid rgba(255,255,255,0.06)'
+                            ? '1px solid rgba(0,0,0,0.06)'
                             : undefined,
                       }}
                     >
@@ -211,8 +211,8 @@ export function ReceiptModal({
           <div
             className="rounded-lg p-3 mb-5"
             style={{
-              backgroundColor: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              backgroundColor: 'rgba(0,0,0,0.04)',
+              border: '1px solid rgba(0,0,0,0.08)',
             }}
           >
             <div className="flex items-center justify-between mb-1">
@@ -232,7 +232,7 @@ export function ReceiptModal({
               </span>
             </div>
             {payment.mpesa_receipt_number && (
-              <div className="mt-2 pt-2 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
+              <div className="mt-2 pt-2 border-t" style={{ borderColor: 'rgba(0,0,0,0.08)' }}>
                 <p className="text-xs" style={{ color: 'var(--muted)' }}>
                   M-Pesa Ref: {payment.mpesa_receipt_number}
                 </p>
@@ -247,7 +247,7 @@ export function ReceiptModal({
                 <Heart size={14} style={{ color: 'var(--amber)' }} />
                 <p
                   className="text-xs font-semibold uppercase tracking-wide"
-                  style={{ color: 'rgba(255,255,255,0.35)' }}
+                  style={{ color: 'rgba(0,0,0,0.35)' }}
                 >
                   Thank {crewName}
                 </p>
@@ -279,7 +279,7 @@ export function ReceiptModal({
           </div>
 
           {/* Footer */}
-          <p className="text-xs text-center" style={{ color: 'rgba(255,255,255,0.2)' }}>
+          <p className="text-xs text-center" style={{ color: 'rgba(0,0,0,0.2)' }}>
             Thank you for visiting {venueName}
           </p>
         </div>

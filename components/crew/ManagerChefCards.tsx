@@ -84,7 +84,7 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
               flex: 1,
               minWidth: 0,
               border: `1px solid ${filled ? slot.accent + '55' : 'var(--border)'}`,
-              background: filled ? slot.accent + '0D' : 'rgba(255,255,255,0.02)',
+              background: filled ? slot.accent + '0D' : 'rgba(0,0,0,0.02)',
               borderRadius: '0.5rem',
               padding: '0.875rem 0.625rem',
               display: 'flex',
@@ -131,7 +131,7 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
             <div style={{ width: '100%', minWidth: 0, textAlign: 'center' }}>
               <p
                 style={{
-                  fontFamily: "'Lato', sans-serif",
+                  fontFamily: "'Montserrat', sans-serif",
                   fontSize: '0.625rem',
                   fontWeight: 700,
                   letterSpacing: '0.08em',
@@ -144,7 +144,7 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
               </p>
               <p
                 style={{
-                  fontFamily: "'Lato', sans-serif",
+                  fontFamily: "'Montserrat', sans-serif",
                   fontSize: '0.8125rem',
                   fontWeight: filled ? 700 : 400,
                   fontStyle: filled ? 'normal' : 'italic',
@@ -165,7 +165,7 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
       {/* Required attribution for the role card icons (Icons8) */}
       <p
         style={{
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '0.625rem',
           color: 'var(--muted)',
           textAlign: 'center',

@@ -24,7 +24,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--ink)' }}>
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'rgba(10,10,12,0.95)', backdropFilter: 'blur(10px)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'rgba(10,10,12,0.95)', backdropFilter: 'blur(10px)', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function LandingPage() {
                 <button
                   onClick={() => router.push('/login')}
                   className="px-5 py-4 sm:px-6 sm:py-3 rounded-lg font-medium flex items-center justify-center gap-2 text-base sm:text-sm"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.08)', color: 'var(--cream)', border: '1px solid rgba(255,255,255,0.16)', minHeight: '48px' }}
+                  style={{ backgroundColor: 'rgba(0,0,0,0.08)', color: 'var(--cream)', border: '1px solid rgba(0,0,0,0.16)', minHeight: '48px' }}
                 >
                   Sign In
                 </button>
@@ -108,9 +108,9 @@ export default function LandingPage() {
             <div className="order-first lg:order-last">
               <div className="relative">
                 <div className="absolute inset-0 rounded-2xl" style={{ backgroundColor: 'var(--amber)', opacity: 0.1, filter: 'blur(40px)' }} />
-                <div className="relative rounded-2xl p-4 sm:p-6 lg:p-8" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <div className="relative rounded-2xl p-4 sm:p-6 lg:p-8" style={{ backgroundColor: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
                   <div className="space-y-2 sm:space-y-3 lg:space-y-4">
-                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(0,0,0,0.04)' }}>
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--amber)' }}>
                         <QrCode size={28} style={{ color: 'var(--ink)' }} />
                       </div>
@@ -119,7 +119,7 @@ export default function LandingPage() {
                         <div className="text-xs" style={{ color: 'var(--muted)' }}>Open your tab instantly</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(0,0,0,0.04)' }}>
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--amber)' }}>
                         <Smartphone size={28} style={{ color: 'var(--ink)' }} />
                       </div>
@@ -128,7 +128,7 @@ export default function LandingPage() {
                         <div className="text-xs" style={{ color: 'var(--muted)' }}>Browse menu & order drinks</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style={{ backgroundColor: 'rgba(0,0,0,0.04)' }}>
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--amber)' }}>
                         <CreditCard size={28} style={{ color: 'var(--ink)' }} />
                       </div>
@@ -180,7 +180,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
+      <section id="features" className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(0,0,0,0.02)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4" style={{ color: 'var(--cream)' }}>
@@ -264,7 +264,7 @@ export default function LandingPage() {
       )}
 
       {/* CTA Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(255,46,0,0.1)' }}>
+      <section className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(255,0,0,0.1)' }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4" style={{ color: 'var(--cream)' }}>
             Ready to transform your night out?
@@ -304,7 +304,7 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(10,10,12,0.98)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+      <footer className="py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(10,10,12,0.98)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
             <div>
@@ -343,7 +343,7 @@ export default function LandingPage() {
               </ul>
             </div>
           </div>
-          <div className="pt-8 text-center text-sm" style={{ color: 'var(--muted-2)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="pt-8 text-center text-sm" style={{ color: 'var(--muted-2)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
             © 2024 Tabeza. All rights reserved. Built with ❤️ in Kenya.
           </div>
         </div>
@@ -396,9 +396,9 @@ function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
         <div
           key={i}
           style={{
-            border: `1px solid ${open === i ? 'rgba(245,158,11,0.4)' : 'rgba(255,255,255,0.08)'}`,
+            border: `1px solid ${open === i ? 'rgba(245,158,11,0.4)' : 'rgba(0,0,0,0.08)'}`,
             borderRadius: '0.75rem',
-            backgroundColor: open === i ? 'rgba(245,158,11,0.05)' : 'rgba(255,255,255,0.02)',
+            backgroundColor: open === i ? 'rgba(245,158,11,0.05)' : 'rgba(0,0,0,0.02)',
             overflow: 'hidden',
             transition: 'border-color 0.15s, background-color 0.15s',
           }}
@@ -450,7 +450,7 @@ function FaqAccordion({ items }: { items: { q: string; a: string }[] }) {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <div className="p-4 sm:p-6 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+    <div className="p-4 sm:p-6 rounded-xl" style={{ backgroundColor: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
       <div className="mb-3 sm:mb-4">{icon}</div>
       <h3 className="text-base sm:text-lg font-semibold mb-2" style={{ color: 'var(--cream)' }}>{title}</h3>
       <p className="text-xs sm:text-sm" style={{ color: 'var(--muted)' }}>{description}</p>
@@ -475,7 +475,7 @@ function StepCard({ step, icon, title, description }: { step: string; icon: Reac
 
 function LoyaltyCard({ tier, color, description, perks }: { tier: string; color: string; description: string; perks: string[] }) {
   return (
-    <div className="p-4 sm:p-6 rounded-xl text-center" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+    <div className="p-4 sm:p-6 rounded-xl text-center" style={{ backgroundColor: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.08)' }}>
       <div
         className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 text-2xl sm:text-3xl font-bold"
         style={{ backgroundColor: color, color: 'var(--ink)' }}

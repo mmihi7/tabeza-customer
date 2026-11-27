@@ -128,7 +128,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
       {/* Heading — Requirements: 4.1 */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '2rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -142,7 +142,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
       {/* Confirmation message — Requirements: 4.1 */}
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.9375rem',
           color: 'var(--muted)',
           marginBottom: 20,
@@ -155,7 +155,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
       {/* Masked email — Requirements: 4.2 */}
       <p
         style={{
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '1rem',
           color: 'var(--amber)',
           marginBottom: 32,
@@ -180,7 +180,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
           border: '1px solid var(--amber)',
           borderRadius: 8,
           color: 'var(--amber)',
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.9375rem',
           fontWeight: 600,
           cursor: resendLoading || resendSent ? 'not-allowed' : 'pointer',
@@ -198,7 +198,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
         <p
           role="status"
           style={{
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '0.875rem',
             color: 'var(--amber)',
             marginTop: 12,
@@ -211,7 +211,7 @@ export default function StepVerify({ email, onVerified }: StepVerifyProps) {
       {/* Waiting hint */}
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.8125rem',
           color: 'var(--muted)',
           marginTop: 32,

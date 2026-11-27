@@ -1,37 +1,73 @@
-'use client'
+'use client';
 
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react';
 
 export default function PWAUpdateManager() {
-  const [showUpdate, setShowUpdate] = useState(false)
-  const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null)
+  const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
+  const [updating, setUpdating] = useState(false);
 
   useEffect(() => {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        window.location.reload()
-      })
-    }
-  }, [])
+    if (!('serviceWorker' in navigator)) return;
 
-  const updateApp = () => {
-    if (waitingWorker) {
-      waitingWorker.postMessage({ type: 'SKIP_WAITING' })
-    }
-  }
+    let cancelled = false;
+    let registration: ServiceWorkerRegistration | null = null;
+    const onControllerChange = () => window.location.reload();
+    navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
 
-  if (!showUpdate) return null
+    const inspectRegistration = (reg: ServiceWorkerRegistration) => {
+      registration = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) setWaitingWorker(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            setWaitingWorker(reg.waiting ?? installing);
+          }
+        });
+      });
+    };
+
+    void (async () => {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration('/') ??
+          await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        if (cancelled) return;
+        inspectRegistration(reg);
+        await reg.update();
+        if (reg.waiting && navigator.serviceWorker.controller) setWaitingWorker(reg.waiting);
+      } catch (error) {
+        console.warn('[PWA] Update check failed:', error);
+      }
+    })();
+
+    const interval = window.setInterval(() => {
+      if (registration) void registration.update().catch((error) => console.warn('[PWA] Update check failed:', error));
+    }, 6 * 60 * 60 * 1000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+      navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
+    };
+  }, []);
+
+  const applyUpdate = () => {
+    if (!waitingWorker) return;
+    setUpdating(true);
+    waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    window.setTimeout(() => window.location.reload(), 2000);
+  };
+
+  if (!waitingWorker) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 bg-blue-500 text-white p-4 rounded-lg shadow-lg max-w-sm">
-      <h4 className="font-semibold mb-2">Update Available</h4>
-      <p className="text-sm mb-3">A new version of the app is available.</p>
-      <button
-        onClick={updateApp}
-        className="bg-white text-blue-500 px-4 py-2 rounded font-medium text-sm"
-      >
-        Update Now
+    <div className="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl p-4 shadow-xl" style={{ background: '#F5F5F5', border: '1px solid rgba(0,0,0,0.15)' }}>
+      <h4 className="mb-1 text-sm font-semibold" style={{ color: '#1a1a1a' }}>Tabeza update ready</h4>
+      <p className="mb-3 text-xs" style={{ color: '#6B6B6B' }}>Update the app now for the latest version.</p>
+      <button type="button" onClick={applyUpdate} disabled={updating} className="rounded-lg px-3 py-2 text-sm font-semibold" style={{ background: '#FF0000', color: '#fff' }}>
+        {updating ? 'Updating…' : 'Update now'}
       </button>
     </div>
-  )
+  );
 }

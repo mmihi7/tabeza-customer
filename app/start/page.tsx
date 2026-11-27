@@ -911,7 +911,7 @@ function ConsentContent() {
   // Loading state
   if (loading || redirecting) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#FF2E00] to-[#CC2500] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#FF0000] to-[#CC0000] flex items-center justify-center p-4">
         <div className="text-center text-white">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
           <p className="text-lg font-medium">
@@ -932,7 +932,7 @@ function ConsentContent() {
           onClick={() => { stopScanner(); setIsScannerMode(false); }}
           style={{
             position: 'absolute', top: 16, right: 16, zIndex: 10,
-            padding: 8, background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(4px)',
+            padding: 8, background: 'rgba(0,0,0,0.15)', backdropFilter: 'blur(4px)',
             borderRadius: '50%', border: 'none', cursor: 'pointer', color: '#fff',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
@@ -964,14 +964,14 @@ function ConsentContent() {
             </div>
           </div>
 
-          <p style={{ position: 'absolute', bottom: 20, left: 0, right: 0, textAlign: 'center', color: '#fff', fontFamily: "'Lato', sans-serif", fontSize: '0.9rem', opacity: 0.85 }}>
+          <p style={{ position: 'absolute', bottom: 20, left: 0, right: 0, textAlign: 'center', color: '#fff', fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem', opacity: 0.85 }}>
             Point camera at QR code
           </p>
         </div>
 
         {/* Code entry below viewfinder — no page navigation needed */}
         <div style={{ background: 'var(--ink)', padding: '1.25rem 1.25rem 2rem', borderTop: '1px solid var(--border)' }}>
-          <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.625rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.625rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             or enter code manually
           </p>
           <form
@@ -1001,7 +1001,7 @@ function ConsentContent() {
                 border: '1.5px solid var(--amber-border)',
                 borderRadius: '0.5rem',
                 color: 'var(--cream)',
-                fontFamily: "'Lato', sans-serif",
+                fontFamily: "'Montserrat', sans-serif",
                 fontSize: '0.9375rem',
                 outline: 'none',
                 caretColor: 'var(--amber)',
@@ -1017,7 +1017,7 @@ function ConsentContent() {
                 color: 'var(--ink)',
                 border: 'none',
                 borderRadius: '0.5rem',
-                fontFamily: "'Lato', sans-serif",
+                fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 700,
                 fontSize: '0.9375rem',
                 cursor: 'pointer',
@@ -1035,7 +1035,7 @@ function ConsentContent() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#FF2E00] to-[#CC2500] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#FF0000] to-[#CC0000] flex items-center justify-center p-4">
         <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8">
           <div className="text-center mb-6">
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -1050,7 +1050,7 @@ function ConsentContent() {
               sessionStorage.clear();
               router.replace('/');
             }}
-            className="w-full bg-[#FF2E00] text-white py-3 rounded-xl font-semibold hover:bg-[#FF2E00] transition"
+            className="w-full bg-[#FF0000] text-white py-3 rounded-xl font-semibold hover:bg-[#FF0000] transition"
           >
             Go Back Home
           </button>
@@ -1066,14 +1066,14 @@ function ConsentContent() {
   // Bar closed state - show slide-in instead of consent form
   if (showBarClosed && !loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#FF2E00] to-[#CC2500] flex items-center justify-center p-4 relative">
+      <div className="min-h-screen bg-gradient-to-br from-[#FF0000] to-[#CC0000] flex items-center justify-center p-4 relative">
         {/* Back arrow button */}
         <button
           onClick={() => {
             sessionStorage.clear();
             router.replace('/');
           }}
-          className="absolute top-4 left-4 p-3 bg-[#FF2E00]/80 backdrop-blur-sm rounded-full text-white hover:bg-[#CC2500]/90 transition z-10 shadow-lg border-2 border-white/30"
+          className="absolute top-4 left-4 p-3 bg-[#FF0000]/80 backdrop-blur-sm rounded-full text-white hover:bg-[#CC0000]/90 transition z-10 shadow-lg border-2 border-white/30"
           title="Go Back"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1131,7 +1131,7 @@ function ConsentContent() {
           <button
             onClick={() => router.push('/settings')}
             className="absolute top-4 right-4 z-10 p-2.5 rounded-full backdrop-blur-sm transition-colors"
-            style={{ backgroundColor: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)' }}
+            style={{ backgroundColor: 'rgba(0,0,0,0.2)', border: '1px solid rgba(0,0,0,0.3)' }}
             title="Settings"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1241,7 +1241,7 @@ function ConsentContent() {
 export default function ConsentPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-[#FF2E00] to-[#CC2500] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#FF0000] to-[#CC0000] flex items-center justify-center p-4">
         <div className="text-center text-white">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
           <p>Loading...</p>

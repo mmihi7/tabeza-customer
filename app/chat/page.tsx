@@ -152,7 +152,7 @@ export default function ChatPage() {
           <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-[75%] rounded-2xl px-4 py-3 ${
               msg.sender === 'user' 
-                ? 'bg-[#FF2E00] text-white rounded-br-sm' 
+                ? 'bg-[#FF0000] text-white rounded-br-sm' 
                 : 'bg-white shadow-sm rounded-bl-sm'
             }`}>
               <p className={msg.sender === 'user' ? 'text-white' : 'text-gray-800'}>{msg.text}</p>

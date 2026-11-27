@@ -60,7 +60,7 @@ export default function StepProfile({
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: '0.75rem',
     fontWeight: 700,
     color: 'var(--cream)',
@@ -76,7 +76,7 @@ export default function StepProfile({
     border: '1px solid var(--amber-border)',
     borderRadius: 8,
     color: 'var(--cream)',
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: '1rem',
     outline: 'none',
     transition: 'border-color 0.15s',
@@ -88,7 +88,7 @@ export default function StepProfile({
       {/* Heading */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '2rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -100,7 +100,7 @@ export default function StepProfile({
       </h1>
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.875rem',
           color: 'var(--muted)',
           textAlign: 'center',
@@ -152,7 +152,7 @@ export default function StepProfile({
               <AlertCircle size={14} style={{ color: 'var(--danger)', flexShrink: 0 }} />
               <span
                 style={{
-                  fontFamily: 'Lato, sans-serif',
+                  fontFamily: 'Montserrat, sans-serif',
                   fontSize: '0.8rem',
                   color: 'var(--danger)',
                 }}
@@ -199,7 +199,7 @@ export default function StepProfile({
           />
           <p
             style={{
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.75rem',
               color: 'var(--muted)',
               marginTop: 4,
@@ -217,7 +217,7 @@ export default function StepProfile({
             padding: '14px',
             background: 'var(--amber)',
             color: 'var(--ink)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '1rem',
             fontWeight: 700,
             border: 'none',
@@ -240,7 +240,7 @@ export default function StepProfile({
             padding: '12px',
             background: 'transparent',
             color: 'var(--muted)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '0.875rem',
             fontWeight: 400,
             border: '1px solid var(--border)',

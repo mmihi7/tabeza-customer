@@ -10,27 +10,27 @@ module.exports = {
       colors: {
         // ── Loyalty Centre design tokens ──────────────────────────────────
         ink: {
-          DEFAULT: '#0C0907',
-          2: '#131009',
-          3: '#1A1410',
+          DEFAULT: '#FFFFFF',
+          2: '#F5F5F5',
+          3: '#F0F0F0',
         },
         cream: {
-          DEFAULT: '#F0E8D8',
-          2: '#C8B898',
+          DEFAULT: '#000000',
+          2: '#4A4A4A',
         },
         amber: {
-          DEFAULT: '#FF2E00',
-          soft: '#FF5631',
-          pale: 'rgba(255,46,0,0.08)',
+          DEFAULT: '#FF0000',
+          soft: '#CC0000',
+          pale: 'rgba(255,0,0,0.08)',
         },
         muted: {
-          DEFAULT: '#7A6A54',
-          2: '#5A4A38',
+          DEFAULT: '#6B6B6B',
+          2: '#9A9A9A',
         },
         tier: {
-          bronze: '#CD7F32',
-          silver: '#A8B8C8',
-          gold:   '#E8C840',
+          bronze: '#A05A1E',
+          silver: '#6E7E8E',
+          gold:   '#B8961A',
         },
         // Keep orange scale for the sticky header gradient
         orange: {
@@ -40,16 +40,16 @@ module.exports = {
           300: '#fdba74',
           400: '#fb923c',
           500: '#f97316',
-          600: '#FF2E00',
+          600: '#FF0000',
           700: '#c2410c',
           800: '#9a3412',
           900: '#7c2d12',
         },
       },
       fontFamily: {
-        serif:   ['Cormorant Garamond', 'Georgia', 'serif'],
-        mono:    ['DM Mono', 'Courier New', 'monospace'],
-        sans:    ['Lato', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        serif:   ['Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        mono:    ['Montserrat', 'Arial', 'sans-serif'],
+        sans:    ['Montserrat', 'Arial', 'Helvetica', 'sans-serif'],
       },
       animation: {
         'fade-in':    'fadeIn 0.35s ease forwards',

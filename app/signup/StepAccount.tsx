@@ -103,7 +103,7 @@ export default function StepAccount({
       {/* Heading */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '2rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -115,7 +115,7 @@ export default function StepAccount({
       </h1>
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.875rem',
           color: 'var(--muted)',
           textAlign: 'center',
@@ -133,7 +133,7 @@ export default function StepAccount({
             htmlFor="signup-email"
             style={{
               display: 'block',
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.75rem',
               fontWeight: 700,
               color: 'var(--cream)',
@@ -174,7 +174,7 @@ export default function StepAccount({
                 border: '1px solid var(--amber-border)',
                 borderRadius: 8,
                 color: 'var(--cream)',
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '1rem',
                 outline: 'none',
                 transition: 'border-color 0.15s',
@@ -191,7 +191,7 @@ export default function StepAccount({
             htmlFor="signup-password"
             style={{
               display: 'block',
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.75rem',
               fontWeight: 700,
               color: 'var(--cream)',
@@ -232,7 +232,7 @@ export default function StepAccount({
                 border: '1px solid var(--amber-border)',
                 borderRadius: 8,
                 color: 'var(--cream)',
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '1rem',
                 outline: 'none',
                 transition: 'border-color 0.15s',
@@ -264,7 +264,7 @@ export default function StepAccount({
           </div>
           <p
             style={{
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.75rem',
               color: 'var(--muted)',
               marginTop: 4,
@@ -292,7 +292,7 @@ export default function StepAccount({
             <AlertCircle size={16} style={{ color: 'var(--danger)', flexShrink: 0, marginTop: 1 }} />
             <span
               style={{
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '0.875rem',
                 color: 'var(--danger)',
                 lineHeight: 1.4,
@@ -324,7 +324,7 @@ export default function StepAccount({
             padding: '14px',
             background: loading ? 'var(--amber-border)' : 'var(--amber)',
             color: 'var(--ink)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '1rem',
             fontWeight: 700,
             border: 'none',
@@ -350,7 +350,7 @@ export default function StepAccount({
         <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
         <span
           style={{
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: "'Montserrat', sans-serif",
             fontSize: '0.7rem',
             color: 'var(--muted)',
             letterSpacing: '0.08em',
@@ -371,7 +371,7 @@ export default function StepAccount({
       {/* Sign-in link */}
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.875rem',
           color: 'var(--muted)',
           textAlign: 'center',

@@ -55,7 +55,7 @@ export default function StepTabOpen({
 
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontFamily: "'Montserrat', Georgia, serif",
           fontSize: '1.75rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -64,7 +64,7 @@ export default function StepTabOpen({
       >
         Tab is open
       </h1>
-      <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.875rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
         {venueName} &middot; {venueMeta}
       </p>
 
@@ -72,7 +72,7 @@ export default function StepTabOpen({
       <div
         style={{
           width: '100%',
-          background: 'rgba(255,255,255,0.04)',
+          background: 'rgba(0,0,0,0.04)',
           border: '1px solid var(--border)',
           borderRadius: '0.75rem',
           padding: '1rem',
@@ -91,8 +91,8 @@ export default function StepTabOpen({
             key={label}
             style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.625rem' }}
           >
-            <span style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)' }}>{label}</span>
-            <span style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.8125rem', fontWeight: 500, color: color ?? 'var(--cream)' }}>{value}</span>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)' }}>{label}</span>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', fontWeight: 500, color: color ?? 'var(--cream)' }}>{value}</span>
           </div>
         ))}
       </div>
@@ -104,7 +104,7 @@ export default function StepTabOpen({
         style={{
           background: 'var(--amber)',
           color: 'var(--ink)',
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontWeight: 700,
           fontSize: '1rem',
           border: 'none',

@@ -74,7 +74,7 @@ export default function CrewTipButton({ onTip, crewName, presetAmounts = DEFAULT
   return (
     <div style={{
       padding: '1rem',
-      background: 'rgba(255,255,255,0.03)',
+      background: 'rgba(0,0,0,0.03)',
       border: '1px solid var(--border)',
       borderRadius: '0.75rem',
     }}>
@@ -99,9 +99,9 @@ export default function CrewTipButton({ onTip, crewName, presetAmounts = DEFAULT
               borderRadius: '0.5rem',
               fontSize: '0.8125rem',
               fontWeight: 600,
-              background: selectedAmount === amount ? 'var(--amber)' : 'rgba(255,255,255,0.07)',
+              background: selectedAmount === amount ? 'var(--amber)' : 'rgba(0,0,0,0.07)',
               border: selectedAmount === amount ? 'none' : '1px solid var(--border)',
-              color: selectedAmount === amount ? '#1a1a2e' : 'var(--cream)',
+              color: selectedAmount === amount ? '#000000' : 'var(--cream)',
               cursor: processing ? 'not-allowed' : 'pointer',
               opacity: processing ? 0.6 : 1,
               display: 'flex',
@@ -150,7 +150,7 @@ export default function CrewTipButton({ onTip, crewName, presetAmounts = DEFAULT
               padding: '0.625rem',
               borderRadius: '0.5rem',
               fontSize: '0.8125rem',
-              background: 'rgba(255,255,255,0.05)',
+              background: 'rgba(0,0,0,0.05)',
               border: '1px solid var(--border)',
               color: 'var(--cream)',
               outline: 'none',
@@ -166,7 +166,7 @@ export default function CrewTipButton({ onTip, crewName, presetAmounts = DEFAULT
               fontWeight: 600,
               background: 'var(--amber)',
               border: 'none',
-              color: '#1a1a2e',
+              color: '#000000',
               cursor: processing || !customAmount ? 'not-allowed' : 'pointer',
               opacity: processing || !customAmount ? 0.6 : 1,
             }}

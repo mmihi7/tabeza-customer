@@ -75,10 +75,10 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
 
   return (
     <div style={{ width: '100%' }}>
-      {/* Heading — Requirements: 11.5 Cormorant Garamond */}
+      {/* Heading — Requirements: 11.5 Montserrat */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '2rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -90,7 +90,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
       </h1>
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.875rem',
           color: 'var(--muted)',
           textAlign: 'center',
@@ -113,7 +113,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
           >
             <p
               style={{
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '0.875rem',
                 fontWeight: 700,
                 color: 'var(--cream)',
@@ -124,7 +124,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
             </p>
             <p
               style={{
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '0.8125rem',
                 color: 'var(--muted)',
                 lineHeight: 1.5,
@@ -144,7 +144,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
       {/* Legal links — Requirements: 5.5 */}
       <p
         style={{
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '0.8rem',
           color: 'var(--muted)',
           textAlign: 'center',
@@ -190,7 +190,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
           <AlertCircle size={16} style={{ color: 'var(--danger)', flexShrink: 0, marginTop: 1 }} />
           <span
             style={{
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.8125rem',
               color: 'var(--danger)',
               lineHeight: 1.4,
@@ -211,7 +211,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
           padding: '14px',
           background: loading ? 'var(--amber-soft)' : 'var(--amber)',
           color: 'var(--ink)',
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '1rem',
           fontWeight: 700,
           border: 'none',
@@ -236,7 +236,7 @@ export default function StepConsent({ userId, onDecision }: StepConsentProps) {
             background: 'none',
             border: 'none',
             color: 'var(--muted)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '0.8rem',
             cursor: loading ? 'not-allowed' : 'pointer',
             padding: '4px 8px',

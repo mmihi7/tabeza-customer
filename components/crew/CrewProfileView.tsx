@@ -51,9 +51,9 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
 
   function getBadgeColor(tier: string) {
     switch (tier) {
-      case 'gold': return { bg: 'rgba(255,46,0,0.15)', border: 'rgba(255,46,0,0.3)', color: 'var(--amber)' }
+      case 'gold': return { bg: 'rgba(255,0,0,0.15)', border: 'rgba(255,0,0,0.3)', color: 'var(--amber)' }
       case 'silver': return { bg: 'rgba(192,192,192,0.15)', border: 'rgba(192,192,192,0.3)', color: '#c0c0c0' }
-      default: return { bg: 'rgba(255,255,255,0.07)', border: 'rgba(255,255,255,0.15)', color: 'var(--muted)' }
+      default: return { bg: 'rgba(0,0,0,0.07)', border: 'rgba(0,0,0,0.15)', color: 'var(--muted)' }
     }
   }
 
@@ -171,7 +171,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
               {profile.bio && (
                 <p style={{
                   fontSize: '0.875rem',
-                  color: 'rgba(255,255,255,0.8)',
+                  color: 'rgba(0,0,0,0.8)',
                   textAlign: 'center',
                   marginBottom: '1.5rem',
                   lineHeight: 1.5,
@@ -189,7 +189,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
               }}>
                 <div style={{
                   padding: '0.75rem',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'rgba(0,0,0,0.03)',
                   borderRadius: '0.5rem',
                   textAlign: 'center',
                 }}>
@@ -206,7 +206,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
 
                 <div style={{
                   padding: '0.75rem',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'rgba(0,0,0,0.03)',
                   borderRadius: '0.5rem',
                   textAlign: 'center',
                 }}>
@@ -223,7 +223,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
 
                 <div style={{
                   padding: '0.75rem',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'rgba(0,0,0,0.03)',
                   borderRadius: '0.5rem',
                   textAlign: 'center',
                 }}>
@@ -240,7 +240,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
 
                 <div style={{
                   padding: '0.75rem',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'rgba(0,0,0,0.03)',
                   borderRadius: '0.5rem',
                   textAlign: 'center',
                 }}>
@@ -273,8 +273,8 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
                           fontSize: '0.75rem',
                           padding: '0.25rem 0.5rem',
                           borderRadius: '999px',
-                          background: 'rgba(255,46,0,0.1)',
-                          border: '1px solid rgba(255,46,0,0.2)',
+                          background: 'rgba(255,0,0,0.1)',
+                          border: '1px solid rgba(255,0,0,0.2)',
                           color: 'var(--amber)',
                         }}
                       >
@@ -305,7 +305,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
                         key={idx}
                         style={{
                           padding: '0.75rem',
-                          background: 'rgba(255,255,255,0.03)',
+                          background: 'rgba(0,0,0,0.03)',
                           borderRadius: '0.5rem',
                         }}
                       >
@@ -325,7 +325,7 @@ export default function CrewProfileView({ isOpen, onClose, crewId }: CrewProfile
                           </span>
                         </div>
                         {r.comment && (
-                          <p style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.8)' }}>
+                          <p style={{ fontSize: '0.8125rem', color: 'rgba(0,0,0,0.8)' }}>
                             {r.comment}
                           </p>
                         )}

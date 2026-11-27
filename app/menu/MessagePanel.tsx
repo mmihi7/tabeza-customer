@@ -185,15 +185,15 @@ export default function MessagePanel({ isOpen, onClose, tabId, initialMessages, 
                             </div>
                           )}
                           <p className="text-sm leading-relaxed">{msg.message}</p>
-                          <div className={`flex items-center gap-2 mt-2 ${msg.initiated_by === 'customer' ? 'text-[#CC2500]' : 'text-blue-700'}`}>
+                          <div className={`flex items-center gap-2 mt-2 ${msg.initiated_by === 'customer' ? 'text-[#CC0000]' : 'text-blue-700'}`}>
                             <span className="text-xs font-medium">
                               {formatTime(msg.created_at)}
                             </span>
                             {msg.initiated_by === 'customer' && (
                               <>
                                 <span className="text-xs">•</span>
-                                {msg.status === 'pending' && <Clock size={12} className="text-[#FF2E00]" />}
-                                {msg.status === 'acknowledged' && <CheckCircle size={12} className="text-[#CC2500]" />}
+                                {msg.status === 'pending' && <Clock size={12} className="text-[#FF0000]" />}
+                                {msg.status === 'acknowledged' && <CheckCircle size={12} className="text-[#CC0000]" />}
                                 <span className="text-xs capitalize font-medium">{msg.status}</span>
                               </>
                             )}

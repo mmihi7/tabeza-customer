@@ -38,7 +38,7 @@ export default function StepConfirm({
     >
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontFamily: "'Montserrat', Georgia, serif",
           fontSize: '1.75rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -78,10 +78,10 @@ export default function StepConfirm({
           </svg>
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ fontFamily: "'Lato', sans-serif", fontWeight: 700, fontSize: '0.9375rem', color: 'var(--cream)', marginBottom: '0.125rem' }}>
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: '0.9375rem', color: 'var(--cream)', marginBottom: '0.125rem' }}>
             {venueName}
           </p>
-          <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)' }}>
+          <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)' }}>
             {venueMeta}
           </p>
         </div>
@@ -94,13 +94,13 @@ export default function StepConfirm({
       <div style={{ height: 1, background: 'var(--border)', marginBottom: '1rem' }} />
 
       {/* Identity summary */}
-      <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
+      <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
         Appearing as:{' '}
         <strong style={{ color: 'var(--cream)' }}>{identityLabel}</strong>
         {' \u00b7 '}
         <button
           onClick={onChangeIdentity}
-          style={{ background: 'none', border: 'none', color: 'var(--amber)', fontFamily: "'Lato', sans-serif", fontSize: '0.8125rem', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
+          style={{ background: 'none', border: 'none', color: 'var(--amber)', fontFamily: "'Montserrat', sans-serif", fontSize: '0.8125rem', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
         >
           change
         </button>
@@ -115,7 +115,7 @@ export default function StepConfirm({
         style={{
           background: creating ? 'var(--amber-soft)' : 'var(--amber)',
           color: 'var(--ink)',
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontWeight: 700,
           fontSize: '1rem',
           border: 'none',
@@ -135,7 +135,7 @@ export default function StepConfirm({
         style={{
           background: 'transparent',
           color: 'var(--muted)',
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontWeight: 400,
           fontSize: '0.9375rem',
           border: '1.5px solid var(--border)',

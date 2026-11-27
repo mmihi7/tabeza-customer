@@ -80,7 +80,7 @@ export default function SelectRolePage() {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', backgroundColor: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: 30, height: 30, borderRadius: '50%', border: '2px solid rgba(255,46,0,0.2)', borderTopColor: 'var(--amber)', animation: 'spin 0.7s linear infinite' }} />
+        <div style={{ width: 30, height: 30, borderRadius: '50%', border: '2px solid rgba(255,0,0,0.2)', borderTopColor: 'var(--amber)', animation: 'spin 0.7s linear infinite' }} />
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     )
@@ -101,7 +101,7 @@ export default function SelectRolePage() {
       )}
 
       {/* Panel — one raised surface. Every role carries equal weight. */}
-      <div style={{ width: '100%', maxWidth: 380, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '0.75rem', padding: '0.5rem' }}>
+      <div style={{ width: '100%', maxWidth: 380, background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.10)', borderRadius: '0.75rem', padding: '0.5rem' }}>
         {roles.map((role, i) => {
           const isNavigating = navigating === role.type
           return (
@@ -114,7 +114,7 @@ export default function SelectRolePage() {
                 width: '100%',
                 background: 'transparent',
                 border: 'none',
-                borderTop: i === 0 ? undefined : '1px solid rgba(255,255,255,0.06)',
+                borderTop: i === 0 ? undefined : '1px solid rgba(0,0,0,0.06)',
                 borderRadius: '0.5rem',
                 padding: '0.875rem 1rem',
                 color: 'var(--cream)',

@@ -9,6 +9,7 @@ import { Settings, Bell, LogOut, Trash2, ArrowLeft, AlertTriangle, Check, Percen
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
 import { getDeviceId, getActiveTab } from '@/lib/device-identity'
+import PWAAppControl from '@/components/PWAAppControl'
 
 const DEVICE_NOTIFICATIONS_KEY = 'tabeza_customer_notifications_enabled'
 
@@ -227,9 +228,9 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0f172a' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#FFFFFF' }}>
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#FF2E00] to-[#CC2500] text-white sticky top-0 z-20 shadow-lg">
+      <div className="bg-gradient-to-r from-[#FF0000] to-[#CC0000] text-white sticky top-0 z-20 shadow-lg">
         <div className="px-4 py-3 flex items-center gap-3">
           <button
             onClick={() => router.back()}
@@ -247,14 +248,14 @@ export default function SettingsPage() {
         {/* Notifications */}
         <div
           className="rounded-xl p-4"
-          style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Bell size={18} style={{ color: '#FF2E00' }} />
+              <Bell size={18} style={{ color: '#FF0000' }} />
               <div>
-                <p className="text-sm font-semibold" style={{ color: '#e2e8f0' }}>Push Notifications</p>
-                <p className="text-xs" style={{ color: '#94a3b8' }}>Order updates, messages & alerts</p>
+                <p className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>Push Notifications</p>
+                <p className="text-xs" style={{ color: '#6B6B6B' }}>Order updates, messages & alerts</p>
               </div>
             </div>
             <button
@@ -262,7 +263,7 @@ export default function SettingsPage() {
               disabled={savingNotifications}
               className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors"
               style={{
-                backgroundColor: notificationsEnabled ? '#FF2E00' : 'rgba(255,255,255,0.15)',
+                backgroundColor: notificationsEnabled ? '#FF0000' : 'rgba(0,0,0,0.15)',
                 opacity: savingNotifications ? 0.6 : 1,
               }}
             >
@@ -277,14 +278,14 @@ export default function SettingsPage() {
           {venueContext && (
             <div
               className="mt-3 pt-3"
-              style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
+              style={{ borderTop: '1px solid rgba(0,0,0,0.08)' }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <Percent size={18} style={{ color: '#FF2E00' }} />
+                  <Percent size={18} style={{ color: '#FF0000' }} />
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: '#e2e8f0' }}>Deals from this venue</p>
-                    <p className="text-xs" style={{ color: '#94a3b8' }}>Occasional offers even when you are away</p>
+                    <p className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>Deals from this venue</p>
+                    <p className="text-xs" style={{ color: '#6B6B6B' }}>Occasional offers even when you are away</p>
                   </div>
                 </div>
                 <button
@@ -293,7 +294,7 @@ export default function SettingsPage() {
                   aria-pressed={promoOptInEnabled}
                   className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors"
                   style={{
-                    backgroundColor: promoOptInEnabled ? '#FF2E00' : 'rgba(255,255,255,0.15)',
+                    backgroundColor: promoOptInEnabled ? '#FF0000' : 'rgba(0,0,0,0.15)',
                     opacity: promoOptInLoaded ? 1 : 0.5,
                   }}
                 >
@@ -310,10 +311,10 @@ export default function SettingsPage() {
         {/* Account info */}
         <div
           className="rounded-xl p-4"
-          style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}
         >
-          <p className="text-xs mb-2" style={{ color: '#94a3b8' }}>Signed in as</p>
-          <p className="text-sm font-medium" style={{ color: '#e2e8f0' }}>
+          <p className="text-xs mb-2" style={{ color: '#6B6B6B' }}>Signed in as</p>
+          <p className="text-sm font-medium" style={{ color: '#1a1a1a' }}>
             {user?.email || 'Anonymous'}
           </p>
         </div>
@@ -322,13 +323,13 @@ export default function SettingsPage() {
         {isAccountUser && passkeySupported && (
           <div
             className="rounded-xl p-4"
-            style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+            style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}
           >
             <div className="flex items-center gap-3 mb-1">
-              <Fingerprint size={18} style={{ color: '#FF2E00' }} />
+              <Fingerprint size={18} style={{ color: '#FF0000' }} />
               <div>
-                <p className="text-sm font-semibold" style={{ color: '#e2e8f0' }}>Sign in with fingerprint</p>
-                <p className="text-xs" style={{ color: '#94a3b8' }}>Fast, secure sign-in on this device</p>
+                <p className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>Sign in with fingerprint</p>
+                <p className="text-xs" style={{ color: '#6B6B6B' }}>Fast, secure sign-in on this device</p>
               </div>
             </div>
 
@@ -337,7 +338,7 @@ export default function SettingsPage() {
             )}
 
             {passkeysLoaded && passkeys.length === 0 && (
-              <p className="text-xs mt-3" style={{ color: '#94a3b8' }}>
+              <p className="text-xs mt-3" style={{ color: '#6B6B6B' }}>
                 No fingerprint saved yet. Add one to skip passwords on your next visit.
               </p>
             )}
@@ -346,15 +347,15 @@ export default function SettingsPage() {
               <div
                 key={pk.id}
                 className="mt-3 flex items-center justify-between"
-                style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 10 }}
+                style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 10 }}
               >
                 <div className="flex items-center gap-3">
-                  <KeyRound size={16} style={{ color: '#94a3b8' }} />
+                  <KeyRound size={16} style={{ color: '#6B6B6B' }} />
                   <div>
-                    <p className="text-sm font-medium" style={{ color: '#e2e8f0' }}>
+                    <p className="text-sm font-medium" style={{ color: '#1a1a1a' }}>
                       {pk.friendly_name || 'This device'}
                     </p>
-                    <p className="text-xs" style={{ color: '#64748b' }}>
+                    <p className="text-xs" style={{ color: '#6B6B6B' }}>
                       Saved {new Date(pk.created_at).toLocaleDateString()}
                     </p>
                   </div>
@@ -362,7 +363,7 @@ export default function SettingsPage() {
                 <button
                   onClick={() => handleRemovePasskey(pk.id)}
                   className="text-xs font-medium"
-                  style={{ color: '#94a3b8', textDecoration: 'underline' }}
+                  style={{ color: '#6B6B6B', textDecoration: 'underline' }}
                 >
                   Remove
                 </button>
@@ -374,7 +375,7 @@ export default function SettingsPage() {
               disabled={passkeyEnrolling}
               className="mt-4 w-full flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium transition-colors"
               style={{
-                backgroundColor: passkeyEnrolling ? 'rgba(255,46,0,0.4)' : '#FF2E00',
+                backgroundColor: passkeyEnrolling ? 'rgba(255,0,0,0.4)' : '#FF0000',
                 color: '#fff',
                 opacity: passkeyEnrolling ? 0.7 : 1,
                 cursor: passkeyEnrolling ? 'not-allowed' : 'pointer',
@@ -395,27 +396,29 @@ export default function SettingsPage() {
           </div>
         )}
 
+        <PWAAppControl />
+
         {/* Sign out */}
         <button
           onClick={handleSignOut}
           className="w-full rounded-xl p-4 flex items-center gap-3 transition-colors hover:bg-white hover:bg-opacity-5"
-          style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}
         >
-          <LogOut size={18} style={{ color: '#94a3b8' }} />
-          <span className="text-sm font-medium" style={{ color: '#e2e8f0' }}>Sign Out</span>
+          <LogOut size={18} style={{ color: '#6B6B6B' }} />
+          <span className="text-sm font-medium" style={{ color: '#1a1a1a' }}>Sign Out</span>
         </button>
 
         {/* Delete account */}
         <button
           onClick={() => setShowDeleteConfirm(true)}
           className="w-full rounded-xl p-4 flex items-center gap-3 transition-colors hover:bg-white hover:bg-opacity-5"
-          style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(239,68,68,0.2)' }}
+          style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(239,68,68,0.2)' }}
         >
           <Trash2 size={18} style={{ color: '#ef4444' }} />
           <span className="text-sm font-medium" style={{ color: '#ef4444' }}>Delete Account</span>
         </button>
 
-        <p className="text-center text-xs" style={{ color: '#64748b' }}>
+        <p className="text-center text-xs" style={{ color: '#6B6B6B' }}>
           This will permanently delete your account, tabs, orders and payment history.
         </p>
       </div>
@@ -425,13 +428,13 @@ export default function SettingsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center px-6" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
           <div
             className="rounded-xl p-6 w-full max-w-sm"
-            style={{ backgroundColor: '#1e293b', border: '1px solid rgba(239,68,68,0.3)' }}
+            style={{ backgroundColor: '#F5F5F5', border: '1px solid rgba(239,68,68,0.3)' }}
           >
             <div className="flex items-center gap-3 mb-4">
               <AlertTriangle size={20} style={{ color: '#ef4444' }} />
-              <h3 className="text-base font-bold" style={{ color: '#e2e8f0' }}>Delete Account?</h3>
+              <h3 className="text-base font-bold" style={{ color: '#1a1a1a' }}>Delete Account?</h3>
             </div>
-            <p className="text-sm mb-6" style={{ color: '#94a3b8' }}>
+            <p className="text-sm mb-6" style={{ color: '#6B6B6B' }}>
               This action is permanent and cannot be undone. All your tabs, orders, and payment history will be erased.
             </p>
             <div className="flex gap-3">
@@ -440,9 +443,9 @@ export default function SettingsPage() {
                 disabled={deleting}
                 className="flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors"
                 style={{
-                  backgroundColor: 'rgba(255,255,255,0.08)',
-                  color: '#e2e8f0',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  backgroundColor: 'rgba(0,0,0,0.08)',
+                  color: '#1a1a1a',
+                  border: '1px solid rgba(0,0,0,0.1)',
                 }}
               >
                 Cancel

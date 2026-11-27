@@ -168,7 +168,7 @@ export default function LoginPage() {
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <h1 
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Montserrat', sans-serif",
               fontSize: '2rem',
               fontWeight: 600,
               color: 'var(--cream)',
@@ -179,7 +179,7 @@ export default function LoginPage() {
           </h1>
           <p 
             style={{
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '0.875rem',
               color: 'var(--muted)'
             }}
@@ -201,7 +201,7 @@ export default function LoginPage() {
               gap: 8,
               color: 'var(--danger)',
               fontSize: '0.875rem',
-              fontFamily: 'Lato, sans-serif'
+              fontFamily: 'Montserrat, sans-serif'
             }}
           >
             <AlertCircle size={16} />
@@ -214,7 +214,7 @@ export default function LoginPage() {
             <label 
               style={{
                 display: 'block',
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '0.875rem',
                 fontWeight: 700,
                 color: 'var(--cream)',
@@ -250,7 +250,7 @@ export default function LoginPage() {
                   border: '1px solid var(--amber-border)',
                   borderRadius: 8,
                   color: 'var(--cream)',
-                  fontFamily: 'Lato, sans-serif',
+                  fontFamily: 'Montserrat, sans-serif',
                   fontSize: '1rem',
                   outline: 'none',
                   transition: 'border-color 0.15s'
@@ -268,7 +268,7 @@ export default function LoginPage() {
             <label 
               style={{
                 display: 'block',
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '0.875rem',
                 fontWeight: 700,
                 color: 'var(--cream)',
@@ -304,7 +304,7 @@ export default function LoginPage() {
                   border: '1px solid var(--amber-border)',
                   borderRadius: 8,
                   color: 'var(--cream)',
-                  fontFamily: 'Lato, sans-serif',
+                  fontFamily: 'Montserrat, sans-serif',
                   fontSize: '1rem',
                   outline: 'none',
                   transition: 'border-color 0.15s'
@@ -336,7 +336,7 @@ export default function LoginPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.875rem' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', color: 'var(--muted)', fontFamily: 'Lato, sans-serif' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', color: 'var(--muted)', fontFamily: 'Montserrat, sans-serif' }}>
               <input
                 type="checkbox"
                 style={{
@@ -356,7 +356,7 @@ export default function LoginPage() {
                 background: 'none',
                 border: 'none',
                 color: 'var(--amber)',
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontWeight: 600,
                 cursor: 'pointer',
                 textDecoration: 'underline'
@@ -375,7 +375,7 @@ export default function LoginPage() {
               color: 'var(--ink)',
               padding: '12px 24px',
               borderRadius: 8,
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontSize: '1rem',
               fontWeight: 700,
               cursor: loading ? 'not-allowed' : 'pointer',
@@ -398,7 +398,7 @@ export default function LoginPage() {
                 color: 'var(--amber)',
                 padding: '12px 24px',
                 borderRadius: 8,
-                fontFamily: 'Lato, sans-serif',
+                fontFamily: 'Montserrat, sans-serif',
                 fontSize: '1rem',
                 fontWeight: 600,
                 cursor: loading || passkeyLoading ? 'not-allowed' : 'pointer',
@@ -417,13 +417,13 @@ export default function LoginPage() {
           )}
         </form>
 
-        <div style={{ marginTop: 24, textAlign: 'center', fontSize: '0.875rem', color: 'var(--muted)', fontFamily: 'Lato, sans-serif' }}>
+        <div style={{ marginTop: 24, textAlign: 'center', fontSize: '0.875rem', color: 'var(--muted)', fontFamily: 'Montserrat, sans-serif' }}>
           Don't have an account?{' '}
           <Link 
             href="/signup" 
             style={{
               color: 'var(--amber)',
-              fontFamily: 'Lato, sans-serif',
+              fontFamily: 'Montserrat, sans-serif',
               fontWeight: 600,
               textDecoration: 'underline'
             }}
@@ -446,7 +446,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--muted)', marginTop: 24, fontFamily: 'Lato, sans-serif' }}>
+        <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--muted)', marginTop: 24, fontFamily: 'Montserrat, sans-serif' }}>
           By signing in, you agree to our{' '}
           <a href="/terms" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>Terms</a> and{' '}
           <a href="/privacy" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>Privacy Policy</a>

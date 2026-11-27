@@ -164,7 +164,7 @@ export default function AuthCallbackPage() {
         <p
           style={{
             color: 'var(--muted)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '1rem',
             margin: 0,
           }}

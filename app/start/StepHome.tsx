@@ -275,7 +275,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontFamily: "'Montserrat', Georgia, serif",
             fontSize: '1.375rem',
             fontWeight: 700,
             flexShrink: 0,
@@ -288,7 +288,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
         <div>
           <p
             style={{
-              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontFamily: "'Montserrat', Georgia, serif",
               fontSize: '1.25rem',
               fontWeight: 600,
               color: 'var(--cream)',
@@ -310,7 +310,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
       {!loyaltyHidden && (
         <p
           style={{
-            fontFamily: "'Lato', sans-serif",
+            fontFamily: "'Montserrat', sans-serif",
             fontStyle: 'italic',
             fontSize: '0.875rem',
             color: 'var(--muted)',
@@ -343,10 +343,10 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
         >
           <AlertCircle size={20} color="#f87171" style={{ flexShrink: 0 }} />
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.125rem' }}>
-            <span style={{ fontFamily: "'Lato', sans-serif", fontWeight: 700, fontSize: '0.9375rem', color: '#fca5a5' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: '0.9375rem', color: '#fca5a5' }}>
               Overdue tab
             </span>
-            <span style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
+            <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
               {overdueTab?.bars?.name || 'Your venue'} · {formatCurrency(overdueTab?.balance ?? 0)} due
             </span>
           </div>
@@ -398,7 +398,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                     <span
                       style={{
-                        fontFamily: "'Lato', sans-serif",
+                        fontFamily: "'Montserrat', sans-serif",
                         fontWeight: 700,
                         fontSize: '0.9375rem',
                         color: 'var(--cream)',
@@ -406,7 +406,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                     >
                       {venue.name}
                     </span>
-                    <span style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
                       {venue.isSaved && 'Saved'}
                     </span>
                   </div>
@@ -481,7 +481,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                     <span
                       style={{
-                        fontFamily: "'Lato', sans-serif",
+                        fontFamily: "'Montserrat', sans-serif",
                         fontWeight: 700,
                         fontSize: '0.9375rem',
                         color: 'var(--cream)',
@@ -489,7 +489,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                     >
                       {venue.name}
                     </span>
-                    <span style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
+                    <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
                       {venue.tabCount > 0
                         ? `${venue.tabCount} visit${venue.tabCount !== 1 ? 's' : ''}`
                         : venue.category}
@@ -518,7 +518,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
           style={{
             background: 'var(--amber)',
             color: 'var(--ink)',
-            fontFamily: "'Lato', sans-serif",
+            fontFamily: "'Montserrat', sans-serif",
             fontWeight: 700,
             fontSize: '1rem',
             border: 'none',
@@ -531,7 +531,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
         >
           Scan QR code
         </button>
-        <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', textAlign: 'center', marginTop: '-0.25rem' }}>
+        <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', textAlign: 'center', marginTop: '-0.25rem' }}>
           Point camera at the table code
         </p>
 
@@ -539,7 +539,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
           <span style={{
-            fontFamily: "'Lato', sans-serif",
+            fontFamily: "'Montserrat', sans-serif",
             fontSize: '0.75rem',
             color: 'var(--muted)',
             letterSpacing: '0.05em',
@@ -576,7 +576,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
               border: '1.5px solid var(--amber-border)',
               borderRadius: '0.5rem',
               color: 'var(--cream)',
-              fontFamily: "'Lato', sans-serif",
+              fontFamily: "'Montserrat', sans-serif",
               fontSize: '0.9375rem',
               outline: 'none',
               caretColor: 'var(--amber)',
@@ -593,7 +593,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
               color: codeInput.trim() ? 'var(--ink)' : 'var(--muted)',
               border: 'none',
               borderRadius: '0.5rem',
-              fontFamily: "'Lato', sans-serif",
+              fontFamily: "'Montserrat', sans-serif",
               fontWeight: 700,
               fontSize: '0.9375rem',
               cursor: codeInput.trim() ? 'pointer' : 'not-allowed',
@@ -604,7 +604,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
             Go
           </button>
         </form>
-        <p style={{ fontFamily: "'Lato', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', textAlign: 'center', marginTop: '-0.25rem' }}>
+        <p style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)', textAlign: 'center', marginTop: '-0.25rem' }}>
           Short code on your table card
         </p>
 

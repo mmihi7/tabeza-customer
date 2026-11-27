@@ -183,7 +183,7 @@ export default function StepConnect({ onVenueConnected }: StepConnectProps) {
   }
 
   const headingStyle: React.CSSProperties = {
-    fontFamily: "'Cormorant Garamond', serif",
+    fontFamily: "'Montserrat', sans-serif",
     fontSize: 28,
     fontWeight: 600,
     color: 'var(--cream)',
@@ -192,7 +192,7 @@ export default function StepConnect({ onVenueConnected }: StepConnectProps) {
   }
 
   const subStyle: React.CSSProperties = {
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: 15,
     color: 'var(--muted)',
     textAlign: 'center',
@@ -206,7 +206,7 @@ export default function StepConnect({ onVenueConnected }: StepConnectProps) {
     color: 'var(--ink)',
     border: 'none',
     borderRadius: 8,
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: 16,
     fontWeight: 700,
     cursor: 'pointer',
@@ -219,7 +219,7 @@ export default function StepConnect({ onVenueConnected }: StepConnectProps) {
     color: 'var(--amber)',
     border: '1.5px solid var(--amber)',
     borderRadius: 8,
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: 16,
     fontWeight: 600,
     cursor: 'pointer',
@@ -232,14 +232,14 @@ export default function StepConnect({ onVenueConnected }: StepConnectProps) {
     color: 'var(--cream)',
     border: '1.5px solid var(--amber-border)',
     borderRadius: 8,
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: 16,
     outline: 'none',
     boxSizing: 'border-box',
   }
 
   const errorStyle: React.CSSProperties = {
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: 14,
     color: 'var(--danger)',
     textAlign: 'center',

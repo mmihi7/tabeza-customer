@@ -14,10 +14,16 @@ export default function PWAInstallPrompt() {
   const [installing, setInstalling] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(display-mode: standalone)').matches) return;
+    const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: minimal-ui)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
+      document.referrer.startsWith('android-app://');
+    if (isInstalled()) return;
     if (sessionStorage.getItem('customer-pwa-dismissed')) return;
 
     const handleBeforeInstallPrompt = (e: Event) => {
+      if (isInstalled()) return;
       e.preventDefault();
       setPrompt(e as unknown as BeforeInstallPromptEvent);
       setTimeout(() => setShow(true), 2500);
@@ -60,7 +66,7 @@ export default function PWAInstallPrompt() {
     }}>
       <div style={{
         background: 'var(--ink2)',
-        border: '1px solid rgba(255,46,0,0.25)',
+        border: '1px solid rgba(255,0,0,0.25)',
         borderRadius: 16,
         padding: '1rem 1.125rem',
         boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
@@ -71,8 +77,8 @@ export default function PWAInstallPrompt() {
         {/* Icon */}
         <div style={{
           width: 44, height: 44, borderRadius: 10,
-          background: 'rgba(255,46,0,0.12)',
-          border: '1px solid rgba(255,46,0,0.25)',
+          background: 'rgba(255,0,0,0.12)',
+          border: '1px solid rgba(255,0,0,0.25)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0,
         }}>
@@ -84,7 +90,7 @@ export default function PWAInstallPrompt() {
           <p style={{
             fontWeight: 700, fontSize: '0.875rem',
             color: 'var(--cream)', marginBottom: 2,
-            fontFamily: "'Lato', sans-serif",
+            fontFamily: "'Montserrat', sans-serif",
           }}>
             Add Tabeza to home screen
           </p>
@@ -109,7 +115,7 @@ export default function PWAInstallPrompt() {
             display: 'flex', alignItems: 'center', gap: '0.375rem',
             flexShrink: 0,
             opacity: installing ? 0.7 : 1,
-            fontFamily: "'Lato', sans-serif",
+            fontFamily: "'Montserrat', sans-serif",
           }}
         >
           <Download size={14} />

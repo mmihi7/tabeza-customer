@@ -44,7 +44,7 @@ export function GoogleSignInButton({ mode = 'login', onError }: GoogleSignInButt
         border: '1px solid var(--border)',
         borderRadius: 8,
         color: 'var(--cream)',
-        fontFamily: 'Lato, sans-serif',
+        fontFamily: 'Montserrat, sans-serif',
         fontSize: '0.875rem',
         fontWeight: 600,
         cursor: loading ? 'not-allowed' : 'pointer',

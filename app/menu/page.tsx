@@ -120,7 +120,7 @@ const formatPromoBenefit = (promo: any, favouriteDrink?: string): string => {
 const PromoChip = () => (
   <span
     className="inline-block ml-1.5 rounded px-1.5 py-0.5 align-middle text-[0.6rem] font-bold uppercase"
-    style={{ backgroundColor: 'rgba(255,46,0,0.18)', color: '#FFB084', border: '1px solid rgba(255,46,0,0.4)' }}
+    style={{ backgroundColor: 'rgba(255,0,0,0.18)', color: '#FFB084', border: '1px solid rgba(255,0,0,0.4)' }}
   >
     Promo
   </span>
@@ -2887,7 +2887,7 @@ return [...barProducts].sort((a, b) => {
           <p className="text-gray-600 mb-6">This tab may have been closed, expired, or is no longer accessible.</p>
           <button
             onClick={() => router.push('/')}
-            className="bg-[#FF2E00] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#FF2E00]"
+            className="bg-[#FF0000] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#FF0000]"
           >
             Start New Tab
           </button>
@@ -2909,7 +2909,7 @@ return [...barProducts].sort((a, b) => {
       )}
       <div className="min-h-screen" style={{ background: 'var(--ink)', paddingBottom: 285 }}>
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#FF2E00] to-[#CC2500] text-white sticky top-0 z-20 shadow-lg">
+      <div className="bg-gradient-to-r from-[#FF0000] to-[#CC0000] text-white sticky top-0 z-20 shadow-lg">
         <div className="px-4 py-3 border-b border-white border-opacity-20">
           <div className="flex items-center justify-between">
             <div>
@@ -3009,7 +3009,7 @@ return [...barProducts].sort((a, b) => {
           style={{
             borderRadius: '1rem',
             background: 'rgba(12,12,22,0.92)',
-            border: '1px solid rgba(255,255,255,0.10)',
+            border: '1px solid rgba(0,0,0,0.10)',
             boxShadow: '0 10px 36px rgba(0,0,0,0.5)',
             padding: '0.625rem 0.875rem',
             display: 'flex',
@@ -3033,13 +3033,13 @@ return [...barProducts].sort((a, b) => {
             onClick={sendWaiterAlert}
             style={{
               padding: '0.625rem 1rem', borderRadius: '0.75rem',
-              background: '#FF2E00', border: 'none',
+              background: '#FF0000', border: 'none',
               cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem',
               flexShrink: 0,
               transition: 'background 0.15s',
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#CC2500')}
-            onMouseLeave={e => (e.currentTarget.style.background = '#FF2E00')}
+            onMouseEnter={e => (e.currentTarget.style.background = '#CC0000')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#FF0000')}
           >
             <Bell size={16} style={{ color: 'white' }} />
             <span style={{ color: 'white', fontSize: '0.8rem', fontWeight: 600 }}>Call Waiter</span>
@@ -3056,7 +3056,7 @@ return [...barProducts].sort((a, b) => {
           bottom: 0,
           zIndex: 50,
           background: 'rgba(12,12,22,0.96)',
-          borderTop: '1px solid rgba(255,255,255,0.10)',
+          borderTop: '1px solid rgba(0,0,0,0.10)',
           boxShadow: '0 -6px 24px rgba(0,0,0,0.4)',
           backdropFilter: 'blur(14px)',
           WebkitBackdropFilter: 'blur(14px)',
@@ -3073,7 +3073,7 @@ return [...barProducts].sort((a, b) => {
             style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
               background: 'none', border: 'none', cursor: 'pointer', padding: '0.25rem 0.75rem',
-              flex: 1, color: 'rgba(255,255,255,0.85)', position: 'relative',
+              flex: 1, color: 'rgba(0,0,0,0.85)', position: 'relative',
             }}
           >
             <span style={{ position: 'relative', display: 'inline-flex' }}>
@@ -3082,7 +3082,7 @@ return [...barProducts].sort((a, b) => {
                 <span style={{
                   position: 'absolute', top: -4, right: -6, minWidth: 16, height: 16, padding: '0 3px',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999,
-                  fontSize: 10, fontWeight: 700, lineHeight: 1, background: '#FF2E00', color: '#fff',
+                  fontSize: 10, fontWeight: 700, lineHeight: 1, background: '#FF0000', color: '#fff',
                   boxShadow: '0 1px 4px rgba(0,0,0,0.3)',
                 }}>
                   {eligiblePromos.length}
@@ -3098,7 +3098,7 @@ return [...barProducts].sort((a, b) => {
             style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
               background: 'none', border: 'none', cursor: 'pointer', padding: '0.25rem 0.75rem',
-              flex: 1, color: 'rgba(255,255,255,0.85)',
+              flex: 1, color: 'rgba(0,0,0,0.85)',
             }}
           >
             <Utensils size={22} />
@@ -3112,7 +3112,7 @@ return [...barProducts].sort((a, b) => {
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
             background: 'none', border: 'none', cursor: orders.length === 0 ? 'not-allowed' : 'pointer',
             padding: '0.25rem 0.75rem', flex: 1,
-            color: orders.length === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.85)',
+            color: orders.length === 0 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.85)',
             position: 'relative',
           }}
         >
@@ -3140,7 +3140,7 @@ return [...barProducts].sort((a, b) => {
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
             background: 'none', border: 'none', cursor: (balance <= 0 && tabTotal <= 0) ? 'not-allowed' : 'pointer',
             padding: '0.25rem 0.75rem', flex: 1,
-            color: (balance <= 0 && tabTotal <= 0) ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.85)',
+            color: (balance <= 0 && tabTotal <= 0) ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.85)',
           }}
         >
           <CreditCard size={22} />
@@ -3153,9 +3153,9 @@ return [...barProducts].sort((a, b) => {
       {/* Activity Log — shown across all menu plans */}
       <div ref={promoRef} className="px-4 mb-4">
           <div className="mb-3">
-            <h2 className="text-xs font-semibold" style={{ color: 'rgba(255,255,255,0.5)' }}>ACTIVITY</h2>
+            <h2 className="text-xs font-semibold" style={{ color: 'rgba(0,0,0,0.5)' }}>ACTIVITY</h2>
           </div>
-          <div className="rounded-lg p-4 space-y-2 max-h-60 overflow-y-auto scrollbar-hide" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="rounded-lg p-4 space-y-2 max-h-60 overflow-y-auto scrollbar-hide" style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)' }}>
             {(() => {
               const events: { id: string; time: Date; icon: React.ReactNode; message: React.ReactNode }[] = [];
               
@@ -3300,7 +3300,7 @@ return [...barProducts].sort((a, b) => {
                   <div className="mt-0.5 flex-shrink-0">{event.icon}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-xs font-mono" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                      <span className="text-xs font-mono" style={{ color: 'rgba(0,0,0,0.3)' }}>
                         {event.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                       {event.message}
@@ -3326,7 +3326,7 @@ return [...barProducts].sort((a, b) => {
         <div className="px-4 mt-4">
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#FF2E00] mx-auto mb-3"></div>
+              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#FF0000] mx-auto mb-3"></div>
               <p className="text-gray-500 text-sm">Loading menu...</p>
             </div>
           </div>
@@ -3380,8 +3380,8 @@ return [...barProducts].sort((a, b) => {
               onClick={() => setMenuCollapsed(false)}
               className="w-full flex items-center justify-between rounded-xl px-4 py-3.5 transition-colors"
               style={{
-                backgroundColor: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                backgroundColor: 'rgba(0,0,0,0.04)',
+                border: '1px solid rgba(0,0,0,0.08)',
               }}
             >
               <span className="flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--cream)' }}>
@@ -3394,7 +3394,7 @@ return [...barProducts].sort((a, b) => {
           <>
             {/* Search — quickly find a drink or dish by name */}
             <div className="relative mb-3">
-              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.35)' }} />
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'rgba(0,0,0,0.35)' }} />
               <input
                 type="text"
                 value={menuSearch}
@@ -3404,8 +3404,8 @@ return [...barProducts].sort((a, b) => {
                 placeholder="Search drinks"
                 className="w-full rounded-lg pl-9 pr-3 py-2 text-sm outline-none transition-colors"
                 style={{
-                  backgroundColor: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  backgroundColor: 'rgba(0,0,0,0.05)',
+                  border: '1px solid rgba(0,0,0,0.08)',
                   color: 'var(--cream)',
                 }}
               />
@@ -3415,7 +3415,7 @@ return [...barProducts].sort((a, b) => {
                   className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/10"
                   aria-label="Clear search"
                 >
-                  <X size={14} style={{ color: 'rgba(255,255,255,0.5)' }} />
+                  <X size={14} style={{ color: 'rgba(0,0,0,0.5)' }} />
                 </button>
               )}
 
@@ -3426,7 +3426,7 @@ return [...barProducts].sort((a, b) => {
                   className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl shadow-2xl"
                   style={{
                     backgroundColor: '#16162c',
-                    border: '1px solid rgba(255,255,255,0.12)',
+                    border: '1px solid rgba(0,0,0,0.12)',
                   }}
                 >
                   {menuSuggestions.map((bp) => {
@@ -3439,17 +3439,17 @@ return [...barProducts].sort((a, b) => {
                           openProductDetail(bp, bp.sale_price, false);
                         }}
                         className="flex w-full items-center gap-3 px-2.5 py-2 text-left transition-colors hover:bg-white/5 active:scale-[0.99]"
-                        style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+                        style={{ borderBottom: '1px solid rgba(0,0,0,0.06)' }}
                       >
                         <div
                           className="h-9 w-9 shrink-0 overflow-hidden rounded-lg"
-                          style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                          style={{ backgroundColor: 'rgba(0,0,0,0.06)' }}
                         >
                           {imageUrl ? (
                             <img src={imageUrl} alt={bp.product?.name} className="h-full w-full object-cover" />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center">
-                              <Martini size={14} style={{ color: 'rgba(255,255,255,0.25)' }} />
+                              <Martini size={14} style={{ color: 'rgba(0,0,0,0.25)' }} />
                             </div>
                           )}
                         </div>
@@ -3463,7 +3463,7 @@ return [...barProducts].sort((a, b) => {
                             </p>
                           )}
                         </div>
-                        <span className="shrink-0 text-sm font-semibold text-[#FF2E00]">
+                        <span className="shrink-0 text-sm font-semibold text-[#FF0000]">
                           {tempFormatCurrency(bp.sale_price)}
                         </span>
                       </button>
@@ -3483,7 +3483,7 @@ return [...barProducts].sort((a, b) => {
                       onClick={() => setSelectedCategory(cat)}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                         selectedCategory === cat
-                          ? 'bg-[#FF2E00] text-white'
+                          ? 'bg-[#FF0000] text-white'
                           : 'bg-white bg-opacity-10 text-gray-300 hover:bg-opacity-20'
                       }`}
                     >
@@ -3525,9 +3525,9 @@ return [...barProducts].sort((a, b) => {
 
             if (displayProducts.length === 0) {
               return (
-                <div className="text-center py-10" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                <div className="text-center py-10" style={{ color: 'rgba(0,0,0,0.4)' }}>
                   <p className="text-sm">No matches{menuSearch.trim() ? ` for "${menuSearch.trim()}"` : ''}</p>
-                  <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                  <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.35)' }}>
                     Can&apos;t find it? We may still have it — just ask your waiter.
                   </p>
                   <div className="mt-3 flex flex-col items-center gap-2">
@@ -3535,7 +3535,7 @@ return [...barProducts].sort((a, b) => {
                       <button
                         onClick={() => setMenuSearch('')}
                         className="text-xs px-3 py-1.5 rounded-full"
-                        style={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'var(--cream)', border: '1px solid rgba(255,255,255,0.1)' }}
+                        style={{ backgroundColor: 'rgba(0,0,0,0.06)', color: 'var(--cream)', border: '1px solid rgba(0,0,0,0.1)' }}
                       >
                         Clear search
                       </button>
@@ -3543,7 +3543,7 @@ return [...barProducts].sort((a, b) => {
                     <button
                       onClick={sendWaiterAlert}
                       className="text-xs px-4 py-2 rounded-full font-medium"
-                      style={{ backgroundColor: 'var(--amber)', color: '#1a1a2e', border: 'none', cursor: 'pointer' }}
+                      style={{ backgroundColor: 'var(--amber)', color: '#000000', border: 'none', cursor: 'pointer' }}
                     >
                       <Bell size={13} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: '0.3rem' }} />
                       Ask the waiter
@@ -3600,7 +3600,7 @@ return [...barProducts].sort((a, b) => {
 
                       {/* Beverages (supplier drinks): compact list, no images */}
                       {isBeverage && (
-                        <div className="flex flex-col divide-y divide-white/10 rounded-lg border border-white/10 overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+                        <div className="flex flex-col divide-y divide-white/10 rounded-lg border border-white/10 overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.04)' }}>
                           {items.map((bp) => {
                             const { displayPrice, showStrikethrough } = computePrice(bp);
                             return (
@@ -3628,7 +3628,7 @@ return [...barProducts].sort((a, b) => {
                                       {tempFormatCurrency(bp.sale_price)}
                                     </span>
                                   )}
-                                  <span className="text-[#FF2E00] text-sm font-semibold">
+                                  <span className="text-[#FF0000] text-sm font-semibold">
                                     {tempFormatCurrency(displayPrice)}
                                   </span>
                                 </div>
@@ -3649,14 +3649,14 @@ return [...barProducts].sort((a, b) => {
                                 key={bp.id}
                                 onClick={() => openProductDetail(bp, displayPrice, showStrikethrough)}
                                 className="flex flex-col overflow-hidden rounded-xl active:scale-95 transition-transform text-left"
-                                style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+                                style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)' }}
                               >
-                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
+                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
                                     <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-cover" />
                                   ) : (
                                     <div className="w-full h-full flex items-center justify-center">
-                                      <Martini size={32} style={{ color: 'rgba(255,255,255,0.18)' }} />
+                                      <Martini size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
                                     </div>
                                   )}
                                 </div>
@@ -3674,7 +3674,7 @@ return [...barProducts].sort((a, b) => {
                                         {tempFormatCurrency(bp.sale_price)}
                                       </span>
                                     )}
-                                    <span className="text-[#FF2E00] text-base font-semibold">
+                                    <span className="text-[#FF0000] text-base font-semibold">
                                       {tempFormatCurrency(displayPrice)}
                                     </span>
                                   </div>
@@ -3696,14 +3696,14 @@ return [...barProducts].sort((a, b) => {
                                 key={bp.id}
                                 onClick={() => openProductDetail(bp, displayPrice, showStrikethrough)}
                                 className="flex flex-col overflow-hidden rounded-xl active:scale-95 transition-transform text-left"
-                                style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+                                style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)' }}
                               >
-                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
+                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
                                     <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-cover" />
                                   ) : (
                                     <div className="w-full h-full flex items-center justify-center">
-                                      <Package size={32} style={{ color: 'rgba(255,255,255,0.18)' }} />
+                                      <Package size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
                                     </div>
                                   )}
                                 </div>
@@ -3721,7 +3721,7 @@ return [...barProducts].sort((a, b) => {
                                         {tempFormatCurrency(bp.sale_price)}
                                       </span>
                                     )}
-                                    <span className="text-[#FF2E00] text-base font-semibold">
+                                    <span className="text-[#FF0000] text-base font-semibold">
                                       {tempFormatCurrency(displayPrice)}
                                     </span>
                                   </div>
@@ -3786,7 +3786,7 @@ return [...barProducts].sort((a, b) => {
             style={{ backgroundColor: 'rgba(0,0,0,0.96)' }}
           >
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
+              <span className="text-xs" style={{ color: 'rgba(0,0,0,0.45)' }}>
                 {p?.category || 'Item'}
               </span>
               <button
@@ -3808,8 +3808,8 @@ return [...barProducts].sort((a, b) => {
                   style={{ objectFit: 'contain', maxWidth: '100%', maxHeight: '55vh', width: 'auto', height: 'auto' }}
                 />
               ) : (
-                <div className="w-full aspect-[16/9] rounded-2xl flex items-center justify-center" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
-                  {IconComponent ? <IconComponent size={64} style={{ color: 'rgba(255,255,255,0.25)' }} /> : <Package size={64} style={{ color: 'rgba(255,255,255,0.25)' }} />}
+                <div className="w-full aspect-[16/9] rounded-2xl flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.06)' }}>
+                  {IconComponent ? <IconComponent size={64} style={{ color: 'rgba(0,0,0,0.25)' }} /> : <Package size={64} style={{ color: 'rgba(0,0,0,0.25)' }} />}
                 </div>
               )}
             </div>
@@ -3823,11 +3823,11 @@ return [...barProducts].sort((a, b) => {
                 {bp?.is_promo && <PromoChip />}
               </h3>
               {p?.description && (
-                <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>{p.description}</p>
+                <p className="mt-1 text-sm" style={{ color: 'rgba(0,0,0,0.55)' }}>{p.description}</p>
               )}
               <div className="flex items-baseline justify-center gap-2 mt-2">
                 {strikethrough && (
-                  <span className="text-sm line-through" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                  <span className="text-sm line-through" style={{ color: 'rgba(0,0,0,0.35)' }}>
                     {tempFormatCurrency(bp.sale_price)}
                   </span>
                 )}
@@ -3852,11 +3852,11 @@ return [...barProducts].sort((a, b) => {
       {cart.length > 0 && (
         <div ref={cartRef} className="p-4 mb-4">
           <div className="mb-3">
-            <h2 className="text-xs font-semibold text-[#FF2E00] uppercase tracking-wide">YOUR CART</h2>
+            <h2 className="text-xs font-semibold text-[#FF0000] uppercase tracking-wide">YOUR CART</h2>
           </div>
 
-          <div className="rounded-xl shadow-sm overflow-hidden" style={{ backgroundColor: 'var(--ink)', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <div className="bg-gradient-to-r from-[#FF2E00] to-[#FF7A3D] p-4">
+          <div className="rounded-xl shadow-sm overflow-hidden" style={{ backgroundColor: 'var(--ink)', border: '1px solid rgba(0,0,0,0.08)' }}>
+            <div className="bg-gradient-to-r from-[#FF0000] to-[#CC0000] p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <ShoppingCart size={20} className="text-white" />
@@ -3877,28 +3877,28 @@ return [...barProducts].sort((a, b) => {
 
             <div className="p-4 space-y-3 max-h-64 overflow-y-auto scrollbar-hide">
               {cart.map((item, index) => (
-                <div key={`cart-item-${index}`} className="rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <div key={`cart-item-${index}`} className="rounded-lg" style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)' }}>
                   <div className="flex items-center justify-between p-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-medium" style={{ color: 'var(--cream)' }}>{item.name}</span>
                       </div>
-                      <p className="text-sm text-[#FF2E00]">{tempFormatCurrency(item.price)} each</p>
+                      <p className="text-sm text-[#FF0000]">{tempFormatCurrency(item.price)} each</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+                      <div className="flex items-center gap-2 rounded-lg" style={{ backgroundColor: 'rgba(0,0,0,0.06)', border: '1px solid rgba(0,0,0,0.12)' }}>
                         <button
                           onClick={() => updateCartQuantity(index, -1)}
-                          className="p-2 hover:bg-[rgba(255,255,255,0.1)] transition-colors"
+                          className="p-2 hover:bg-[rgba(0,0,0,0.1)] transition-colors"
                         >
-                          <Minus size={16} className="text-[#FF7A3D]" />
+                          <Minus size={16} className="text-[#CC0000]" />
                         </button>
                         <span className="font-bold w-8 text-center" style={{ color: 'var(--cream)' }}>{item.quantity}</span>
                         <button
                           onClick={() => updateCartQuantity(index, 1)}
-                          className="p-2 hover:bg-[rgba(255,255,255,0.1)] transition-colors"
+                          className="p-2 hover:bg-[rgba(0,0,0,0.1)] transition-colors"
                         >
-                          <Plus size={16} className="text-[#FF7A3D]" />
+                          <Plus size={16} className="text-[#CC0000]" />
                         </button>
                       </div>
                       <button
@@ -3923,7 +3923,7 @@ return [...barProducts].sort((a, b) => {
                             type="checkbox"
                             checked={notColdPreferences[`cart-item-${index}`] || false}
                             onChange={() => toggleNotCold(`cart-item-${index}`)}
-                            className="w-4 h-4 accent-[#FF2E00]"
+                            className="w-4 h-4 accent-[#FF0000]"
                           />
                           <span className="text-sm font-medium" style={{ color: '#93c5fd' }}>Not Cold</span>
                           <span className="text-xs" style={{ color: 'rgba(147,197,253,0.7)' }}>(serve at room temperature)</span>
@@ -3935,16 +3935,16 @@ return [...barProducts].sort((a, b) => {
               ))}
             </div>
 
-            <div className="p-4" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', backgroundColor: 'rgba(255,255,255,0.02)' }}>
+            <div className="p-4" style={{ borderTop: '1px solid rgba(0,0,0,0.08)', backgroundColor: 'rgba(0,0,0,0.02)' }}>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-sm text-[#FF2E00]">Total</p>
+                  <p className="text-sm text-[#FF0000]">Total</p>
                   <p className="text-2xl font-bold" style={{ color: 'var(--cream)' }}>{tempFormatCurrency(cartTotal)}</p>
                 </div>
                 <button
                   onClick={confirmOrder}
                   disabled={submittingOrder || cart.length === 0}
-                  className="bg-[#FF2E00] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#FF7A3D] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="bg-[#FF0000] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#CC0000] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {submittingOrder ? (
                     <>
@@ -3991,7 +3991,7 @@ return [...barProducts].sort((a, b) => {
         </div>
         
         {orders.length > 0 && (
-          <div className="flex items-center justify-between mb-4 rounded-lg p-4" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="flex items-center justify-between mb-4 rounded-lg p-4" style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)' }}>
             <div>
               <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Last Order</p>
               <p className="text-2xl font-bold text-white">{tempFormatCurrency(lastOrderTotal)}</p>
@@ -3999,12 +3999,12 @@ return [...barProducts].sort((a, b) => {
             </div>
             <div className="text-right">
               <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Total Orders</p>
-              <p className="text-2xl font-bold text-[#FF2E00]">{tempFormatCurrency(tabTotal)}</p>
+              <p className="text-2xl font-bold text-[#FF0000]">{tempFormatCurrency(tabTotal)}</p>
               <p className="text-xs text-transparent mt-1">-</p>
             </div>
           </div>
         )}
-        <div className="rounded-lg p-4 space-y-0" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="rounded-lg p-4 space-y-0" style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)' }}>
           {orders.length === 0 ? (
             <div className="text-center py-8 text-gray-500"><p>No orders yet</p></div>
           ) : (
@@ -4064,7 +4064,7 @@ return [...barProducts].sort((a, b) => {
                     )}
                   </div>
                   {index < orders.length - 1 && (
-                    <div className="border-b" style={{ borderColor: 'rgba(255,255,255,0.06)' }}></div>
+                    <div className="border-b" style={{ borderColor: 'rgba(0,0,0,0.06)' }}></div>
                   )}
                 </div>
               );
@@ -4083,14 +4083,14 @@ return [...barProducts].sort((a, b) => {
 
           <div
             className="rounded-2xl p-5 text-center"
-            style={{ backgroundColor: 'var(--amber)', color: '#1a1a2e' }}
+            style={{ backgroundColor: 'var(--amber)', color: '#000000' }}
           >
             <p className="text-xs font-semibold uppercase tracking-wide" style={{ opacity: 0.6 }}>Your bill</p>
             <p className="text-4xl font-bold my-2">{tempFormatCurrency(balance)}</p>
             <button
               onClick={() => openPayInstructions()}
               className="w-full py-3.5 rounded-xl font-semibold"
-              style={{ backgroundColor: '#1a1a2e', color: 'var(--amber)', cursor: 'pointer', border: 'none' }}
+              style={{ backgroundColor: '#000000', color: 'var(--amber)', cursor: 'pointer', border: 'none' }}
             >
               Close tab & pay
             </button>
@@ -4100,7 +4100,7 @@ return [...barProducts].sort((a, b) => {
           </div>
 
           {payments.filter((p: any) => p.status === 'success').length > 0 && (
-            <div className="mt-4 rounded-xl p-4" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div className="mt-4 rounded-xl p-4" style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)' }}>
               {payments
                 .filter((p: any) => p.status === 'success')
                 .map((payment: any, i: number) => (
@@ -4134,12 +4134,12 @@ return [...barProducts].sort((a, b) => {
             <button
               onClick={() => menuRef.current?.scrollIntoView({ behavior: 'smooth' })} 
               className="w-full py-4 rounded-xl font-semibold"
-              style={{ backgroundColor: 'rgba(255,255,255,0.08)', color: 'var(--cream)' }}
+              style={{ backgroundColor: 'rgba(0,0,0,0.08)', color: 'var(--cream)' }}
             >
               Order More Food
             </button>
           </div>
-          <p className="text-xs text-center mt-4" style={{ color: 'rgba(255,255,255,0.35)' }}>
+          <p className="text-xs text-center mt-4" style={{ color: 'rgba(0,0,0,0.35)' }}>
             💡 Tip: Close your tab when you're done to avoid confusion on your next visit
           </p>
         </div>
@@ -4150,11 +4150,11 @@ return [...barProducts].sort((a, b) => {
         <div className="fixed inset-0 z-[9999] flex items-end justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }} onClick={() => setShowPayInstructions(false)}>
           <div
             className="w-full max-w-lg mx-auto rounded-t-3xl p-6 max-h-[82vh] overflow-y-auto scrollbar-hide"
-            style={{ backgroundColor: '#FF2E00', color: '#ffffff' }}
+            style={{ backgroundColor: '#FF0000', color: '#ffffff' }}
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-xl font-bold mb-1">Close your tab</h2>
-            <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.92)' }}>
+            <p className="text-sm mb-3" style={{ color: 'rgba(0,0,0,0.92)' }}>
               {balance > 0
                 ? <>Your bill is <strong>{tempFormatCurrency(balance)}</strong>.</>
                 : <>Your bill is fully paid.</>}{' '}
@@ -4182,10 +4182,10 @@ return [...barProducts].sort((a, b) => {
                 };
                 const m = info[method] || info.cash;
                 return (
-                  <div className="rounded-xl p-3 text-sm" style={{ backgroundColor: 'rgba(255,255,255,0.18)', color: '#ffffff' }}>
+                  <div className="rounded-xl p-3 text-sm" style={{ backgroundColor: 'rgba(0,0,0,0.18)', color: '#000000' }}>
                     <p className="font-semibold mb-0.5">{m.title}</p>
-                    <p style={{ color: 'rgba(255,255,255,0.95)' }}>{m.body}</p>
-                    <p className="mt-2 font-medium" style={{ color: '#ffffff' }}>
+                    <p style={{ color: 'rgba(0,0,0,0.95)' }}>{m.body}</p>
+                    <p className="mt-2 font-medium" style={{ color: 'rgba(0,0,0,0.6)' }}>
                       Your payment will be confirmed by the manager, who will then close your tab.
                     </p>
                   </div>
@@ -4193,14 +4193,14 @@ return [...barProducts].sort((a, b) => {
               })()}
             </div>
 
-            <p className="text-xs mb-4" style={{ color: 'rgba(255,255,255,0.9)' }}>
+            <p className="text-xs mb-4" style={{ color: 'rgba(0,0,0,0.9)' }}>
               Payment confirmation and closing is done by the venue once they receive it.
             </p>
 
             <button
               onClick={() => setShowPayInstructions(false)}
               className="w-full py-3.5 rounded-xl font-semibold"
-              style={{ backgroundColor: '#1a1a2e', color: '#ffffff', cursor: 'pointer', border: 'none' }}
+              style={{ backgroundColor: '#000000', color: '#ffffff', cursor: 'pointer', border: 'none' }}
             >
               Got it
             </button>
@@ -4213,11 +4213,11 @@ return [...barProducts].sort((a, b) => {
         <div className="fixed inset-0 z-[9999] flex items-end justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}>
           <div
             className="w-full max-w-lg mx-auto rounded-t-3xl p-6 max-h-[82vh] overflow-y-auto scrollbar-hide"
-            style={{ backgroundColor: 'var(--amber)', color: '#1a1a2e' }}
+            style={{ backgroundColor: 'var(--amber)', color: '#000000' }}
           >
             <div className="text-center">
               <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'rgba(26,26,46,0.12)' }}>
-                <CheckCircle size={30} style={{ color: '#1a1a2e' }} />
+                <CheckCircle size={30} style={{ color: '#000000' }} />
               </div>
               <h2 className="text-xl font-bold mb-1">Order Accepted!</h2>
               <p className="text-sm" style={{ opacity: 0.75 }}>{acceptanceModal.message}</p>
@@ -4243,7 +4243,7 @@ return [...barProducts].sort((a, b) => {
             <button
               onClick={() => setAcceptanceModal({ show: false, orderTotal: '', message: '' })}
               className="w-full py-3.5 rounded-xl font-semibold mt-2"
-              style={{ backgroundColor: '#1a1a2e', color: 'var(--amber)', cursor: 'pointer', border: 'none' }}
+              style={{ backgroundColor: '#000000', color: 'var(--amber)', cursor: 'pointer', border: 'none' }}
             >
               OK
             </button>
@@ -4391,7 +4391,7 @@ return [...barProducts].sort((a, b) => {
                     value={reason.value}
                     checked={selectedRejectionReason === reason.value}
                     onChange={(e) => setSelectedRejectionReason(e.target.value)}
-                    className="w-4 h-4 text-[#FFF3F0]0 focus:ring-[#FF2E00]"
+                    className="w-4 h-4 text-[#FFF3F0]0 focus:ring-[#FF0000]"
                   />
                   <span className="text-sm text-gray-700">{reason.label}</span>
                 </label>
@@ -4475,7 +4475,7 @@ return [...barProducts].sort((a, b) => {
                 className="p-1.5 rounded-full hover:bg-white/10"
                 aria-label="Close promotions"
               >
-                <X size={18} style={{ color: 'rgba(255,255,255,0.7)' }} />
+                <X size={18} style={{ color: 'rgba(0,0,0,0.7)' }} />
               </button>
             </div>
 
@@ -4500,18 +4500,18 @@ return [...barProducts].sort((a, b) => {
               </div>
             ) : eligiblePromos.length === 0 ? (
               <div className="text-center py-12">
-                <Gift size={28} className="mx-auto mb-3" style={{ color: 'rgba(255,255,255,0.25)' }} />
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>No active offers right now — check back soon.</p>
+                <Gift size={28} className="mx-auto mb-3" style={{ color: 'rgba(0,0,0,0.25)' }} />
+                <p className="text-sm" style={{ color: 'rgba(0,0,0,0.6)' }}>No active offers right now — check back soon.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {eligiblePromos.map((promo: any) => (
-                  <div key={promo.id} className="rounded-xl p-4" style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div key={promo.id} className="rounded-xl p-4" style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-semibold text-white text-sm">{promo.name}</p>
                         {promo.description ? (
-                          <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{promo.description}</p>
+                          <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.6)' }}>{promo.description}</p>
                         ) : null}
                         <p className="text-xs mt-1.5 font-medium text-amber-400">
                           <Tag size={12} className="inline mr-1" />
@@ -4522,7 +4522,7 @@ return [...barProducts].sort((a, b) => {
                         onClick={() => handleRedeemPromo(promo)}
                         disabled={redeemingPromoId === promo.id}
                         className="shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50"
-                        style={{ backgroundColor: '#FF2E00', color: 'white', border: 'none', cursor: redeemingPromoId === promo.id ? 'default' : 'pointer' }}
+                        style={{ backgroundColor: '#FF0000', color: 'white', border: 'none', cursor: redeemingPromoId === promo.id ? 'default' : 'pointer' }}
                       >
                         {redeemingPromoId === promo.id ? 'Applying…' : 'Redeem'}
                       </button>
@@ -4557,7 +4557,7 @@ return [...barProducts].sort((a, b) => {
                     console.log('🪑 Table button clicked:', tableNum);
                     selectTable(tableNum);
                   }}
-                  className="aspect-square bg-[#FFF3F0] border-2 border-[#FFCDB8] rounded-lg hover:bg-[#FFE4DE] hover:border-[#FF9E7A] transition-all duration-200 flex items-center justify-center font-bold text-[#CC2500] hover:scale-105"
+                  className="aspect-square bg-[#FFF3F0] border-2 border-[#FFCDB8] rounded-lg hover:bg-[#FFE4DE] hover:border-[#FF9E7A] transition-all duration-200 flex items-center justify-center font-bold text-[#CC0000] hover:scale-105"
                 >
                   {tableNum}
                 </button>

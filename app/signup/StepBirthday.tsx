@@ -86,7 +86,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: '0.75rem',
     fontWeight: 700,
     color: 'var(--cream)',
@@ -102,7 +102,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
     border: '1px solid var(--amber-border)',
     borderRadius: 8,
     color: 'var(--cream)',
-    fontFamily: 'Lato, sans-serif',
+    fontFamily: 'Montserrat, sans-serif',
     fontSize: '1rem',
     outline: 'none',
     boxSizing: 'border-box',
@@ -130,7 +130,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
 
       {/* Heading */}
       <h1 style={{
-        fontFamily: "'Cormorant Garamond', serif",
+        fontFamily: "'Montserrat', sans-serif",
         fontSize: '2rem',
         fontWeight: 600,
         color: 'var(--cream)',
@@ -140,7 +140,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
         When's your birthday?
       </h1>
       <p style={{
-        fontFamily: 'Lato, sans-serif',
+        fontFamily: 'Montserrat, sans-serif',
         fontSize: '0.875rem',
         color: 'var(--muted)',
         textAlign: 'center',
@@ -208,7 +208,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
           placeholder={`e.g. ${new Date().getFullYear() - 25}`}
           style={inputStyle}
         />
-        <p style={{ fontFamily: 'Lato, sans-serif', fontSize: '0.75rem', color: 'var(--muted)', marginTop: 4 }}>
+        <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '0.75rem', color: 'var(--muted)', marginTop: 4 }}>
           We never share your age. Used only for age-gated offers.
         </p>
       </div>
@@ -222,7 +222,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
           background: 'rgba(220,38,38,0.08)',
         }}>
           <AlertCircle size={14} style={{ color: 'var(--danger)', flexShrink: 0 }} />
-          <span style={{ fontFamily: 'Lato, sans-serif', fontSize: '0.8125rem', color: 'var(--danger)' }}>
+          <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '0.8125rem', color: 'var(--danger)' }}>
             {error}
           </span>
         </div>
@@ -238,7 +238,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
           padding: '14px',
           background: canSave && !saving ? 'var(--amber)' : 'var(--amber-soft)',
           color: 'var(--ink)',
-          fontFamily: 'Lato, sans-serif',
+          fontFamily: 'Montserrat, sans-serif',
           fontSize: '1rem',
           fontWeight: 700,
           border: 'none',
@@ -261,7 +261,7 @@ export default function StepBirthday({ userId, onSaved, onSkip }: StepBirthdayPr
           style={{
             background: 'none', border: 'none',
             color: 'var(--muted)',
-            fontFamily: 'Lato, sans-serif',
+            fontFamily: 'Montserrat, sans-serif',
             fontSize: '0.8rem',
             cursor: saving ? 'not-allowed' : 'pointer',
             padding: '4px 8px',

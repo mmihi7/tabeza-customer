@@ -8,7 +8,7 @@ export default function PrivacyPromiseStrip() {
         borderRadius: '0.375rem',
         padding: '0.625rem 0.875rem',
         color: 'var(--cream)',
-        fontFamily: 'Lato, sans-serif',
+        fontFamily: 'Montserrat, sans-serif',
         fontSize: '0.8125rem',
       }}
     >

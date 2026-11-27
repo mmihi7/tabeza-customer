@@ -675,7 +675,7 @@ function SignupContent() {
               style={{
                 width: '100%',
                 backgroundColor: loading ? 'var(--ink3)' : 'var(--amber)',
-                color: 'white',
+                color: loading ? '#6B6B6B' : 'white',
                 padding: '8px 16px',
                 borderRadius: 8,
                 fontWeight: 500,

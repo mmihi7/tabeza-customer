@@ -56,7 +56,7 @@ export default function StepIdentity({
       {/* ── Heading — Requirement 8.1 ──────────────────────────────────── */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontFamily: "'Montserrat', Georgia, serif",
           fontSize: '1.75rem',
           fontWeight: 600,
           color: 'var(--cream)',
@@ -68,7 +68,7 @@ export default function StepIdentity({
       </h1>
       <p
         style={{
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontSize: '0.9375rem',
           color: 'var(--muted)',
           marginBottom: '2rem',
@@ -106,7 +106,7 @@ export default function StepIdentity({
                 {/* Option label */}
                 <span
                   style={{
-                    fontFamily: "'Lato', sans-serif",
+                    fontFamily: "'Montserrat', sans-serif",
                     fontWeight: 700,
                     fontSize: '0.9375rem',
                     color: 'var(--cream)',
@@ -121,7 +121,7 @@ export default function StepIdentity({
                 {mode === 'named' && (
                   <span
                     style={{
-                      fontFamily: "'Lato', sans-serif",
+                      fontFamily: "'Montserrat', sans-serif",
                       fontSize: '0.8125rem',
                       color: 'var(--muted)',
                       display: 'block',
@@ -149,7 +149,7 @@ export default function StepIdentity({
                       border: '1.5px solid var(--amber)',
                       borderRadius: '0.375rem',
                       padding: '0.625rem 0.875rem',
-                      fontFamily: "'Lato', sans-serif",
+                      fontFamily: "'Montserrat', sans-serif",
                       fontSize: '0.9375rem',
                       color: 'var(--cream)',
                       outline: 'none',
@@ -163,7 +163,7 @@ export default function StepIdentity({
               {mode === 'anonymous' && isSelected && !loyaltyHidden && (
                 <p
                   style={{
-                    fontFamily: "'Lato', sans-serif",
+                    fontFamily: "'Montserrat', sans-serif",
                     fontStyle: 'italic',
                     fontSize: '0.8125rem',
                     color: 'var(--muted)',
@@ -189,7 +189,7 @@ export default function StepIdentity({
         style={{
           background: 'var(--amber)',
           color: 'var(--ink)',
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontWeight: 700,
           fontSize: '1rem',
           border: 'none',
@@ -210,7 +210,7 @@ export default function StepIdentity({
         style={{
           background: 'transparent',
           color: 'var(--muted)',
-          fontFamily: "'Lato', sans-serif",
+          fontFamily: "'Montserrat', sans-serif",
           fontWeight: 400,
           fontSize: '0.9375rem',
           border: '1.5px solid var(--border)',
