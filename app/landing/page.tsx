@@ -134,7 +134,7 @@ export default function LandingPage() {
                       </div>
                       <div>
                         <div className="font-semibold text-sm" style={{ color: 'var(--cream)' }}>Pay Securely</div>
-                        <div className="text-xs" style={{ color: 'var(--muted)' }}>M-Pesa & card payments</div>
+                        <div className="text-xs" style={{ color: 'var(--muted)' }}>Card, mobile money & cash</div>
                       </div>
                     </div>
                   </div>
@@ -173,7 +173,7 @@ export default function LandingPage() {
               step="3"
               icon={<CreditCard size={32} style={{ color: 'var(--amber)' }} />}
               title="Pay & Go"
-              description="View your live balance and pay securely via M-Pesa or card. No waiting for the bill."
+              description="View your live balance and pay securely by card, mobile money, or cash. No waiting for the bill."
             />
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function LandingPage() {
             <FeatureCard
               icon={<Shield size={32} style={{ color: 'var(--amber)' }} />}
               title="Secure Payments"
-              description="Pay via M-Pesa or card directly in the app. Your payment info stays secure."
+              description="Pay by card or mobile money directly in the app, or settle in cash. Your payment info stays secure."
             />
             <FeatureCard
               icon={<MapPin size={32} style={{ color: 'var(--amber)' }} />}
@@ -369,7 +369,7 @@ const CUSTOMER_FAQS = [
   },
   {
     q: 'How do I pay?',
-    a: 'Pay directly in the app using M-Pesa or card. Your payment is processed instantly and your tab closes automatically.',
+    a: 'Pay in the app by card or mobile money, or settle in cash with your server. Your payment is processed instantly and your tab closes automatically.',
   },
   {
     q: 'What are loyalty badges?',
@@ -377,7 +377,7 @@ const CUSTOMER_FAQS = [
   },
   {
     q: 'Is my data secure?',
-    a: 'Yes. We use industry-standard encryption and never share your personal data with third parties. Your payment information is processed securely through M-Pesa.',
+    a: 'Yes. We use industry-standard encryption and never share your personal data with third parties. Payments are processed securely, whether you pay by card, mobile money, or cash.',
   },
   {
     q: 'Can I split the bill with friends?',

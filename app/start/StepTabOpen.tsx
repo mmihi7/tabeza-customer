@@ -85,7 +85,7 @@ export default function StepTabOpen({
           { label: 'Venue',        value: venueName },
           { label: 'Appearing as', value: identityLabel },
           { label: 'Spend tier',   value: badgeLabel, color: badgeColor },
-          { label: 'Payment',      value: 'M-Pesa on close' },
+          { label: 'Payment',      value: 'Pay on close' },
         ].map(({ label, value, color }) => (
           <div
             key={label}

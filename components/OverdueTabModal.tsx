@@ -139,7 +139,7 @@ export const OverdueTabModal: React.FC<OverdueTabModalProps> = ({
 
           {/* Helper text */}
           <p className="text-center text-xs text-gray-400 mt-4">
-            Reopen your tab to continue ordering, or pay the outstanding balance now via M-Pesa.
+            Reopen your tab to continue ordering, or pay the outstanding balance now.
           </p>
         </div>
       </div>
