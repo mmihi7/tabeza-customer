@@ -380,6 +380,85 @@ function ConsentContent() {
     }
   };
 
+  /**
+   * Detect an existing open/overdue tab for this customer at a venue and route
+   * the guest straight back into it — instead of treating a returning guest as
+   * a brand-new tab entry.
+   *
+   * Returns true when an existing tab was handled (open tab → redirect to /menu,
+   * overdue tab → pay/reopen modal) and the caller should stop; false when there
+   * is no existing tab and the caller should continue into the new-tab flow.
+   */
+  const handleExistingTabCheck = async (
+    barId: string,
+    barName: string,
+    barSchedule?: BarSchedule
+  ): Promise<boolean> => {
+    let existingTab: any = null;
+
+    if (user?.id) {
+      try {
+        const res = await fetch(`/api/tabs/by-customer?customerId=${user.id}&barId=${barId}`);
+        if (res.ok) {
+          const body = await res.json();
+          if (body.tab) existingTab = body.tab;
+        }
+      } catch (e) {
+        console.warn('⚠️ Could not check existing tab via API:', e);
+      }
+    }
+
+    if (!existingTab) return false;
+
+    // Overdue — customer must settle before continuing (requirements 2.1, 2.2).
+    if (existingTab.status === 'overdue') {
+      setOverdueTab(existingTab);
+      setBarName(barName);
+      // Without a schedule (venue tapped from the list) default to the reopen
+      // modal; the reopen API re-checks business hours itself.
+      if (barSchedule && !isWithinBusinessHours(barSchedule)) {
+        setShowOverduePaymentModal(true);
+      } else {
+        setShowOverdueModal(true);
+      }
+      setLoading(false);
+      return true;
+    }
+
+    // Open tab — continue it, never start a new one.
+    setRedirecting(true);
+    storeActiveTab(barId, existingTab);
+    sessionStorage.setItem('currentTab', JSON.stringify(existingTab));
+    sessionStorage.setItem('barName', barName);
+
+    let displayName: string;
+    try {
+      const notes = JSON.parse(existingTab.notes || '{}');
+      displayName = notes.has_nickname && notes.display_name
+        ? notes.display_name
+        : (notes.display_name || `Tab ${existingTab.tab_number}`);
+    } catch {
+      displayName = `Tab ${existingTab.tab_number}`;
+    }
+    sessionStorage.setItem('displayName', displayName);
+
+    showToast({
+      type: 'success',
+      title: 'Welcome Back!',
+      message: `Continuing to your existing tab at ${barName}`,
+    });
+
+    setTimeout(() => {
+      try {
+        router.replace('/menu');
+      } catch (err) {
+        console.error('❌ Router.replace failed:', err);
+      }
+    }, 500);
+
+    return true;
+  };
+
   const loadBarInfo = async (slug: string) => {
     try {
       console.log('🔍 Loading bar info for slug:', slug);
@@ -428,109 +507,24 @@ function ConsentContent() {
       // Existing tab / overdue / business-hours checks still run first (below).
       setSelectedVenue({ id: bar.id, slug, name: bar.name || 'Bar' });
 
-      // Check if bar is currently open for business BEFORE showing consent form
+      // Existing tab / business-hours checks BEFORE showing the consent form.
       try {
-        // First check if user has existing tabs for this bar.
-        // Use the API route (service role) to bypass RLS — direct client queries are blocked.
-        const deviceId = await getDeviceId(); // still needed for new tab creation below
-        let existingTabs: any[] = [];
-
-        if (user?.id) {
-          try {
-            const res = await fetch(`/api/tabs/by-customer?customerId=${user.id}&barId=${bar.id}`);
-            if (res.ok) {
-              const body = await res.json();
-              if (body.tab) existingTabs = [body.tab];
-            }
-          } catch (e) {
-            console.warn('⚠️ Could not check existing tab via API:', e);
-          }
+        const handled = await handleExistingTabCheck(bar.id, bar.name || 'Bar', bar as BarSchedule);
+        if (handled) {
+          // Open tab → redirected to /menu; overdue → pay/reopen modal shown.
+          return;
         }
 
-        // Allow access if user has existing tabs (open or overdue) - they need to pay!
-        const hasExistingTab = existingTabs.length > 0;
-        
-        if (hasExistingTab) {
-          console.log('✅ User has existing tab, redirecting directly to menu');
-          console.log('📊 Existing tab data:', existingTabs[0]);
-          
-          const existingTab = existingTabs[0];
+        // No existing tab — check business hours for a brand-new tab.
+        // The shared evaluator is timezone-aware and understands both the array
+        // and legacy object shape of business_hours_advanced.
+        const openState = getVenueOpenState(bar as BarSchedule);
 
-          // Overdue status branch — intercept before the open-tab redirect (requirements 2.1, 2.2)
-          if (existingTab.status === 'overdue') {
-            setOverdueTab(existingTab);
-            if (isWithinBusinessHours(bar)) {
-              setShowOverdueModal(true);
-            } else {
-              setShowOverduePaymentModal(true);
-            }
-            setLoading(false);
-            return;
-          }
-          // existing open-tab redirect block preserved intact below
-
-          // Set redirecting state to prevent showing consent form
-          setRedirecting(true);
-          
-          // Store the existing tab data and redirect to menu
-          storeActiveTab(bar.id, existingTab);
-          sessionStorage.setItem('currentTab', JSON.stringify(existingTab));
-          sessionStorage.setItem('barName', bar.name);
-          
-          // Get display name from existing tab
-          let displayName: string;
-          try {
-            const notes = JSON.parse(existingTab.notes || '{}');
-            // If user chose a nickname, show it instead of tab number
-            if (notes.has_nickname && notes.display_name) {
-              displayName = notes.display_name;
-            } else {
-              displayName = notes.display_name || `Tab ${existingTab.tab_number}`;
-            }
-            console.log('📝 Display name from notes:', displayName);
-          } catch (error) {
-            displayName = `Tab ${existingTab.tab_number}`;
-            console.log('📝 Fallback display name:', displayName);
-          }
-          sessionStorage.setItem('displayName', displayName);
-          
-          // Redirect to menu instead of showing consent form
-          showToast({
-            type: 'success',
-            title: 'Welcome Back!',
-            message: `Continuing to your existing tab at ${bar.name}`
-          });
-          
-          console.log('🔄 Redirecting to menu in 500ms...');
-          console.log('🔄 Current router state:', router);
-          console.log('🔄 Tab data stored:', existingTab);
-          setTimeout(() => {
-            console.log('🔄 Executing redirect to /menu NOW');
-            try {
-              router.replace('/menu');
-              console.log('✅ Router.replace called successfully');
-            } catch (err) {
-              console.error('❌ Router.replace failed:', err);
-            }
-          }, 500);
-          
-          // Keep loading state true to prevent showing consent form during redirect
-          return; // Don't show consent form and don't call setLoading(false)
-        } else {
-          // Check business hours only for new customers.
-          // The shared evaluator is timezone-aware and understands both the array
-          // and legacy object shape of business_hours_advanced — the inline copy
-          // that used to live here read the browser's clock and indexed that
-          // column as a day-keyed object, so it was wrong for every
-          // advanced-hours venue.
-          const openState = getVenueOpenState(bar as BarSchedule);
-
-          if (!openState.isOpen) {
-            // Show bar closed page instead of consent form
-            showVenueClosed();
-            setLoading(false);
-            return; // Don't show consent form
-          }
+        if (!openState.isOpen) {
+          // Show bar closed page instead of consent form
+          showVenueClosed();
+          setLoading(false);
+          return; // Don't show consent form
         }
       } catch (error) {
         console.error('Error checking business hours:', error);
@@ -1151,13 +1145,18 @@ function ConsentContent() {
             try {
               const { data: v } = await (supabase as any)
                 .from('bars')
-                .select('latitude, longitude, location_check_enabled')
+                .select('latitude, longitude, location_check_enabled, timezone, business_hours_mode, business_hours_simple, business_hours_advanced, business_24_hours')
                 .eq('id', venue.id)
                 .maybeSingle();
               setVenueCoords(v && v.latitude != null && v.longitude != null
                 ? { latitude: v.latitude, longitude: v.longitude }
                 : null);
               setLocationCheckEnabled(v ? v.location_check_enabled !== false : true);
+
+              // If the guest already has an open/overdue tab at this venue,
+              // continue it instead of walking them through the new-tab wizard.
+              const handled = await handleExistingTabCheck(venue.id, venue.name, v as BarSchedule);
+              if (handled) return;
             } catch {
               setVenueCoords(null);
             }

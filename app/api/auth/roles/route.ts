@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
       type: 'crew',
       label: 'Waiter',
       description: 'Find shifts and manage your work',
-      url: `${crewUrl}/waiter`,
+      url: `${crewUrl}/start`,
     })
   }
 
