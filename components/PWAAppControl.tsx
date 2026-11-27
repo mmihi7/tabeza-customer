@@ -121,7 +121,9 @@ export default function PWAAppControl() {
       if (reg.installing) await newWorkerInstalled;
       if (reg.waiting) {
         setUpdateAvailable(true);
-        setMessage('An update is ready to install.');
+        setMessage('Update found — applying…');
+        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        window.setTimeout(() => window.location.reload(), 2000);
       } else {
         setUpdateAvailable(false);
         setMessage('Tabeza is up to date.');
@@ -131,17 +133,6 @@ export default function PWAAppControl() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const applyUpdate = () => {
-    if (!registration?.waiting) {
-      void checkForUpdates();
-      return;
-    }
-    setBusy(true);
-    registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-    setMessage('Applying update…');
-    window.setTimeout(() => window.location.reload(), 2000);
   };
 
   return (
@@ -156,8 +147,7 @@ export default function PWAAppControl() {
       </div>
       <div className="flex flex-wrap gap-2">
         {!installed && deferredPrompt && <button type="button" onClick={installApp} disabled={busy} className="rounded-lg px-3 py-2 text-sm font-semibold" style={{ background: '#FF0000', color: '#fff' }}><Download size={15} className="inline mr-1" />Install app</button>}
-        {installed && <button type="button" onClick={checkForUpdates} disabled={busy} className="rounded-lg px-3 py-2 text-sm font-semibold" style={{ background: 'rgba(0,0,0,0.07)', border: '1px solid rgba(0,0,0,0.12)', color: '#1a1a1a' }}><RefreshCw size={15} className="inline mr-1" />{busy ? 'Checking…' : 'Check for updates'}</button>}
-        {installed && updateAvailable && <button type="button" onClick={applyUpdate} disabled={busy} className="rounded-lg px-3 py-2 text-sm font-semibold" style={{ background: '#FF0000', color: '#fff' }}>Update now</button>}
+        {installed && <button type="button" onClick={checkForUpdates} disabled={busy} className="rounded-lg px-3 py-2 text-sm font-semibold" style={{ background: '#FF0000', color: '#fff' }}><RefreshCw size={15} className="inline mr-1" />{busy ? 'Updating…' : 'Update'}</button>}
       </div>
       {message && <p role="status" className="mt-2 text-xs" style={{ color: '#6B6B6B' }}>{message}</p>}
       {!installed && !deferredPrompt && <p className="mt-2 text-xs" style={{ color: '#6B6B6B' }}>{isIos ? 'In Safari, tap Share, then “Add to Home Screen.”' : 'Use your browser’s menu and choose “Install app” or “Add to Home Screen.”'}</p>}
