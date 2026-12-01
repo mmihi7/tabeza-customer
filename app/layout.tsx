@@ -8,6 +8,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import { AuthProvider } from '@/contexts/AuthContext';
+import ChatWidget from '@/components/ChatWidget';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,6 +65,7 @@ export default function RootLayout({
               <PWAInstallPrompt />
               <PWAUpdateManager />
               {children}
+              <ChatWidget app="customer" />
             </ToastProvider>
           </AuthProvider>
         </DeviceInitializer>
