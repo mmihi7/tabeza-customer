@@ -21,13 +21,36 @@ export async function GET(
 
     const { data: bar, error: barError } = await (supabase as any)
       .from('bars')
-      .select('id, name, role_card_images')
+      .select('id, name')
       .eq('id', barId)
       .maybeSingle()
 
     if (barError || !bar?.id) {
       return NextResponse.json({ error: 'Venue not found' }, { status: 404 })
     }
+
+    // Key staff — the venue's guest-facing people (name + title + photo),
+    // managed in tabeza-staff Settings → Users. This is what the customer
+    // "open my tab" confirm step shows, replacing the old fixed
+    // Manager/Supervisor/Chef role cards.
+    const { data: keyStaffRows, error: keyStaffError } = await (supabase as any)
+      .from('venue_key_staff')
+      .select('id, name, title, photo_url, sort_order')
+      .eq('bar_id', barId)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true })
+
+    if (keyStaffError) {
+      console.error('[venue/team] key staff error:', keyStaffError.message)
+    }
+
+    const keyStaff = (keyStaffRows ?? []).map((s: any) => ({
+      id: s.id,
+      name: s.name || '',
+      title: s.title || '',
+      photo_url: s.photo_url || null,
+      sort_order: s.sort_order ?? 0,
+    }))
 
     const { data: roster, error } = await (supabase as any)
       .from('bar_crew_members')
@@ -55,7 +78,7 @@ export async function GET(
     if (error) {
       console.error('[venue/team] roster error:', error.message)
       // Fall back to an empty team instead of failing the whole page.
-      return NextResponse.json({ team: [], roleImages: {} })
+      return NextResponse.json({ team: [], keyStaff })
     }
 
     const team = (roster ?? [])
@@ -73,14 +96,9 @@ export async function GET(
       }))
       .filter((m: any) => m.id && m.display_name)
 
-    // Venue-uploaded role card images (Settings → Roles in tabeza-staff) —
-    // used by ManagerChefCards to replace the default Icons8 icons when a
-    // slot has no rostered person's photo.
-    const roleImages: Record<string, string | null> = bar.role_card_images ?? {}
-
-    return NextResponse.json({ team, roleImages })
+    return NextResponse.json({ team, keyStaff })
   } catch (err) {
     console.error('[venue/team] unexpected:', err)
-    return NextResponse.json({ team: [], roleImages: {} })
+    return NextResponse.json({ team: [], keyStaff: [] })
   }
 }

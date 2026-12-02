@@ -87,7 +87,7 @@ export default function StepConfirm({
         </div>
       </div>
 
-      {/* Venue roster — manager + supervisor + chef (all three slots always render) */}
+      {/* Key staff — the venue's guest-facing people (name + title + photo) */}
       <ManagerChefCards barId={barId} />
 
       {/* Divider */}

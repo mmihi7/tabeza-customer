@@ -1,96 +1,78 @@
 'use client'
 
-// ManagerChefCards — the people a guest is most likely to want to reach at a
-// venue, shown on the "Connecting to <venue>" confirm step before the tab opens.
+// KeyStaffCards — the venue's key staff (name + title + photo) shown on the
+// "Connecting to <venue>" confirm step before the tab opens. Managed in
+// tabeza-staff Settings → Users, plan-limited (Core = 3, Growth = 12), and
+// separate from the crew marketplace and login-access staff.
 //
-// All slots always render. An unfilled slot is the nudge: it tells the guest
-// who runs the room, the floor and the kitchen, and tells the venue there is a
-// visible gap worth filling. Data comes from the venue roster (bar_crew_members)
-// via /api/venue/team/[barId] — the same source the "Our team" modal uses.
+// Renders whatever the venue has configured (dynamic count), with an
+// initial-letter avatar as the fallback when no photo is uploaded.
 
 import { useEffect, useState } from 'react'
-import type { VenueTeamMember } from './VenueCrewModal'
 
-interface ManagerChefCardsProps {
+interface KeyStaff {
+  id: string
+  name: string
+  title: string
+  photo_url: string | null
+  sort_order: number
+}
+
+interface KeyStaffCardsProps {
   barId: string | null | undefined
 }
 
-interface Slot {
-  role: string
-  title: string
-  emoji: string
-  accent: string
-  /** Branded fallback shown when the slot has no real face photo yet. */
-  icon?: string
-}
-
-/**
- * Fixed order, always all three. Image precedence per slot: rostered person's
- * photo → venue-uploaded role image (Settings → Roles, tabeza-staff) →
- * Icons8 icon → emoji (last resort if the image ever fails to load).
- */
-const SLOTS: Slot[] = [
-  { role: 'manager',    title: 'Manager',    emoji: '\u{1F9D1}\u{1F4BC}', accent: '#FFB300', icon: '/role-manager.png' },
-  { role: 'supervisor', title: 'Supervisor', emoji: '\u{1F9D1}\u{1F4BC}', accent: '#2dd4bf', icon: '/role-supervisor.png' },
-  { role: 'chef',       title: 'Chef',       emoji: '\u{1F9D1}\u{1F373}', accent: '#f97316', icon: '/role-chef.png' },
-]
-
-export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
-  const [team, setTeam] = useState<VenueTeamMember[]>([])
-  const [roleImages, setRoleImages] = useState<Record<string, string | null>>({})
+export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
+  const [staff, setStaff] = useState<KeyStaff[]>([])
 
   useEffect(() => {
     if (!barId) {
-      setTeam([])
-      setRoleImages({})
+      setStaff([])
       return
     }
     let cancelled = false
     fetch(`/api/venue/team/${encodeURIComponent(barId)}`)
-      .then((res) => (res.ok ? res.json() : { team: [], roleImages: {} }))
+      .then((res) => (res.ok ? res.json() : { keyStaff: [] }))
       .then((data) => {
         if (cancelled) return
-        setTeam((data.team ?? []) as VenueTeamMember[])
-        setRoleImages((data.roleImages ?? {}) as Record<string, string | null>)
+        setStaff((data.keyStaff ?? []) as KeyStaff[])
       })
       .catch(() => {
-        if (!cancelled) {
-          setTeam([])
-          setRoleImages({})
-        }
+        if (!cancelled) setStaff([])
       })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [barId])
 
-  // First rostered person wins each slot; extra managers/chefs stay in "Our team".
-  return (
-    <>
-      <div style={{ display: 'flex', gap: '0.625rem', marginBottom: '0.625rem' }}>
-      {SLOTS.map((slot) => {
-        const member = team.find((m) => m.role === slot.role)
-        const photo = member?.face_thumbnail_url || member?.face_photo_url
-        // Venue-uploaded image (Settings → Roles) beats the default icon when
-        // the seat has no rostered person's photo.
-        const venueImage = (!photo && roleImages[slot.role]) || null
-        // The endpoint drops roster rows with no display_name, so an empty name
-        // means the slot is unfilled.
-        const name = member?.display_name ?? ''
-        const filled = name !== ''
+  if (staff.length === 0) return null
 
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '0.625rem',
+        marginBottom: '0.625rem',
+      }}
+    >
+      {staff.map((s) => {
+        const initial = (s.name || '?').trim().charAt(0).toUpperCase()
         return (
           <div
-            key={slot.role}
+            key={s.id}
             style={{
-              flex: 1,
-              minWidth: 0,
-              border: `1px solid ${filled ? slot.accent + '55' : 'var(--border)'}`,
-              background: filled ? slot.accent + '0D' : 'rgba(0,0,0,0.02)',
+              flex: '1 1 92px',
+              minWidth: 84,
+              maxWidth: 140,
+              border: '1px solid var(--border)',
+              background: 'var(--amber-pale)',
               borderRadius: '0.5rem',
-              padding: '0.875rem 0.625rem',
+              padding: '0.75rem 0.5rem',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: '0.5rem',
+              gap: '0.45rem',
             }}
           >
             <div
@@ -100,31 +82,23 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
                 borderRadius: '50%',
                 flexShrink: 0,
                 overflow: 'hidden',
-                background: 'var(--amber-pale)',
+                background: 'var(--fill-2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.15rem',
-                lineHeight: 1,
-                opacity: filled ? 1 : 0.55,
+                color: 'var(--accent-text)',
+                fontSize: '1.1rem',
+                fontWeight: 700,
               }}
             >
-              {photo ? (
-                <img src={photo} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              ) : venueImage ? (
+              {s.photo_url ? (
                 <img
-                  src={venueImage}
-                  alt=""
+                  src={s.photo_url}
+                  alt={s.name}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-              ) : slot.icon ? (
-                <img
-                  src={slot.icon}
-                  alt={slot.emoji}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                />
               ) : (
-                <span aria-hidden="true">{slot.emoji}</span>
+                <span aria-hidden="true">{initial}</span>
               )}
             </div>
 
@@ -132,71 +106,38 @@ export default function ManagerChefCards({ barId }: ManagerChefCardsProps) {
               <p
                 style={{
                   fontFamily: "'Montserrat', sans-serif",
-                  fontSize: '0.625rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: filled ? slot.accent : 'var(--muted)',
-                  marginBottom: '0.125rem',
-                }}
-              >
-                {slot.title}
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Montserrat', sans-serif",
                   fontSize: '0.8125rem',
-                  fontWeight: filled ? 700 : 400,
-                  fontStyle: filled ? 'normal' : 'italic',
-                  color: filled ? 'var(--cream)' : 'var(--muted)',
+                  fontWeight: 700,
+                  color: 'var(--cream)',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
+                  marginBottom: '0.1rem',
                 }}
               >
-                {filled ? name : '(unassigned)'}
+                {s.name}
               </p>
+              {s.title ? (
+                <p
+                  style={{
+                    fontFamily: "'Montserrat', sans-serif",
+                    fontSize: '0.625rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: 'var(--accent-text)',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {s.title}
+                </p>
+              ) : null}
             </div>
           </div>
         )
       })}
-      </div>
-
-      {/* Required attribution for the role card icons (Icons8) */}
-      <p
-        style={{
-          fontFamily: "'Montserrat', sans-serif",
-          fontSize: '0.625rem',
-          color: 'var(--muted)',
-          textAlign: 'center',
-          lineHeight: 1.5,
-          marginBottom: '1rem',
-        }}
-      >
-        <a href="https://icons8.com/icon/12313/manager" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Manager
-        </a>{' '}
-        icon by{' '}
-        <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Icons8
-        </a>
-        {' · '}
-        <a href="https://icons8.com/icon/23288/chef" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Chef
-        </a>{' '}
-        icon by{' '}
-        <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Icons8
-        </a>
-        {' · '}
-        <a href="https://icons8.com/icon/UxhvsTk41ftA/account-skin-type-5" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Account Skin Type 5
-        </a>{' '}
-        icon by{' '}
-        <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>
-          Icons8
-        </a>
-      </p>
-    </>
+    </div>
   )
 }
