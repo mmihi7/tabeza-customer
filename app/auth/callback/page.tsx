@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { resolvePostAuthRoute } from '@/lib/auth-routing'
 
 export default function AuthCallbackPage() {
   const router = useRouter()
@@ -70,10 +71,8 @@ export default function AuthCallbackPage() {
             })
             if (rolesRes.ok) {
               const { roles } = await rolesRes.json()
-              if (roles.length > 1) {
-                router.replace('/select-role')
-                return
-              }
+              router.replace(resolvePostAuthRoute(roles))
+              return
             }
 
             router.replace('/start')
@@ -112,7 +111,7 @@ export default function AuthCallbackPage() {
       } else if (type === 'recovery') {
         router.replace('/reset-password')
       } else {
-        // Magic link login — check for multiple roles
+        // Magic link login — route by detected roles
         try {
           const { data: { session } } = await supabase.auth.getSession()
           if (session) {
@@ -121,10 +120,8 @@ export default function AuthCallbackPage() {
             })
             if (rolesRes.ok) {
               const { roles } = await rolesRes.json()
-              if (roles.length > 1) {
-                router.replace('/select-role')
-                return
-              }
+              router.replace(resolvePostAuthRoute(roles))
+              return
             }
           }
         } catch {

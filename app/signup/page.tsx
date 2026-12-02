@@ -229,7 +229,12 @@ function SignupContent() {
       if (error) {
         // Nothing was created, so there is nothing to protect against a retry.
         setLastSignupAttempt(0)
-        if (error.status === 429) {
+        if (/already registered/i.test(error.message)) {
+          // The email already belongs to a confirmed account (shown when
+          // "Confirm email" or "Confirm phone" is disabled) — no email was sent.
+          showToast({ type: 'info', title: 'Account already exists', message: 'This email already has a Tabeza account. Sign in instead.' })
+          router.push('/login')
+        } else if (error.status === 429) {
           showToast({
             type: 'error',
             title: 'Rate Limit Exceeded',
@@ -248,8 +253,8 @@ function SignupContent() {
         }
         showToast({ type: 'success', title: 'Account Created', message: 'Welcome to Tabeza' })
         setStep('name')
-      } else {
-        // Confirmation required: a real verification email was sent.
+      } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length > 0) {
+        // New unconfirmed user — a real verification email was sent.
         try {
           sessionStorage.setItem(PENDING_VERIFY_KEY, email)
         } catch {
@@ -258,6 +263,16 @@ function SignupContent() {
         setPendingVerifyEmail(email)
         showToast({ type: 'success', title: 'Account Created', message: 'Check your email to confirm your address' })
         setStep('name')
+      } else {
+        // Existing confirmed account — Supabase returns an obfuscated user
+        // (null or empty identities) and sends NO email. Point them at sign in.
+        try {
+          sessionStorage.removeItem(PENDING_VERIFY_KEY)
+        } catch {
+          /* storage unavailable — non-fatal */
+        }
+        showToast({ type: 'info', title: 'Account already exists', message: 'This email already has a Tabeza account. Sign in instead.' })
+        router.push('/login')
       }
     } catch (error) {
       showToast({ type: 'error', title: 'Signup Failed', message: 'An unexpected error occurred' })
