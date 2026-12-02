@@ -2,9 +2,9 @@
 //
 // One file, used identically by tabeza-staff, tabeza-customer and tabeza-crew.
 // It answers from a small knowledge base deterministically (no key required)
-// and, when a Kimi (Moonshot)-compatible config is supplied (endpoint + key), upgrades
-// to the model grounded on the same facts. The config is managed from the
-// system-admin screen and passed in by the route — never baked into the app.
+// and, when a Kimi (Moonshot)-compatible config is supplied (endpoint + key),
+// upgrades to the model grounded on the same facts. The config is managed from
+// the system-admin screen and passed in by the route — never baked into the app.
 
 export type ChatApp = 'staff' | 'customer' | 'crew'
 
@@ -39,8 +39,42 @@ const HUMAN: ChatAction = { type: 'human', label: 'Talk to us', href: 'mailto:he
 
 const PRICING = 'Plans: Core KES 1,000/month (KES 500/month yearly). Growth KES 2,000/month (KES 1,000/month yearly). PAYG KES 5 per receipt, min 100.'
 
+// ── Brand facts ─────────────────────────────────────────────────────────────
+// The ground truth the assistant answers from. Keep these in sync with the
+// landing page ("What is Tabeza?") and PRODUCT.md.
+
+const ABOUT_TABEZA =
+  'Tabeza is a digital tab management platform for Kenyan hospitality venues. ' +
+  'It turns every customer tab — orders, balances, payments, receipts, shifts and loyalty — ' +
+  'into one visible, cash-accountable record, and turns that activity into actionable intelligence. ' +
+  'Venues keep the POS and printers they already run; the optional Docket capture agent reads the ' +
+  'receipt stream with zero POS cooperation.'
+
+const ABOUT_APP: Record<ChatApp, string> = {
+  staff:
+    'The Tabeza venue app is the operations hub: manage tabs and menus, post shifts and hire crew, ' +
+    'run loyalty and customer badges, and review receipts — without changing your POS.',
+  customer:
+    'The Tabeza customer app lets you open a tab at a venue, order and pay from your phone, ' +
+    'save favourite venues, and earn loyalty badges. It is free — you only pay for what you order.',
+  crew:
+    'The Tabeza crew app lets hospitality workers find and take shifts, manage their profile, ' +
+    'photos and availability, and track earnings and tips. It is free to use.',
+}
+
+// Keywords that identify "what is this / who are you / what does it do" so the
+// brand pitch is always the answer to that question — the FAQ can't beat it.
+// Deliberately no bare "about"/"what is"/"what does": those match off-topic
+// questions like "write a poem about the weather" and misroute them.
+const ABOUT_KEYWORDS = [
+  'what is tabeza', 'what is this app', 'what does tabeza', 'what does this app',
+  'what exactly', 'explain', 'overview', 'who are you', 'who is tabeza',
+  'what do you do', 'how does it work', 'how does tabeza work', 'this app', 'about tabeza',
+]
+
 const KB: Record<ChatApp, FaqEntry[]> = {
   staff: [
+    { keywords: ABOUT_KEYWORDS, answer: `${ABOUT_TABEZA} ${ABOUT_APP.staff}`, action: { type: 'signup', label: 'See plans & pricing', url: '/landing#pricing' } },
     { keywords: ['price', 'pricing', 'cost', 'plan', 'subscribe', 'billing', 'pay', 'core', 'growth', 'payg', 'how much'], answer: `${PRICING} Manage your plan under Settings → Plan & billing.`, action: { type: 'open', label: 'Plan & billing', path: '/settings#billing-section' } },
     { keywords: ['receipt', 'pos', 'printer', 'docket', 'capture', 'itemise', 'till'], answer: 'Docket reads the receipt stream from the POS you already run and itemises every bill automatically. No POS cooperation, works offline.', action: { type: 'open', label: 'Get Docket', path: '/download' } },
     { keywords: ['shift', 'staff', 'crew', 'hire', 'marketplace', 'schedule', 'waiter'], answer: 'Post shifts and hire waitstaff from the crew marketplace. Staff apply, you accept, the shift is scheduled.', action: { type: 'open', label: 'Open marketplace', path: '/marketplace' } },
@@ -48,12 +82,14 @@ const KB: Record<ChatApp, FaqEntry[]> = {
     { keywords: ['contact', 'support', 'help', 'human', 'agent', 'email', 'call', 'whatsapp'], answer: 'Our team is happy to help — email hello@tabeza.co.ke.', action: HUMAN },
   ],
   customer: [
+    { keywords: ABOUT_KEYWORDS, answer: `${ABOUT_TABEZA} ${ABOUT_APP.customer}` },
     { keywords: ['tab', 'open', 'order', 'pay', 'payment', 'balance', 'mpesa', 'bill'], answer: 'Open a tab at a venue, order and pay from your phone. Your running balance stays visible and you settle with M-Pesa or cash.' },
     { keywords: ['saved', 'favorite', 'favourite', 'bar', 'venue', 'find'], answer: 'Save your favourite venues so they are one tap away.', action: { type: 'open', label: 'Find venues', path: '/venues' } },
     { keywords: ['price', 'plan', 'cost', 'pay', 'subscribe', 'fee'], answer: 'The customer app is free — you only pay for what you order at a venue.' },
     { keywords: ['contact', 'support', 'help', 'human', 'agent', 'email', 'whatsapp'], answer: 'For help, email hello@tabeza.co.ke.', action: HUMAN },
   ],
   crew: [
+    { keywords: ABOUT_KEYWORDS, answer: `${ABOUT_TABEZA} ${ABOUT_APP.crew}` },
     { keywords: ['shift', 'job', 'apply', 'work', 'gig', 'available'], answer: 'Browse shift postings and hire requests in Jobs, then apply. Accepted shifts appear on your calendar.', action: { type: 'open', label: 'Browse jobs', path: '/jobs' } },
     { keywords: ['pay', 'payout', 'earn', 'money', 'wage', 'tips'], answer: 'Earnings, tips and shift history are tracked in History. Payouts are handled by the venue.' },
     { keywords: ['profile', 'photo', 'availability', 'skills', 'cv'], answer: 'Keep your profile, photos, skills and availability up to date — venues see them when hiring.' },
@@ -63,7 +99,7 @@ const KB: Record<ChatApp, FaqEntry[]> = {
 }
 
 const DEFAULT_REPLY =
-  "I can help with pricing, plans, receipts and how Tabeza works. What would you like to know? If you'd rather talk to a person, I can connect you to our team."
+  "I'm your Tabeza guide — I can explain what Tabeza does, our plans and pricing, and how the apps and Docket work. What would you like to know? If you'd rather talk to a person, I can connect you to our team."
 
 function score(entry: FaqEntry, message: string): number {
   let s = 0
@@ -90,18 +126,27 @@ export function matchFaq(app: ChatApp, message: string): ChatReply {
 }
 
 function systemPrompt(app: ChatApp): string {
-  const persona =
-    app === 'staff' ? 'a Tabeza support assistant for a venue owner/manager'
-      : app === 'customer' ? 'a Tabeza support assistant for a customer at a venue'
-        : 'a Tabeza support assistant for hospitality crew'
   const facts = (KB[app] ?? []).map((e) => `- ${e.answer}`).join('\n')
-  return (
-    `You are ${persona}. Be concise and friendly. Answer only from the facts below. ` +
-    `If it is not covered, offer to connect them to a person. Never invent prices, promise uptime, ` +
-    `or ask for personal or payment details.\n\nFacts:\n${facts}\n\n` +
-    `Reply as JSON only: {"reply":"...","action":{"type":"signup"|"open"|"human","label":"...","url"|"path"|"href":"..."}?}. ` +
-    `Include "action" only when the user clearly wants to sign up, open a page, or talk to a human.`
-  )
+  return [
+    `You are "Tabeza Assistant", the friendly, knowledgeable helper on the Tabeza ${app === 'staff' ? 'venue' : app} website.`,
+    '',
+    'PERSONALITY: warm, concise and specific — like a helpful host, never a corporate robot. Answer the question directly, in one short paragraph, then stop. Do not list topics unless asked.',
+    '',
+    'LANGUAGE: reply in the language the visitor writes in. English by default; if they write in Kiswahili, reply in Kiswahili. Keep proper nouns (Tabeza, Docket, M-Pesa, plan names) unchanged.',
+    '',
+    'CONSTRAINTS (always):',
+    '- Answer ONLY from the facts below. Never invent prices, dates, features, guarantees, discounts or offers.',
+    '- Never ask for or reveal personal, account, payment, password or card details.',
+    '- Stay on Tabeza topics. Politely decline unrelated or off-topic requests and offer to connect them to the team.',
+    '- Never mention internal names (FAST, send2me) or competitors.',
+    '- If the facts do not cover the question, say so briefly and offer to connect them to a person.',
+    '',
+    'FACTS:',
+    facts,
+    '',
+    'Reply as JSON only: {"reply":"...","action":{"type":"signup"|"open"|"human","label":"...","url"|"path"|"href":"..."}?}.',
+    'Include "action" only when the visitor clearly wants to sign up, open a page, or talk to a human.',
+  ].join('\n')
 }
 
 interface ChatMessage {
@@ -124,9 +169,9 @@ async function llmAnswer(app: ChatApp, message: string, history: ChatMessage[], 
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` },
       body: JSON.stringify({
-        model: cfg.model || 'moonshot-v1-8k',
+        model: cfg.model || 'kimi-k2.6',
         messages,
-        temperature: 0,
+        temperature: 1,
         response_format: { type: 'json_object' },
       }),
     })
@@ -168,7 +213,7 @@ export function resolveConfig(config?: ChatConfig): ChatConfig {
     enabled: config?.enabled ?? true,
     endpoint: config?.endpoint || process.env.CHAT_LLM_ENDPOINT || 'https://api.moonshot.ai/v1/chat/completions',
     key: config?.key || process.env.CHAT_LLM_KEY || null,
-    model: config?.model || process.env.CHAT_LLM_MODEL || 'moonshot-v1-8k',
+    model: config?.model || process.env.CHAT_LLM_MODEL || 'kimi-k2.6',
   }
 }
 
