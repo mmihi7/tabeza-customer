@@ -37,6 +37,19 @@
   --danger:  #D64545;
 }
 
+/* ─── Compatibility aliases ───────────────────────────────────────
+   Some customer screens (crew cards, waiter profile) reuse markup from the
+   venue app and reference its token names. Map them onto customer's own
+   tokens so nothing resolves to an undefined value (undefined `var()` renders
+   as inherited text / transparent background). */
+:root {
+  --accent-text: var(--amber-soft);   /* accent words (venue: --accent-text) */
+  --muted-2:     var(--muted2);       /* faint text (venue: --muted-2) */
+  --fill-2:      rgba(0, 0, 0, 0.05); /* subtle fill (venue: --fill-2) */
+  --info:        #2563eb;             /* info blue (venue: --info) */
+  --danger-rgb:  214, 69, 69;         /* rgb() components of --danger */
+}
+
 * {
   margin: 0;
   padding: 0;

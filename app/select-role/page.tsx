@@ -14,6 +14,7 @@ interface UserRole {
   description: string
   url: string
   barName?: string
+  picker?: boolean
 }
 
 export default function SelectRolePage() {
@@ -52,14 +53,18 @@ export default function SelectRolePage() {
 
       const data = await res.json()
 
-      if (data.roles.length <= 1) {
-        const dest = data.roles[0]?.url ?? '/start'
+      // "Venue Manager" (staff) is hidden from the picker — filter it out
+      // before deciding whether to show the picker.
+      const visible = (data.roles ?? []).filter((r: UserRole) => r.picker !== false)
+
+      if (visible.length <= 1) {
+        const dest = visible[0]?.url ?? '/start'
         if (isSelfApp(dest)) router.replace(pathOf(dest))
         else window.location.href = dest
         return
       }
 
-      setRoles(data.roles)
+      setRoles(visible)
       setLoading(false)
     }
 

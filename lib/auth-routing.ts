@@ -14,7 +14,7 @@
 
 export type PostAuthDestination = '/start' | '/select-role' | '/choose-app'
 
-export function resolvePostAuthRoute(roles: { type: string }[]): PostAuthDestination {
+export function resolvePostAuthRoute(roles: { type: string; picker?: boolean }[]): PostAuthDestination {
   const hasCustomer = roles.some((r) => r.type === 'customer')
   const hasOther = roles.some((r) => r.type !== 'customer')
 
@@ -22,8 +22,10 @@ export function resolvePostAuthRoute(roles: { type: string }[]): PostAuthDestina
   // app (venue, crew, HQ). Offer to create a customer account (or continue).
   if (!hasCustomer && hasOther) return '/choose-app'
 
-  // Customer + at least one other app → let them pick.
-  if (roles.length > 1) return '/select-role'
+  // Customer + at least one other *pickable* app → let them pick. "Venue
+  // Manager" (staff) is hidden from the picker, so it doesn't count here.
+  const visible = roles.filter((r) => r.picker !== false)
+  if (visible.length > 1) return '/select-role'
 
   // Customer only (or a brand-new identity with no roles yet).
   return '/start'

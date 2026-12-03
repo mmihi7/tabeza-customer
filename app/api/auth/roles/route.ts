@@ -10,6 +10,8 @@ export interface UserRole {
   description: string
   url: string
   barName?: string
+  /** When false, the role is omitted from the role-picker UI (still used for routing). */
+  picker?: boolean
 }
 
 export interface RolesResponse {
@@ -99,6 +101,7 @@ export async function GET(req: NextRequest) {
           description: bar?.name ? `Manage ${bar.name}` : 'Manage your venue',
           url: staffUrl,
           barName: bar?.name,
+          picker: false,
         })
       }
     }

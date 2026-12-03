@@ -10,22 +10,29 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceRoleClient } from '@/lib/supabase'
 import { answer, resolveConfig, type ChatApp, type ChatConfig } from '@/lib/chat'
 
-const APPS: ChatApp[] = ['staff', 'customer', 'crew']
+const APPS: ChatApp[] = ['staff', 'customer', 'crew', 'docket']
 
-async function loadConfig(): Promise<ChatConfig> {
+async function loadConfig(app: ChatApp): Promise<ChatConfig> {
   try {
     const db = createServiceRoleClient() as any
     const { data } = await db
       .from('platform_settings')
-      .select('chat_llm_enabled, chat_llm_endpoint, chat_llm_model, chat_llm_key')
+      .select('chat_llm_enabled, chat_llm_endpoint, chat_llm_model, chat_llm_key, chat_llm_prompt_staff, chat_llm_prompt_customer, chat_llm_prompt_crew, chat_llm_prompt_docket')
       .eq('id', 1)
       .maybeSingle()
     if (data) {
+      const promptByApp: Record<ChatApp, string | null> = {
+        staff: data.chat_llm_prompt_staff ?? null,
+        customer: data.chat_llm_prompt_customer ?? null,
+        crew: data.chat_llm_prompt_crew ?? null,
+        docket: data.chat_llm_prompt_docket ?? null,
+      }
       return resolveConfig({
         enabled: !!data.chat_llm_enabled,
         endpoint: data.chat_llm_endpoint,
         model: data.chat_llm_model,
         key: data.chat_llm_key,
+        prompt: promptByApp[app],
       })
     }
   } catch {
@@ -54,7 +61,7 @@ export async function POST(req: NextRequest) {
     }))
     .filter((h) => h.content)
 
-  const config = await loadConfig()
+  const config = await loadConfig(app)
   const result = await answer(app, message, history, config)
   return NextResponse.json(result)
 }

@@ -34,10 +34,10 @@ export default function LandingPage() {
               <span className="text-white font-semibold text-lg">Tabeza</span>
             </div>
             <div className="hidden md:flex items-center gap-8">
-              <a href="#how-it-works" className="text-sm" style={{ color: 'var(--muted)' }}>How it works</a>
-              <a href="#features" className="text-sm" style={{ color: 'var(--muted)' }}>Features</a>
+              <a href="#how-it-works" className="text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>How it works</a>
+              <a href="#features" className="text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>Features</a>
               {loyaltyEnabled && (
-                <a href="#loyalty" className="text-sm" style={{ color: 'var(--muted)' }}>Loyalty</a>
+                <a href="#loyalty" className="text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>Loyalty</a>
               )}
               <button
                 onClick={() => router.push('/login')}
@@ -51,17 +51,17 @@ export default function LandingPage() {
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X size={24} style={{ color: 'var(--cream)' }} /> : <Menu size={24} style={{ color: 'var(--cream)' }} />}
+              {mobileMenuOpen ? <X size={24} style={{ color: '#fff' }} /> : <Menu size={24} style={{ color: '#fff' }} />}
             </button>
           </div>
         </div>
         {mobileMenuOpen && (
           <div className="md:hidden px-4 py-4" style={{ backgroundColor: 'rgba(10,10,12,0.98)' }}>
             <div className="flex flex-col gap-4">
-              <a href="#how-it-works" className="text-sm py-2" style={{ color: 'var(--muted)' }}>How it works</a>
-              <a href="#features" className="text-sm py-2" style={{ color: 'var(--muted)' }}>Features</a>
+              <a href="#how-it-works" className="text-sm py-2" style={{ color: 'rgba(255,255,255,0.72)' }}>How it works</a>
+              <a href="#features" className="text-sm py-2" style={{ color: 'rgba(255,255,255,0.72)' }}>Features</a>
               {loyaltyEnabled && (
-                <a href="#loyalty" className="text-sm py-2" style={{ color: 'var(--muted)' }}>Loyalty</a>
+                <a href="#loyalty" className="text-sm py-2" style={{ color: 'rgba(255,255,255,0.72)' }}>Loyalty</a>
               )}
               <button
                 onClick={() => router.push('/login')}
@@ -306,21 +306,21 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(10,10,12,0.98)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
+      <footer className="py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'rgba(10,10,12,0.98)', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Logo size="md" />
-                <span className="font-semibold" style={{ color: 'var(--cream)' }}>Tabeza</span>
+                <span className="font-semibold" style={{ color: '#fff' }}>Tabeza</span>
               </div>
-              <p className="text-sm" style={{ color: 'var(--muted)' }}>
+              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 Open tabs, order drinks, pay seamlessly. The modern way to enjoy hospitality.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>Product</h4>
-              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+              <h4 className="font-semibold mb-4" style={{ color: '#fff' }}>Product</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 <li><a href="#how-it-works" className="hover:text-white transition-colors">How it works</a></li>
                 <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
                 {loyaltyEnabled && (
@@ -330,22 +330,22 @@ export default function LandingPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>Company</h4>
-              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+              <h4 className="font-semibold mb-4" style={{ color: '#fff' }}>Company</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 <li><a href="#" className="hover:text-white transition-colors">About</a></li>
                 <li><a href="/terms" className="hover:text-white transition-colors">Terms</a></li>
                 <li><a href="/privacy" className="hover:text-white transition-colors">Privacy</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>Contact</h4>
-              <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+              <h4 className="font-semibold mb-4" style={{ color: '#fff' }}>Contact</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'rgba(255,255,255,0.72)' }}>
                 <li><a href="mailto:hello@tabeza.co.ke" className="hover:text-white transition-colors">hello@tabeza.co.ke</a></li>
                 <li>Nairobi, Kenya</li>
               </ul>
             </div>
           </div>
-          <div className="pt-8 text-center text-sm" style={{ color: 'var(--muted-2)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
+          <div className="pt-8 text-center text-sm" style={{ color: 'rgba(255,255,255,0.5)', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             © 2024 Tabeza. All rights reserved. Built with ❤️ in Kenya.
           </div>
         </div>

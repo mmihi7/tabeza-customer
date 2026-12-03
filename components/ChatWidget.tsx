@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type AppId = 'staff' | 'customer' | 'crew'
+type AppId = 'staff' | 'customer' | 'crew' | 'docket'
 
 interface Msg {
   role: 'user' | 'assistant'
@@ -20,6 +20,7 @@ const GREETING: Record<AppId, string> = {
   staff: 'Hi! Ask me about plans, pricing, receipts (Docket), shifts or anything else.',
   customer: 'Hi! Ask me about opening a tab, paying, or finding venues.',
   crew: 'Hi! Ask me about shifts, jobs, or payouts.',
+  docket: 'Hi! Ask me how Docket captures and itemises receipts, pricing, or setup.',
 }
 
 const COLORS = {

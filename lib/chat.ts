@@ -6,7 +6,7 @@
 // upgrades to the model grounded on the same facts. The config is managed from
 // the system-admin screen and passed in by the route — never baked into the app.
 
-export type ChatApp = 'staff' | 'customer' | 'crew'
+export type ChatApp = 'staff' | 'customer' | 'crew' | 'docket'
 
 export interface ChatAction {
   type: 'signup' | 'human' | 'open'
@@ -26,6 +26,8 @@ export interface ChatConfig {
   endpoint?: string | null
   key?: string | null
   model?: string | null
+  /** When set (non-empty), used verbatim as the system prompt instead of the built-in one. */
+  prompt?: string | null
 }
 
 interface FaqEntry {
@@ -60,6 +62,18 @@ const ABOUT_APP: Record<ChatApp, string> = {
   crew:
     'The Tabeza crew app lets hospitality workers find and take shifts, manage their profile, ' +
     'photos and availability, and track earnings and tips. It is free to use.',
+  docket:
+    'Docket by Tabeza reads the receipt stream from the till you already have and itemises every ' +
+    'bill automatically — for bars, restaurants and supermarkets. No POS integration, no new ' +
+    'hardware, no contract.',
+}
+
+// Friendly site name per app, used in the assistant's self-description.
+const APP_SITE: Record<ChatApp, string> = {
+  staff: 'Tabeza venue',
+  customer: 'Tabeza customer',
+  crew: 'Tabeza crew',
+  docket: 'Docket by Tabeza',
 }
 
 // Keywords that identify "what is this / who are you / what does it do" so the
@@ -96,6 +110,14 @@ const KB: Record<ChatApp, FaqEntry[]> = {
     { keywords: ['price', 'plan', 'cost', 'fee', 'subscribe'], answer: 'The crew app is free — no fee to find and take shifts.' },
     { keywords: ['contact', 'support', 'help', 'human', 'agent', 'email', 'whatsapp'], answer: 'For help, email hello@tabeza.co.ke.', action: HUMAN },
   ],
+  docket: [
+    { keywords: ABOUT_KEYWORDS, answer: `${ABOUT_TABEZA} ${ABOUT_APP.docket}` },
+    { keywords: ['price', 'pricing', 'cost', 'plan', 'pay', 'how much', 'prepay', 'receipt'], answer: 'One plan: KSh 1 per receipt, minimum 100 receipts — prepay KSh 100, no subscription.', action: { type: 'human', label: 'Get Docket', href: 'mailto:hello@tabeza.co.ke?subject=Get%20Docket' } },
+    { keywords: ['capture', 'printer', 'pos', 'till', 'receipt', 'tcp', 'usb', 'serial', 'itemise', 'itemize'], answer: 'Docket captures the print stream from any till that prints — TCP, USB, serial or file — and itemises every bill offline-first, then syncs structured line items to your dashboard.' },
+    { keywords: ['work', 'how', 'setup', 'install', 'hardware', 'integration', 'gateway', 'container', 'windows', 'linux'], answer: 'Docket runs as a native binary on Windows or Linux tills, or as a containerised store gateway for multi-till supermarkets. No POS cooperation needed.' },
+    { keywords: ['signup', 'sign up', 'get docket', 'start', 'buy', 'install', 'trial'], answer: 'Get Docket from your venue dashboard, or email hello@tabeza.co.ke and our team will get you set up.', action: { type: 'human', label: 'Talk to us', href: 'mailto:hello@tabeza.co.ke' } },
+    { keywords: ['contact', 'support', 'help', 'human', 'agent', 'email', 'whatsapp'], answer: 'Our team is happy to help — email hello@tabeza.co.ke.', action: HUMAN },
+  ],
 }
 
 const DEFAULT_REPLY =
@@ -125,10 +147,15 @@ export function matchFaq(app: ChatApp, message: string): ChatReply {
   return { reply: DEFAULT_REPLY, action: HUMAN }
 }
 
-function systemPrompt(app: ChatApp): string {
+function systemPrompt(app: ChatApp, customPrompt?: string | null): string {
+  // A stored per-app prompt (edited from the system-admin screen) replaces the
+  // built-in prompt wholesale — the admin owns the persona, constraints and
+  // facts in that case.
+  if (customPrompt && customPrompt.trim()) return customPrompt.trim()
+
   const facts = (KB[app] ?? []).map((e) => `- ${e.answer}`).join('\n')
   return [
-    `You are "Tabeza Assistant", the friendly, knowledgeable helper on the Tabeza ${app === 'staff' ? 'venue' : app} website.`,
+    `You are "Tabeza Assistant", the friendly, knowledgeable helper on the ${APP_SITE[app]} website.`,
     '',
     'PERSONALITY: warm, concise and specific — like a helpful host, never a corporate robot. Answer the question directly, in one short paragraph, then stop. Do not list topics unless asked.',
     '',
@@ -149,6 +176,11 @@ function systemPrompt(app: ChatApp): string {
   ].join('\n')
 }
 
+/** The built-in system prompt for an app (used when no custom prompt is stored). */
+export function defaultSystemPrompt(app: ChatApp): string {
+  return systemPrompt(app)
+}
+
 interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
@@ -159,7 +191,7 @@ async function llmAnswer(app: ChatApp, message: string, history: ChatMessage[], 
   if (cfg.enabled === false || !cfg.endpoint || !cfg.key) return null
 
   const messages = [
-    { role: 'system' as const, content: systemPrompt(app) },
+    { role: 'system' as const, content: systemPrompt(app, cfg.prompt) },
     ...history.slice(-6),
     { role: 'user' as const, content: message },
   ]
@@ -214,6 +246,7 @@ export function resolveConfig(config?: ChatConfig): ChatConfig {
     endpoint: config?.endpoint || process.env.CHAT_LLM_ENDPOINT || 'https://api.moonshot.ai/v1/chat/completions',
     key: config?.key || process.env.CHAT_LLM_KEY || null,
     model: config?.model || process.env.CHAT_LLM_MODEL || 'kimi-k2.6',
+    prompt: config?.prompt ?? null,
   }
 }
 

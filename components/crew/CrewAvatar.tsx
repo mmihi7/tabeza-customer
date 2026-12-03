@@ -62,7 +62,7 @@ export default function CrewAvatar({ crew, onOpenProfile, onRate }: CrewAvatarPr
         <p style={{
           fontSize: '0.9375rem',
           fontWeight: 600,
-          color: 'white',
+          color: 'var(--cream)',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
