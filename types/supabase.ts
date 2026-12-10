@@ -6708,6 +6708,8 @@ export type Database = {
           early_access: boolean | null
           id: string
           invited_by: string | null
+          is_key_staff: boolean
+          profile_photo_url: string | null
           role: string
           user_id: string
         }
@@ -6719,6 +6721,8 @@ export type Database = {
           early_access?: boolean | null
           id?: string
           invited_by?: string | null
+          is_key_staff?: boolean
+          profile_photo_url?: string | null
           role?: string
           user_id: string
         }
@@ -6729,6 +6733,8 @@ export type Database = {
           early_access?: boolean | null
           id?: string
           invited_by?: string | null
+          is_key_staff?: boolean
+          profile_photo_url?: string | null
           role?: string
           user_id?: string
         }
@@ -7001,62 +7007,6 @@ export type Database = {
             foreignKeyName: "venue_discount_settings_bar_id_fkey"
             columns: ["bar_id"]
             isOneToOne: true
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      venue_key_staff: {
-        Row: {
-          bar_id: string
-          created_at: string
-          id: string
-          name: string
-          photo_url: string | null
-          sort_order: number
-          title: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          bar_id: string
-          created_at?: string
-          id?: string
-          name: string
-          photo_url?: string | null
-          sort_order?: number
-          title?: string
-          updated_at?: string
-        }
-        Update: {
-          bar_id?: string
-          created_at?: string
-          id?: string
-          name?: string
-          photo_url?: string | null
-          sort_order?: number
-          title?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "venue_key_staff_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "bars"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "venue_key_staff_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "telegram_messages_with_tabs"
-            referencedColumns: ["bar_id"]
-          },
-          {
-            foreignKeyName: "venue_key_staff_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
             referencedRelation: "venue_authority_summary"
             referencedColumns: ["id"]
           },

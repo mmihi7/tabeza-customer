@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation';
 import { ShoppingCart, Plus, Search, X, CreditCard, Clock, CheckCircle, Minus, User, UserCog, ThumbsUp, ChevronDown, ChevronUp, Eye, EyeOff, Phone, CreditCardIcon, DollarSign, MessageCircle, Send, AlertCircle, FileText, ZoomIn, ZoomOut, Maximize2, Package,
   Coffee, Utensils, Pizza, Sandwich, Cookie, IceCream, Apple, Beef, Fish, Wine, Beer, Sunrise, Sunset, Moon, Star, Heart, Flame, Zap, Droplets, Leaf, Wheat, Milk, Egg, ChefHat, Cake, Candy, Popcorn, IceCream2, Glasses, Martini, LayoutGrid, UtensilsCrossed,
-  Bell, LogIn, UserCheck, Settings, Gift, Tag } from 'lucide-react';
+  Bell, LogIn, UserCheck, Settings, Gift, Tag, Users } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { formatCurrency } from '@/lib/formatUtils';
 import { useVibrate } from '@/hooks/useVibrate';
@@ -211,6 +211,35 @@ export default function MenuPage() {
   const [showProfileView, setShowProfileView] = useState(false);
   const [showCrewModal, setShowCrewModal] = useState(false);
   const [showPayInstructions, setShowPayInstructions] = useState(false);
+  // Key staff preview for the "Our team" entry point in the crew row.
+  const [keyStaffPreview, setKeyStaffPreview] = useState<{ id: string; name: string; title?: string; photo_url: string | null }[]>([]);
+
+  // Key staff the venue has marked visible to guests (user_bars.is_key_staff).
+  // Used for the stacked avatars on the "Our team" button and the team sheet.
+  const venueBarId = useMemo(
+    () => tab?.bar?.id || (tab as any)?.bar_id || null,
+    [tab],
+  );
+
+  useEffect(() => {
+    if (!venueBarId) {
+      setKeyStaffPreview([]);
+      return;
+    }
+    let cancelled = false;
+    fetch(`/api/venue/team/${encodeURIComponent(venueBarId)}`)
+      .then((res) => (res.ok ? res.json() : { keyStaff: [] }))
+      .then((data) => {
+        if (!cancelled) setKeyStaffPreview(Array.isArray(data?.keyStaff) ? data.keyStaff : []);
+      })
+      .catch(() => {
+        if (!cancelled) setKeyStaffPreview([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [venueBarId]);
+
 
   // Local activity log (alerts, tips, ratings) — persisted to sessionStorage so
   // it survives scrolls/refreshes for the active tab.
@@ -3015,18 +3044,67 @@ return [...barProducts].sort((a, b) => {
             display: 'flex',
             alignItems: 'center',
             gap: '0.75rem',
-            justifyContent: crewMember ? 'space-between' : 'flex-end',
+            justifyContent: 'space-between',
           }}
         >
-          {crewMember && (
-            <div style={{ flexShrink: 0, minWidth: 0 }}>
-              <CrewAvatar
-                crew={crewMember}
-                onOpenProfile={() => setShowProfileView(true)}
-                onRate={() => setShowRatingModal(true)}
-              />
-            </div>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0 }}>
+            {crewMember && (
+              <div style={{ flexShrink: 0, minWidth: 0 }}>
+                <CrewAvatar
+                  crew={crewMember}
+                  onOpenProfile={() => setShowProfileView(true)}
+                  onRate={() => setShowRatingModal(true)}
+                />
+              </div>
+            )}
+
+            {/* Our team — key staff avatars open the venue team sheet */}
+            <button
+              onClick={() => setShowCrewModal(true)}
+              aria-label="See the venue team"
+              style={{
+                display: 'flex', alignItems: 'center', gap: '0.4rem',
+                background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.16)',
+                borderRadius: '999px', padding: '0.3rem 0.65rem 0.3rem 0.3rem',
+                cursor: 'pointer', minWidth: 0, flexShrink: 0,
+              }}
+            >
+              <span style={{ display: 'flex', alignItems: 'center' }}>
+                {keyStaffPreview.length === 0 ? (
+                  <span style={{
+                    width: 26, height: 26, borderRadius: '50%',
+                    background: 'rgba(255,255,255,0.14)', display: 'flex',
+                    alignItems: 'center', justifyContent: 'center',
+                  }}>
+                    <Users size={14} style={{ color: 'rgba(255,255,255,0.75)' }} />
+                  </span>
+                ) : (
+                  keyStaffPreview.slice(0, 3).map((s, i) => (
+                    <span
+                      key={s.id}
+                      style={{
+                        width: 26, height: 26, borderRadius: '50%', overflow: 'hidden',
+                        border: '2px solid rgba(12,12,22,0.92)',
+                        marginLeft: i === 0 ? 0 : -10,
+                        background: 'rgba(255,255,255,0.14)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        position: 'relative', zIndex: 3 - i,
+                      }}
+                    >
+                      {s.photo_url ? (
+                        <img src={s.photo_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (
+                        <User size={13} style={{ color: 'rgba(255,255,255,0.75)' }} />
+                      )}
+                    </span>
+                  ))
+                )}
+              </span>
+              <span style={{ color: '#fff', fontSize: '0.75rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                Our team
+              </span>
+            </button>
+          </div>
 
           {/* Call button */}
           <button

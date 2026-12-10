@@ -7,6 +7,14 @@ import CrewProfileView from './CrewProfileView'
 import CrewTipButton from './CrewTipButton'
 import type { CrewMember } from './CrewAvatar'
 
+export interface VenueKeyStaff {
+  id: string
+  name: string
+  title: string
+  photo_url: string | null
+  sort_order: number
+}
+
 export interface VenueTeamMember {
   id: string
   role: string
@@ -68,6 +76,7 @@ export default function VenueCrewModal({
 }: VenueCrewModalProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [team, setTeam] = useState<VenueTeamMember[]>([])
+  const [keyStaff, setKeyStaff] = useState<VenueKeyStaff[]>([])
   const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState<VenueTeamMember | null>(null)
   const [ratingCrew, setRatingCrew] = useState<VenueTeamMember | null>(null)
@@ -107,8 +116,9 @@ export default function VenueCrewModal({
     setLoading(true)
     try {
       const res = await fetch(`/api/venue/team/${encodeURIComponent(barId)}`)
-      const data = await res.json().catch(() => ({ team: [] }))
+      const data = await res.json().catch(() => ({ team: [], keyStaff: [] }))
       setTeam((data.team ?? []) as VenueTeamMember[])
+      setKeyStaff((data.keyStaff ?? []) as VenueKeyStaff[])
     } catch {
       setTeam([])
     } finally {
@@ -155,7 +165,7 @@ export default function VenueCrewModal({
   if (!isOpen) return null
 
   const list = members()
-  const hasAnyone = list.length > 0
+  const hasAnyone = list.length > 0 || keyStaff.length > 0
   const sel = selected && list.some((m) => m.id === selected.id) ? selected : (list[0] ?? null)
 
   const roleColor = (m: VenueTeamMember) => ROLE_COLOR[m.role] || ROLE_COLOR.waiter
@@ -232,6 +242,49 @@ export default function VenueCrewModal({
             </div>
           ) : (
             <>
+              {keyStaff.length > 0 && (
+                <div style={{ paddingTop: '1.1rem' }}>
+                  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.45)', margin: '0 0 0.5rem' }}>
+                    Key staff
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {keyStaff.map((s) => (
+                      <div
+                        key={s.id}
+                        style={{
+                          display: 'flex', alignItems: 'center', gap: '0.5rem',
+                          background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.10)',
+                          borderRadius: '0.75rem', padding: '0.4rem 0.7rem 0.4rem 0.4rem',
+                        }}
+                      >
+                        <div style={{
+                          width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
+                          background: 'rgba(0,0,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        }}>
+                          {s.photo_url ? (
+                            <img src={s.photo_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          ) : (
+                            <User size={16} style={{ color: 'rgba(0,0,0,0.4)' }} />
+                          )}
+                        </div>
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#000000', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 130 }}>
+                            {s.name}
+                          </div>
+                          {s.title && (
+                            <div style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--amber, #f59e0b)' }}>
+                              {s.title}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {list.length > 0 && (
+              <>
               {/* Bubbles */}
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', padding: '1.25rem 0 0.5rem' }}>
                 {list.map((m) => {
@@ -369,6 +422,8 @@ export default function VenueCrewModal({
                     </p>
                   )}
                 </div>
+              )}
+              </>
               )}
             </>
           )}

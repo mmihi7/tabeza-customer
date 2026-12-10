@@ -29,28 +29,52 @@ export async function GET(
       return NextResponse.json({ error: 'Venue not found' }, { status: 404 })
     }
 
-    // Key staff — the venue's guest-facing people (name + title + photo),
-    // managed in tabeza-staff Settings → Users. This is what the customer
-    // "open my tab" confirm step shows, replacing the old fixed
-    // Manager/Supervisor/Chef role cards.
+    // Key staff — members the venue has chosen to show to guests
+    // (`user_bars.is_key_staff`, managed in tabeza-staff Settings → Users).
+    // Name comes from the venue-local display_name (falling back to the email),
+    // title from the member role, photo from the required profile photo.
     const { data: keyStaffRows, error: keyStaffError } = await (supabase as any)
-      .from('venue_key_staff')
-      .select('id, name, title, photo_url, sort_order')
+      .from('user_bars')
+      .select('id, user_id, role, display_name, profile_photo_url, created_at')
       .eq('bar_id', barId)
-      .order('sort_order', { ascending: true })
+      .eq('is_key_staff', true)
       .order('created_at', { ascending: true })
 
     if (keyStaffError) {
       console.error('[venue/team] key staff error:', keyStaffError.message)
     }
 
-    const keyStaff = (keyStaffRows ?? []).map((s: any) => ({
-      id: s.id,
-      name: s.name || '',
-      title: s.title || '',
-      photo_url: s.photo_url || null,
-      sort_order: s.sort_order ?? 0,
-    }))
+    const keyStaff = await Promise.all(
+      (keyStaffRows ?? []).map(async (s: any, index: number) => {
+        let name = String(s.display_name ?? '').trim()
+        if (!name) {
+          // No venue-local name — seed one from the account's email so guests
+          // never see a blank card.
+          try {
+            const { data } = await supabase.auth.admin.getUserById(s.user_id)
+            const localPart = data?.user?.email?.split('@')[0] ?? ''
+            name = localPart
+              .replace(/[._-]+/g, ' ')
+              .trim()
+              .replace(/\b\w/g, (c: string) => c.toUpperCase())
+          } catch {
+            name = ''
+          }
+        }
+
+        const role = String(s.role ?? '')
+          .replace(/[_-]+/g, ' ')
+          .trim()
+
+        return {
+          id: s.id,
+          name: name || 'Team member',
+          title: role ? role.charAt(0).toUpperCase() + role.slice(1) : '',
+          photo_url: s.profile_photo_url || null,
+          sort_order: index,
+        }
+      })
+    )
 
     const { data: roster, error } = await (supabase as any)
       .from('bar_crew_members')

@@ -48,14 +48,27 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
   if (staff.length === 0) return null
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '0.625rem',
-        marginBottom: '0.625rem',
-      }}
-    >
+    <div style={{ marginBottom: '0.75rem' }}>
+      <p
+        style={{
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: '0.6875rem',
+          fontWeight: 700,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: 'var(--muted)',
+          marginBottom: '0.4rem',
+        }}
+      >
+        The people looking after you
+      </p>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '0.625rem',
+        }}
+      >
       {staff.map((s) => {
         const initial = (s.name || '?').trim().charAt(0).toUpperCase()
         return (
@@ -138,6 +151,7 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
           </div>
         )
       })}
+      </div>
     </div>
   )
 }
