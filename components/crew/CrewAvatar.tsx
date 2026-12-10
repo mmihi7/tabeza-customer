@@ -62,7 +62,7 @@ export default function CrewAvatar({ crew, onOpenProfile, onRate }: CrewAvatarPr
         <p style={{
           fontSize: '0.9375rem',
           fontWeight: 600,
-          color: 'var(--cream)',
+          color: '#FFFFFF',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -88,7 +88,7 @@ export default function CrewAvatar({ crew, onOpenProfile, onRate }: CrewAvatarPr
                   key={n}
                   size={12}
                   style={{
-                    color: n <= fillCount ? '#FFB300' : 'rgba(0,0,0,0.22)',
+                    color: n <= fillCount ? '#FFB300' : 'rgba(255,255,255,0.28)',
                     fill: n <= fillCount ? '#FFB300' : 'transparent',
                   }}
                 />
@@ -97,7 +97,7 @@ export default function CrewAvatar({ crew, onOpenProfile, onRate }: CrewAvatarPr
             {likeCount > 0 && (
               <span style={{
                 display: 'flex', alignItems: 'center', gap: '0.2rem',
-                fontSize: '0.7rem', fontWeight: 600, color: 'rgba(0,0,0,0.65)',
+                fontSize: '0.7rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)',
               }}>
                 <Heart size={10} style={{ color: '#f87171', fill: '#f87171' }} />
                 {likeCount}
@@ -106,7 +106,7 @@ export default function CrewAvatar({ crew, onOpenProfile, onRate }: CrewAvatarPr
           </div>
         ) : (
           crew.total_likes != null && crew.total_likes > 0 && (
-            <p style={{ fontSize: '0.7rem', fontWeight: 600, color: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '0.125rem' }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', gap: '0.25rem', marginTop: '0.125rem' }}>
               <Heart size={10} style={{ color: '#f87171', fill: '#f87171' }} />
               {crew.total_likes}
             </p>
