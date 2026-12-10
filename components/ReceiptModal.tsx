@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { X, Heart } from 'lucide-react';
+import { X, Heart, Star } from 'lucide-react';
 import CrewTipButton from '@/components/crew/CrewTipButton';
+import VenueReviewModal from '@/components/venue/VenueReviewModal';
 
 interface OrderItem {
   id: string;
@@ -29,6 +31,7 @@ interface ReceiptModalProps {
   onClose: () => void;
   tabNumber: number;
   tabId: string;
+  barId?: string;
   venueName: string;
   venueLogo?: string;
   customerName: string;
@@ -45,6 +48,7 @@ export function ReceiptModal({
   onClose,
   tabNumber,
   tabId,
+  barId,
   venueName,
   venueLogo,
   customerName,
@@ -55,6 +59,8 @@ export function ReceiptModal({
   tipPresets,
   onTip,
 }: ReceiptModalProps) {
+  const [showReview, setShowReview] = useState(false);
+
   if (!isOpen) return null;
 
   const confirmedOrders = orders.filter((o) => {
@@ -278,12 +284,38 @@ export function ReceiptModal({
             </p>
           </div>
 
+          {/* Review this visit */}
+          {barId && (
+            <button
+              onClick={() => setShowReview(true)}
+              className="w-full flex items-center justify-center gap-2 mb-4"
+              style={{
+                padding: '0.75rem', borderRadius: '0.75rem', border: '1px solid rgba(0,0,0,0.12)',
+                background: 'rgba(0,0,0,0.04)', color: 'var(--cream)',
+                fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer',
+              }}
+            >
+              <Star size={16} style={{ color: 'var(--amber)' }} />
+              Rate {venueName}
+            </button>
+          )}
+
           {/* Footer */}
           <p className="text-xs text-center" style={{ color: 'rgba(0,0,0,0.2)' }}>
             Thank you for visiting {venueName}
           </p>
         </div>
       </div>
+
+      {barId && (
+        <VenueReviewModal
+          isOpen={showReview}
+          onClose={() => setShowReview(false)}
+          barId={barId}
+          tabId={tabId}
+          venueName={venueName}
+        />
+      )}
     </div>
   );
 }

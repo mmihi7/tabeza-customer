@@ -7,6 +7,7 @@ import { useToast } from '@/components/ui/Toast'
 import Logo from '@/components/Logo'
 import { Star, MapPin, ChevronRight, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import VenueReviewModal from '@/components/venue/VenueReviewModal'
 
 interface SavedBar {
   id: string
@@ -28,6 +29,7 @@ export default function SavedRestaurantsPage() {
   const [savedBars, setSavedBars] = useState<SavedBar[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [reviewBar, setReviewBar] = useState<SavedBar['bar'] | null>(null)
 
   const baseUrl = typeof window !== 'undefined' ? window.location.origin : ''
 
@@ -246,6 +248,13 @@ export default function SavedRestaurantsPage() {
                       <ChevronRight size={20} />
                     </button>
                     <button
+                      onClick={() => setReviewBar(saved.bar)}
+                      className="px-6 py-3 border border-[#FF0000]/30 text-[#CC0000] rounded-xl font-semibold hover:bg-[#FFE4DE] transition flex items-center justify-center gap-2"
+                    >
+                      <Star size={16} />
+                      Review
+                    </button>
+                    <button
                       onClick={() => handleRemoveSaved(saved.bar.id)}
                       className="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition"
                     >
@@ -258,6 +267,15 @@ export default function SavedRestaurantsPage() {
           </div>
         )}
       </div>
+
+      {reviewBar && (
+        <VenueReviewModal
+          isOpen={!!reviewBar}
+          onClose={() => setReviewBar(null)}
+          barId={reviewBar.id}
+          venueName={reviewBar.name}
+        />
+      )}
     </div>
   )
 }

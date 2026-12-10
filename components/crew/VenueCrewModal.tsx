@@ -5,6 +5,7 @@ import { X, User, Star, Heart, ExternalLink, Users, Gift } from 'lucide-react'
 import CrewRatingModal from './CrewRatingModal'
 import CrewProfileView from './CrewProfileView'
 import CrewTipButton from './CrewTipButton'
+import VenueReviewModal from '@/components/venue/VenueReviewModal'
 import type { CrewMember } from './CrewAvatar'
 
 export interface VenueKeyStaff {
@@ -35,6 +36,8 @@ interface VenueCrewModalProps {
   barId?: string | null
   /** Venue display name for the sheet header. */
   venueName?: string
+  /** Active tab, used to attach a customer review to this visit. */
+  tabId?: string | null
   /** The crew member currently assigned to this customer's tab. */
   assignedCrew?: CrewMember | null
   /** Tip a crew member — provided by the menu page (tab context). */
@@ -70,6 +73,7 @@ export default function VenueCrewModal({
   onClose,
   barId,
   venueName,
+  tabId,
   assignedCrew,
   onTip,
   onRate,
@@ -82,6 +86,12 @@ export default function VenueCrewModal({
   const [ratingCrew, setRatingCrew] = useState<VenueTeamMember | null>(null)
   const [profileCrewId, setProfileCrewId] = useState<string | null>(null)
   const [showTip, setShowTip] = useState(false)
+
+  // Customer reviews of the venue (About sheet).
+  const [reviews, setReviews] = useState<Array<{ id: string; rating: number; comment: string; name: string; created_at: string }>>([])
+  const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0 })
+  const [reviewsLoading, setReviewsLoading] = useState(false)
+  const [reviewOpen, setReviewOpen] = useState(false)
 
   useEffect(() => {
     if (isOpen) {
@@ -130,6 +140,33 @@ export default function VenueCrewModal({
     if (isOpen) loadTeam()
   }, [isOpen, loadTeam])
 
+  const loadReviews = useCallback(async () => {
+    if (!barId) {
+      setReviews([])
+      setReviewSummary({ average: 0, count: 0 })
+      return
+    }
+    setReviewsLoading(true)
+    try {
+      const res = await fetch(`/api/venue/reviews/${encodeURIComponent(barId)}`)
+      const data = await res.json().catch(() => ({}))
+      setReviews(Array.isArray(data?.reviews) ? data.reviews : [])
+      setReviewSummary({
+        average: Number(data?.summary?.average) || 0,
+        count: Number(data?.summary?.count) || 0,
+      })
+    } catch {
+      setReviews([])
+      setReviewSummary({ average: 0, count: 0 })
+    } finally {
+      setReviewsLoading(false)
+    }
+  }, [barId])
+
+  useEffect(() => {
+    if (isOpen) loadReviews()
+  }, [isOpen, loadReviews])
+
   // Build the display list: assigned waiter first, then the venue roster.
   const members = useCallback((): VenueTeamMember[] => {
     const list: VenueTeamMember[] = []
@@ -159,6 +196,7 @@ export default function VenueCrewModal({
       setShowTip(false)
       setRatingCrew(null)
       setProfileCrewId(null)
+      setReviewOpen(false)
     }
   }, [isOpen])
 
@@ -213,11 +251,11 @@ export default function VenueCrewModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
             <Users size={18} style={{ color: 'var(--amber, #f59e0b)' }} />
             <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--cream, #fff)', margin: 0 }}>
-              Our team
+              About {venueName || 'this venue'}
             </h3>
           </div>
           <p style={{ fontSize: '0.8rem', color: 'rgba(0,0,0,0.55)', margin: 0 }}>
-            {venueName || 'The people taking care of you'} — like, tip or review them for great service.
+            Key staff, your assigned waiter, and what other customers say.
           </p>
 
           {loading && list.length === 0 ? (
@@ -427,6 +465,89 @@ export default function VenueCrewModal({
               )}
             </>
           )}
+
+          {/* Customer reviews of the venue */}
+          <div style={{ marginTop: '1.5rem', borderTop: '1px solid rgba(0,0,0,0.10)', paddingTop: '1.1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+              <div style={{ minWidth: 0 }}>
+                <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.45)', margin: 0 }}>
+                  What customers say
+                </p>
+                {reviewSummary.count > 0 ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.3rem' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.1rem' }}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <Star
+                          key={n}
+                          size={13}
+                          style={{
+                            color: n <= Math.round(reviewSummary.average) ? '#FFB300' : 'rgba(0,0,0,0.18)',
+                            fill: n <= Math.round(reviewSummary.average) ? '#FFB300' : 'transparent',
+                          }}
+                        />
+                      ))}
+                    </span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#000000' }}>
+                      {reviewSummary.average.toFixed(1)}
+                    </span>
+                    <span style={{ fontSize: '0.72rem', color: 'rgba(0,0,0,0.5)' }}>
+                      ({reviewSummary.count} review{reviewSummary.count === 1 ? '' : 's'})
+                    </span>
+                  </div>
+                ) : (
+                  <p style={{ fontSize: '0.78rem', color: 'rgba(0,0,0,0.5)', margin: '0.3rem 0 0' }}>
+                    No reviews yet — be the first.
+                  </p>
+                )}
+              </div>
+              <button
+                onClick={() => setReviewOpen(true)}
+                style={{
+                  flexShrink: 0, padding: '0.45rem 0.8rem', borderRadius: '0.6rem',
+                  background: 'var(--amber, #f59e0b)', border: 'none',
+                  color: '#000000', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer',
+                }}
+              >
+                Write a review
+              </button>
+            </div>
+
+            {reviewsLoading && reviews.length === 0 && (
+              <p style={{ fontSize: '0.78rem', color: 'rgba(0,0,0,0.5)', marginTop: '0.75rem' }}>Loading reviews…</p>
+            )}
+
+            {reviews.length > 0 && (
+              <div style={{ display: 'grid', gap: '0.6rem', marginTop: '0.85rem' }}>
+                {reviews.map((r) => (
+                  <div key={r.id} style={{
+                    background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)',
+                    borderRadius: '0.75rem', padding: '0.7rem 0.8rem',
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#000000' }}>{r.name}</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.1rem' }}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <Star
+                            key={n}
+                            size={11}
+                            style={{
+                              color: n <= r.rating ? '#FFB300' : 'rgba(0,0,0,0.18)',
+                              fill: n <= r.rating ? '#FFB300' : 'transparent',
+                            }}
+                          />
+                        ))}
+                      </span>
+                    </div>
+                    {r.comment && (
+                      <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', lineHeight: 1.45, color: 'rgba(0,0,0,0.65)' }}>
+                        {r.comment}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -448,6 +569,17 @@ export default function VenueCrewModal({
           isOpen
           onClose={() => setProfileCrewId(null)}
           crewId={profileCrewId}
+        />
+      )}
+
+      {barId && (
+        <VenueReviewModal
+          isOpen={reviewOpen}
+          onClose={() => setReviewOpen(false)}
+          barId={barId}
+          tabId={tabId}
+          venueName={venueName || 'this venue'}
+          onSubmitted={loadReviews}
         />
       )}
     </div>
