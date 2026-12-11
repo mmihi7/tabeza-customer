@@ -8,7 +8,7 @@ import { useToast } from '@/components/ui/Toast'
 import Logo from '@/components/Logo'
 import Link from 'next/link'
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton'
-import { resolvePostAuthRoute } from '@/lib/auth-routing'
+import { resolvePostAuthRoute, goAfterAuth } from '@/lib/auth-routing'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -64,7 +64,7 @@ export default function LoginPage() {
 
     showToast(successMessage)
 
-    router.push(dest)
+    goAfterAuth(dest, router)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {

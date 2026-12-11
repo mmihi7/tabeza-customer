@@ -9,7 +9,7 @@ import { supabase } from '@/lib/supabase'
 import Logo from '@/components/Logo'
 
 interface UserRole {
-  type: 'staff' | 'crew' | 'customer' | 'tabeza'
+  type: 'staff' | 'crew' | 'customer' | 'tabeza' | 'new_customer'
   label: string
   description: string
   url: string
@@ -53,12 +53,23 @@ export default function SelectRolePage() {
 
       const data = await res.json()
 
-      // "Venue Manager" (staff) is hidden from the picker — filter it out
-      // before deciding whether to show the picker.
+      // Every account is pickable now — no role is hidden from the picker.
       const visible = (data.roles ?? []).filter((r: UserRole) => r.picker !== false)
 
+      // No customer account here yet: offer onboarding alongside the accounts
+      // the user does have. This replaces the old /choose-app detour.
+      const hasCustomer = visible.some((r: UserRole) => r.type === 'customer')
+      if (!hasCustomer && visible.length > 1) {
+        visible.push({
+          type: 'new_customer',
+          label: 'Create customer account',
+          description: 'Open tabs, order and pay from your phone',
+          url: '/signup?step=consent',
+        })
+      }
+
       if (visible.length <= 1) {
-        const dest = visible[0]?.url ?? '/start'
+        const dest = visible[0]?.url ?? '/signup?step=consent'
         if (isSelfApp(dest)) router.replace(pathOf(dest))
         else window.location.href = dest
         return

@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
-import { resolvePostAuthRoute } from '@/lib/auth-routing'
+import { resolvePostAuthRoute, goAfterAuth } from '@/lib/auth-routing'
 
 export default function AuthCallbackPage() {
   const router = useRouter()
@@ -30,53 +30,26 @@ export default function AuthCallbackPage() {
             return
           }
         }
-        // Check if user has a consent record → returning user; else → new user
+        // One rule for every account combination: 0 accounts → customer
+        // onboarding, exactly 1 → that account's home, 2+ → role picker.
         try {
           const { data: { session } } = await supabase.auth.getSession()
           if (session) {
-            const { data: consent } = await supabase
-              .from('consent_records')
-              .select('id')
-              .eq('user_id', session.user.id)
-              .limit(1)
-              .maybeSingle()
-
-            if (!consent) {
-              // No customer profile yet. If the user already belongs to another
-              // Tabeza app (crew / staff), ask whether to create a customer
-              // account here or continue to that app instead of silently
-              // starting signup. Brand-new identities go straight to consent.
-              try {
-                const rolesRes = await fetch('/api/auth/roles', {
-                  headers: { Authorization: `Bearer ${session.access_token}` },
-                })
-                if (rolesRes.ok) {
-                  const { roles } = await rolesRes.json()
-                  const otherRoles = roles.filter((r: { type: string }) => r.type !== 'customer')
-                  if (roles.length > 0 && otherRoles.length > 0) {
-                    router.replace('/choose-app')
-                    return
-                  }
-                }
-              } catch {
-                // Non-fatal — fall through to consent signup
-              }
-              router.replace('/signup?step=consent')
-              return
-            }
-
-            // Multi-role check
             const rolesRes = await fetch('/api/auth/roles', {
               headers: { Authorization: `Bearer ${session.access_token}` },
             })
             if (rolesRes.ok) {
               const { roles } = await rolesRes.json()
-              router.replace(resolvePostAuthRoute(roles))
+              const hasCustomer = roles.some((r: { type: string }) => r.type === 'customer')
+
+              if (!hasCustomer && roles.length === 0) {
+                router.replace('/signup?step=consent')
+                return
+              }
+
+              goAfterAuth(resolvePostAuthRoute(roles), router, 'replace')
               return
             }
-
-            router.replace('/start')
-            return
           }
         } catch {
           // Non-fatal — fall through to start
@@ -120,7 +93,7 @@ export default function AuthCallbackPage() {
             })
             if (rolesRes.ok) {
               const { roles } = await rolesRes.json()
-              router.replace(resolvePostAuthRoute(roles))
+              goAfterAuth(resolvePostAuthRoute(roles), router, 'replace')
               return
             }
           }

@@ -2,31 +2,44 @@
 // Single source of truth for where to send a user right after they
 // authenticate, given the roles detected by /api/auth/roles.
 //
-// A Tabeza auth user can hold any combination of:
-//   - customer   (the base account — largest number of users)
-//   - customer + venue         (business owners / staff on their days off)
-//   - customer + venue + admin (Tabeza staff)
+// One rule, independent of which app the user opened:
+//   0 accounts  → customer onboarding (/start)
+//   1 account   → that account's home (cross-app when it lives elsewhere)
+//   2+ accounts → /select-role, with one card per account
 //
-// The `customer` role is only present once a consent record exists, so a
-// venue/admin user who has never completed customer onboarding must be offered
-// "create a customer account" rather than being dropped into a role-picker
-// that has no customer option.
+// A Tabeza auth user can hold any combination of platform, venue, crew and
+// customer accounts. Every one of them is pickable now — the earlier
+// "venue is hidden because it is this app's home" special case is gone.
 
-export type PostAuthDestination = '/start' | '/select-role' | '/choose-app'
+export function resolvePostAuthRoute(roles: { type: string; url?: string }[]): string {
+  if (!Array.isArray(roles) || roles.length === 0) return '/start'
+  if (roles.length > 1) return '/select-role'
 
-export function resolvePostAuthRoute(roles: { type: string; picker?: boolean }[]): PostAuthDestination {
-  const hasCustomer = roles.some((r) => r.type === 'customer')
-  const hasOther = roles.some((r) => r.type !== 'customer')
+  const only = roles[0]
+  if (only.type === 'customer') return '/start'
+  return only.url || '/start'
+}
 
-  // No customer profile yet, but the user already belongs to another Tabeza
-  // app (venue, crew, HQ). Offer to create a customer account (or continue).
-  if (!hasCustomer && hasOther) return '/choose-app'
-
-  // Customer + at least one other *pickable* app → let them pick. "Venue
-  // Manager" (staff) is hidden from the picker, so it doesn't count here.
-  const visible = roles.filter((r) => r.picker !== false)
-  if (visible.length > 1) return '/select-role'
-
-  // Customer only (or a brand-new identity with no roles yet).
-  return '/start'
+/**
+ * Follow a post-auth destination. A role URL pointing at another Tabeza app
+ * is a different origin, so it needs a full navigation rather than the Next
+ * router (which would try to resolve it inside this app).
+ */
+export function goAfterAuth(
+  dest: string,
+  router: { push: (href: string) => void; replace: (href: string) => void },
+  mode: 'push' | 'replace' = 'push',
+): void {
+  if (/^https?:\/\//i.test(dest)) {
+    try {
+      if (new URL(dest).origin !== window.location.origin) {
+        window.location.replace(dest)
+        return
+      }
+    } catch {
+      // Malformed URL — fall through to the router.
+    }
+  }
+  if (mode === 'replace') router.replace(dest)
+  else router.push(dest)
 }

@@ -12,6 +12,8 @@ export interface UserRole {
   barName?: string
   /** When false, the role is omitted from the role-picker UI (still used for routing). */
   picker?: boolean
+  /** Venue role only: number of plain venues the user manages. */
+  venueCount?: number
 }
 
 export interface RolesResponse {
@@ -87,23 +89,28 @@ export async function GET(req: NextRequest) {
       extensionsByBar.get(e.bar_id)!.add(e.extension_type)
     }
 
-    const emittedTypes = new Set<string>()
+    // One Venue Manager card for all plain venues (no bar extension). When the
+    // user manages more than one, the card leads to the venue picker; each bar
+    // is entered separately with its own plan, menu and staff.
+    const plainVenues = userBarRows.filter(
+      (row: any) => (extensionsByBar.get(row.bar_id) ?? new Set<string>()).size === 0,
+    )
 
-    for (const row of userBarRows) {
-      const bar = row.bars as any
-      const exts = extensionsByBar.get(row.bar_id) ?? new Set<string>()
-
-      if (exts.size === 0 && !emittedTypes.has('venue')) {
-        emittedTypes.add('venue')
-        roles.push({
-          type: 'staff',
-          label: 'Venue Manager',
-          description: bar?.name ? `Manage ${bar.name}` : 'Manage your venue',
-          url: staffUrl,
-          barName: bar?.name,
-          picker: false,
-        })
-      }
+    if (plainVenues.length > 0) {
+      const firstBar = plainVenues[0].bars as any
+      const venueCount = plainVenues.length
+      roles.push({
+        type: 'staff',
+        label: 'Venue Manager',
+        description: venueCount > 1
+          ? `Manage ${venueCount} venues`
+          : (firstBar?.name ? `Manage ${firstBar.name}` : 'Manage your venue'),
+        url: venueCount > 1
+          ? `${staffUrl.replace(/\/$/, '')}/select-venue`
+          : staffUrl,
+        barName: firstBar?.name,
+        venueCount,
+      })
     }
   }
 
