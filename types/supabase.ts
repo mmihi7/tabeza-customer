@@ -80,14 +80,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "audit_logs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "audit_logs_tab_id_fkey"
             columns: ["tab_id"]
             isOneToOne: false
@@ -169,14 +162,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_categories_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       bar_crew_members: {
         Row: {
@@ -228,14 +214,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_crew_members_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "bar_crew_members_crew_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -324,14 +303,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_crew_requests_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "bar_crew_requests_crew_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -428,14 +400,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_extensions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       bar_products: {
         Row: {
@@ -508,14 +473,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_products_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "bar_products_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
@@ -568,14 +526,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_spend_tiers_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: true
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       bar_suppliers: {
         Row: {
@@ -609,14 +560,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bar_suppliers_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "bar_suppliers_supplier_id_fkey"
             columns: ["supplier_id"]
             isOneToOne: false
@@ -720,7 +664,6 @@ export type Database = {
           table_setup_enabled: boolean | null
           timezone: string | null
           updated_at: string | null
-          venue_mode: Database["public"]["Enums"]["venue_mode_enum"] | null
           venue_plan: string
           venue_type: string
           webhook_url: string | null
@@ -821,7 +764,6 @@ export type Database = {
           table_setup_enabled?: boolean | null
           timezone?: string | null
           updated_at?: string | null
-          venue_mode?: Database["public"]["Enums"]["venue_mode_enum"] | null
           venue_plan?: string
           venue_type?: string
           webhook_url?: string | null
@@ -921,7 +863,6 @@ export type Database = {
           table_setup_enabled?: boolean | null
           timezone?: string | null
           updated_at?: string | null
-          venue_mode?: Database["public"]["Enums"]["venue_mode_enum"] | null
           venue_plan?: string
           venue_type?: string
           webhook_url?: string | null
@@ -942,14 +883,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "bars_billing_parent_bar_id_fkey"
-            columns: ["billing_parent_bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "bars_main_bar_crew_id_fkey"
             columns: ["main_bar_crew_id"]
             isOneToOne: false
@@ -1088,14 +1022,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "billing_invoices_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       billing_notices: {
         Row: {
@@ -1150,14 +1077,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "billing_notices_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "billing_notices_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -1249,14 +1169,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "billing_payments_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "billing_payments_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -1337,14 +1250,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "check_in_requests_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "check_in_requests_crew_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -1696,14 +1602,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "staff_notifications_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "staff_notifications_recipient_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -1786,14 +1685,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "staff_performance_events_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "staff_performance_events_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -2056,14 +1948,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "crew_venue_reviews_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "crew_venue_reviews_crew_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -2160,14 +2045,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "custom_products_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       customer_account_links: {
         Row: {
@@ -2262,14 +2140,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_badges_earned_at_bar_id_fkey"
-            columns: ["earned_at_bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       customer_crew_ratings: {
         Row: {
@@ -2318,14 +2189,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_staff_ratings_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "customer_staff_ratings_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -2429,14 +2293,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_favorites_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "customer_favorites_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -2544,14 +2401,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_notifications_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "customer_notifications_tab_id_fkey"
             columns: ["tab_id"]
             isOneToOne: false
@@ -2660,14 +2510,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_promo_consent_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       customer_saved_bars: {
         Row: {
@@ -2704,14 +2547,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_saved_bars_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "customer_saved_bars_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -2773,14 +2609,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "customer_visit_details_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "customer_visit_details_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -2975,14 +2804,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "devices_last_bar_id_fkey"
-            columns: ["last_bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       digital_receipts: {
         Row: {
@@ -3043,14 +2865,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "digital_receipts_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "digital_receipts_print_job_id_fkey"
             columns: ["print_job_id"]
             isOneToOne: false
@@ -3117,14 +2932,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "discount_rules_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       docket_signups: {
         Row: {
@@ -3305,14 +3113,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "food_products_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "food_products_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
@@ -3398,14 +3199,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "hire_requests_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "hire_requests_requested_by_fkey"
             columns: ["requested_by"]
             isOneToOne: false
@@ -3524,14 +3318,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "loyalty_analytics_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "loyalty_analytics_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -3663,14 +3450,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "loyalty_events_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "loyalty_events_crew_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -3914,14 +3694,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "payg_ledger_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       payg_topups: {
         Row: {
@@ -3991,14 +3764,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "payg_topups_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       payg_wallets: {
         Row: {
@@ -4035,14 +3801,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "payg_wallets_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: true
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       platform_settings: {
         Row: {
@@ -4227,14 +3986,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "pos_parse_failures_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "pos_parse_failures_raw_receipt_id_fkey"
             columns: ["raw_receipt_id"]
             isOneToOne: false
@@ -4332,14 +4084,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "pos_receipts_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "pos_receipts_claimed_by_tab_id_fkey"
             columns: ["claimed_by_tab_id"]
             isOneToOne: false
@@ -4430,14 +4175,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "print_jobs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "print_jobs_matched_tab_id_fkey"
             columns: ["matched_tab_id"]
             isOneToOne: false
@@ -4509,14 +4247,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "printer_drivers_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       products: {
         Row: {
@@ -4580,14 +4311,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "products_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "products_supplier_id_fkey"
             columns: ["supplier_id"]
             isOneToOne: false
@@ -4640,14 +4364,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "promo_campaign_venues_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "promo_campaign_venues_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
@@ -4797,14 +4514,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "promotion_redemptions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "promotion_redemptions_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
@@ -4917,14 +4627,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "promotions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       push_subscriptions: {
         Row: {
@@ -4979,14 +4682,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "push_subscriptions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       receipt_parse_usage: {
         Row: {
@@ -5026,14 +4722,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "receipt_parse_usage_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       receipt_parsing_templates: {
         Row: {
@@ -5094,14 +4783,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "receipt_parsing_templates_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       receipt_template_assignments: {
         Row: {
@@ -5141,14 +4823,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "receipt_template_assignments_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       receipt_template_samples: {
         Row: {
@@ -5296,14 +4971,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "role_audit_log_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       scheduled_promo_sends: {
         Row: {
@@ -5358,14 +5026,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "scheduled_promo_sends_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "scheduled_promo_sends_promotion_id_fkey"
             columns: ["promotion_id"]
             isOneToOne: false
@@ -5545,14 +5206,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "shift_postings_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "shift_postings_created_by_fkey"
             columns: ["created_by"]
             isOneToOne: false
@@ -5629,14 +5283,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "shifts_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "shifts_created_by_fkey"
             columns: ["created_by"]
             isOneToOne: false
@@ -5768,14 +5415,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "signup_subscriptions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "signup_subscriptions_invoice_id_fkey"
             columns: ["invoice_id"]
             isOneToOne: false
@@ -5828,14 +5468,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "slideshow_images_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       staff_role_permissions: {
         Row: {
@@ -5875,14 +5508,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "staff_role_permissions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       suppliers: {
         Row: {
@@ -6414,14 +6040,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "tabs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "tabs_current_staff_id_fkey"
             columns: ["current_crew_id"]
             isOneToOne: false
@@ -6530,14 +6149,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "template_learning_events_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "template_learning_events_raw_receipt_id_fkey"
             columns: ["raw_receipt_id"]
             isOneToOne: false
@@ -6587,14 +6199,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "trial_notification_log_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "trial_notification_log_signup_id_fkey"
             columns: ["signup_id"]
             isOneToOne: false
@@ -6641,14 +6246,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "user_bar_permissions_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       user_bar_preferences: {
         Row: {
@@ -6691,14 +6289,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "user_bar_preferences_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       user_bars: {
         Row: {
@@ -6753,14 +6344,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "user_bars_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       user_devices: {
         Row: {
@@ -6856,14 +6440,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_badge_discounts_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       venue_crew_metrics: {
         Row: {
@@ -6906,14 +6483,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_crew_metrics_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: true
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       venue_customer_refs: {
         Row: {
@@ -6959,14 +6529,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_customer_refs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       venue_discount_settings_archive: {
         Row: {
@@ -7003,14 +6566,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_discount_settings_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: true
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       venue_notifications: {
         Row: {
@@ -7083,14 +6639,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_notifications_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "venue_notifications_recipient_crew_id_fkey"
             columns: ["recipient_crew_id"]
             isOneToOne: false
@@ -7267,14 +6816,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "venue_visit_tracking_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       venue_visit_tracking_legacy: {
         Row: {
@@ -7338,14 +6880,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "print_jobs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       tab_balances: {
         Row: {
@@ -7373,14 +6908,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "tabs_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       telegram_messages_with_tabs: {
         Row: {
@@ -7538,14 +7066,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "shifts_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-          {
+                    {
             foreignKeyName: "shifts_staff_member_id_fkey"
             columns: ["crew_member_id"]
             isOneToOne: false
@@ -7607,14 +7128,7 @@ export type Database = {
             referencedRelation: "telegram_messages_with_tabs"
             referencedColumns: ["bar_id"]
           },
-          {
-            foreignKeyName: "shift_postings_bar_id_fkey"
-            columns: ["bar_id"]
-            isOneToOne: false
-            referencedRelation: "venue_authority_summary"
-            referencedColumns: ["id"]
-          },
-        ]
+                  ]
       }
       v_staff_public_profile: {
         Row: {
@@ -7680,58 +7194,6 @@ export type Database = {
           total_shifts_completed?: number | null
           total_tips_received?: number | null
           user_id?: string | null
-        }
-        Relationships: []
-      }
-      venue_authority_summary: {
-        Row: {
-          authority_configured_at: string | null
-          authority_mode:
-            | Database["public"]["Enums"]["authority_mode_enum"]
-            | null
-          configuration_description: string | null
-          id: string | null
-          mode_last_changed_at: string | null
-          name: string | null
-          onboarding_completed: boolean | null
-          pos_integration_enabled: boolean | null
-          printer_required: boolean | null
-          slug: string | null
-          venue_mode: Database["public"]["Enums"]["venue_mode_enum"] | null
-          workflow_description: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          authority_configured_at?: string | null
-          authority_mode?:
-            | Database["public"]["Enums"]["authority_mode_enum"]
-            | null
-          configuration_description?: never
-          id?: string | null
-          mode_last_changed_at?: string | null
-          name?: string | null
-          onboarding_completed?: boolean | null
-          pos_integration_enabled?: boolean | null
-          printer_required?: boolean | null
-          slug?: string | null
-          venue_mode?: Database["public"]["Enums"]["venue_mode_enum"] | null
-          workflow_description?: never
-        }
-        Update: {
-          authority_configured_at?: string | null
-          authority_mode?:
-            | Database["public"]["Enums"]["authority_mode_enum"]
-            | null
-          configuration_description?: never
-          id?: string | null
-          mode_last_changed_at?: string | null
-          name?: string | null
-          onboarding_completed?: boolean | null
-          pos_integration_enabled?: boolean | null
-          printer_required?: boolean | null
-          slug?: string | null
-          venue_mode?: Database["public"]["Enums"]["venue_mode_enum"] | null
-          workflow_description?: never
         }
         Relationships: []
       }
@@ -8241,7 +7703,6 @@ export type Database = {
         | "completed"
         | "failed"
         | "cancelled"
-      venue_mode_enum: "core" | "growth"
       venue_type_enum: "bar" | "restaurant" | "club" | "hotel" | "other"
     }
     CompositeTypes: {
@@ -8380,7 +7841,6 @@ export const Constants = {
         "failed",
         "cancelled",
       ],
-      venue_mode_enum: ["core", "growth"],
       venue_type_enum: ["bar", "restaurant", "club", "hotel", "other"],
     },
   },
