@@ -6300,6 +6300,8 @@ export type Database = {
           id: string
           invited_by: string | null
           is_key_staff: boolean
+          job_title: string | null
+          phone: string | null
           profile_photo_url: string | null
           role: string
           user_id: string
@@ -6313,6 +6315,8 @@ export type Database = {
           id?: string
           invited_by?: string | null
           is_key_staff?: boolean
+          job_title?: string | null
+          phone?: string | null
           profile_photo_url?: string | null
           role?: string
           user_id: string
@@ -6325,6 +6329,8 @@ export type Database = {
           id?: string
           invited_by?: string | null
           is_key_staff?: boolean
+          job_title?: string | null
+          phone?: string | null
           profile_photo_url?: string | null
           role?: string
           user_id?: string

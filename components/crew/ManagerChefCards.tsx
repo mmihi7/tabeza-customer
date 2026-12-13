@@ -2,8 +2,9 @@
 
 // KeyStaffCards — the venue's key staff (name + title + photo) shown on the
 // "Connecting to <venue>" confirm step before the tab opens. Managed in
-// tabeza-staff Settings → Users, plan-limited (Core = 3, Growth = 12), and
-// separate from the crew marketplace and login-access staff.
+// tabeza-staff Settings → Users ("Shown to guests" switch), plan-limited by
+// venue_plans.max_guest_staff (Core = 1, Growth = 3, PAYG = 3, Max = 99) — a
+// guest-visible limit of its own, separate from the plan's staff seats.
 //
 // Renders whatever the venue has configured (dynamic count), with an
 // initial-letter avatar as the fallback when no photo is uploaded.
