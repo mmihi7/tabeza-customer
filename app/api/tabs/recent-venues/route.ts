@@ -29,7 +29,7 @@ const result = await getCachedOrFetch(cacheKey, CACHE_TTL_S, async () => {
 
         let query = db
           .from('tabs')
-          .select('bar_id, opened_at, bars(id, name, slug, venue_type)')
+          .select('bar_id, opened_at, bars(id, name, slug, venue_type, logo_url)')
           .order('opened_at', { ascending: false })
           .limit(50);
 

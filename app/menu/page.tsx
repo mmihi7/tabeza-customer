@@ -2942,6 +2942,13 @@ return [...barProducts].sort((a, b) => {
                   title={`About ${barName}`}
                   aria-label={`About ${barName}`}
                 >
+                  {tab?.bar?.logo_url ? (
+                    <img
+                      src={tab.bar.logo_url}
+                      alt=""
+                      style={{ width: 20, height: 20, borderRadius: 5, objectFit: 'cover' }}
+                    />
+                  ) : null}
                   {barName}
                   <Info size={12} />
                 </button>

@@ -124,6 +124,7 @@ function ConsentContent() {
     slug: string
     name: string
     category?: string
+    logo_url?: string | null
   } | null>(null)
   const [identityMode, setIdentityMode] = useState<'named' | 'nickname' | 'anonymous'>('named')
   const [wizardNickname, setWizardNickname] = useState('')
@@ -465,7 +466,7 @@ function ConsentContent() {
       
       const { data: bar, error: barError } = await (supabase as any)
         .from('bars')
-          .select('id, name, active, location, slug, latitude, longitude, timezone, location_check_enabled, business_hours_mode, business_hours_simple, business_hours_advanced, business_24_hours')
+          .select('id, name, active, location, slug, latitude, longitude, timezone, location_check_enabled, business_hours_mode, business_hours_simple, business_hours_advanced, business_24_hours, logo_url')
         .eq('slug', slug)
         .maybeSingle();
 
@@ -505,7 +506,7 @@ function ConsentContent() {
 
       // Always route through the wizard — set selectedVenue and go to Identity step.
       // Existing tab / overdue / business-hours checks still run first (below).
-      setSelectedVenue({ id: bar.id, slug, name: bar.name || 'Bar' });
+      setSelectedVenue({ id: bar.id, slug, name: bar.name || 'Bar', logo_url: bar.logo_url ?? null });
 
       // Existing tab / business-hours checks BEFORE showing the consent form.
       try {
@@ -1215,6 +1216,7 @@ function ConsentContent() {
       <StepConfirm
         venueName={selectedVenue.name}
         venueMeta={selectedVenue.category ?? ''}
+        venueLogo={selectedVenue.logo_url ?? null}
         barId={barId}
         identityLabel={identityLabel}
         onConfirm={handleStartTab}

@@ -18,7 +18,7 @@ interface StepHomeProps {
     email?: string
     user_metadata?: { first_name?: string; full_name?: string }
   } | null
-  onVenueSelected: (venue: { id: string; slug: string; name: string; category?: string }) => void
+  onVenueSelected: (venue: { id: string; slug: string; name: string; category?: string; logo_url?: string | null }) => void
   onScan: () => void
   onCodeSubmit: (slug: string) => void
   onOverdueTab: (tab: any) => void
@@ -29,6 +29,7 @@ interface RecentVenue {
   slug: string
   name: string
   category?: string
+  logo_url?: string | null
   tabCount: number        // total tabs at this venue (for per-venue tier)
   weeklyVisits: number    // visits in past 7 days (for VisitFrequencyDots)
   isSaved?: boolean       // whether this venue is in saved places
@@ -143,6 +144,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                 slug: s.bar.slug,
                 name: s.bar.name,
                 category: s.bar.city || undefined,
+                logo_url: s.bar.logoUrl ?? s.bar.logo_url ?? null,
                 tabCount: 0,
                 weeklyVisits: 0,
                 isSaved: true,
@@ -170,6 +172,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                 slug: bar.slug,
                 name: bar.name,
                 category: bar.category,
+                logo_url: bar.logo_url ?? null,
                 tabCount: 0,
                 weeklyVisits: 0,
                 isSaved: savedBarIds.has(bar.id),
@@ -371,6 +374,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                       slug: venue.slug,
                       name: venue.name,
                       category: venue.category,
+                      logo_url: venue.logo_url ?? null,
                     })
                   }
                   style={{
@@ -394,8 +398,16 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                   }
                   aria-label={`Connect to ${venue.name}`}
                 >
-                  {/* Left: venue name + saved indicator */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  {/* Left: venue logo, name + saved indicator */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                    {venue.logo_url ? (
+                      <img
+                        src={venue.logo_url}
+                        alt=""
+                        style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }}
+                      />
+                    ) : null}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', minWidth: 0 }}>
                     <span
                       style={{
                         fontFamily: "'Montserrat', sans-serif",
@@ -409,6 +421,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                     <span style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '0.75rem', color: 'var(--muted)' }}>
                       {venue.isSaved && 'Saved'}
                     </span>
+                    </div>
                   </div>
 
                   {/* Right: save toggle only (no visit dots here) */}
@@ -455,6 +468,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                       slug: venue.slug,
                       name: venue.name,
                       category: venue.category,
+                      logo_url: venue.logo_url ?? null,
                     })
                   }
                   style={{
@@ -478,7 +492,15 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                   }
                   aria-label={`Connect to ${venue.name}`}
                 >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                    {venue.logo_url ? (
+                      <img
+                        src={venue.logo_url}
+                        alt=""
+                        style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }}
+                      />
+                    ) : null}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', minWidth: 0 }}>
                     <span
                       style={{
                         fontFamily: "'Montserrat', sans-serif",
@@ -494,6 +516,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                         ? `${venue.tabCount} visit${venue.tabCount !== 1 ? 's' : ''}`
                         : venue.category}
                     </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">

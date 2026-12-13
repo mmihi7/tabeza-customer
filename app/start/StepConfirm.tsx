@@ -7,6 +7,7 @@ import ManagerChefCards from '@/components/crew/ManagerChefCards'
 interface StepConfirmProps {
   venueName: string
   venueMeta: string        // e.g. "Table 7 - Nairobi CBD"
+  venueLogo?: string | null // venue logo_url, shown in the venue card
   barId: string | null     // venue id — feeds the manager / supervisor / chef cards
   identityLabel: string    // "Amara W." | "The Phantom" | "Anonymous"
   onConfirm: () => void
@@ -18,6 +19,7 @@ interface StepConfirmProps {
 export default function StepConfirm({
   venueName,
   venueMeta,
+  venueLogo,
   barId,
   identityLabel,
   onConfirm,
@@ -70,12 +72,21 @@ export default function StepConfirm({
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
+            overflow: 'hidden',
           }}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
+          {venueLogo ? (
+            <img
+              src={venueLogo}
+              alt={venueName}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          ) : (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          )}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: '0.9375rem', color: 'var(--cream)', marginBottom: '0.125rem' }}>
