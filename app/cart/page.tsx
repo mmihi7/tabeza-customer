@@ -4,7 +4,6 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Plus, Minus, CheckCircle } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
@@ -129,23 +128,25 @@ export default function CartPage() {
         };
       });
 
-      // Fix: Type assertion inside the insert method
-      const { data: order, error } = await supabase
-        .from('tab_orders')
-        .insert({
-          tab_id: currentTab.id,
+      // Orders are created through the API route so the service-role client can
+      // validate the tab and the venue's ordering settings. A direct browser
+      // INSERT meant `anon` could write orders into any tab id.
+      const orderResponse = await fetch(`/api/tabs/${currentTab.id}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           items: orderItems,
           total: cartTotal,
-          status: 'pending',
-          initiated_by: 'customer'  // 👈 Customer-initiated order
-        } as any)  // ✅ CORRECT: Type assertion is inside the insert()
-        .select()
-        .single();
+          initiated_by: 'customer',
+        }),
+      });
 
-      if (error) {
-        console.error('❌ Order error:', error);
-        throw error;
+      if (!orderResponse.ok) {
+        const failure = await orderResponse.json().catch(() => ({}));
+        throw new Error(failure.error || 'Failed to create order');
       }
+
+      const { order } = await orderResponse.json();
 
       console.log('✅ Customer order created:', order);
 

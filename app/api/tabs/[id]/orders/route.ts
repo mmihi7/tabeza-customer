@@ -13,7 +13,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { createServiceRoleClient } from '@/lib/supabase';
+import { createServiceRoleClient, getUserFromRequest } from '@/lib/supabase';
 import { publishEvent } from '@/lib/pubsub';
 import { orderPlacementLimiter, applyRateLimit } from '@/lib/ratelimit';
 import { assertPlanWritable } from '@/lib/services/plan-gate';
@@ -91,9 +91,26 @@ export async function POST(
       if (!gate.ok) return gate.response!;
     }
 
+    // `initiated_by` decides whether the venue's customer-ordering switch applies,
+    // so it cannot be taken from the request body: a caller could send
+    // initiated_by:'staff' to place orders at a venue that has turned customer
+    // ordering off. Only a verified member of THIS venue may act as staff.
+    const claimedStaff = initiated_by === 'staff';
+    const caller = claimedStaff ? await getUserFromRequest(request) : null;
+    let initiator: 'customer' | 'staff' = 'customer';
+    if (caller && tab) {
+      const { data: membership } = await supabase
+        .from('user_bars')
+        .select('id')
+        .eq('user_id', caller.id)
+        .eq('bar_id', tab.bar_id)
+        .maybeSingle();
+      if (membership) initiator = 'staff';
+    }
+
     // Customer ordering is venue-controlled (issue 5):
     // if the venue disabled customer ordering, only staff-initiated orders are allowed.
-    if (initiated_by !== 'staff' && tab) {
+    if (initiator !== 'staff' && tab) {
       // new venue columns not yet in generated types — cast for now
       const { data: bar } = await (supabase
         .from('bars')
@@ -118,7 +135,7 @@ export async function POST(
         items,
         total,
         status: 'pending',
-        initiated_by,
+        initiated_by: initiator,
       })
       .select()
       .single();
@@ -134,7 +151,7 @@ export async function POST(
       orderId: order.id,
       total,
       itemCount: items?.length ?? 0,
-      initiatedBy: initiated_by,
+      initiatedBy: initiator,
     });
 
     return NextResponse.json({ order }, { status: 201 });

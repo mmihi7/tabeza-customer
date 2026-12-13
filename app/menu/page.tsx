@@ -244,13 +244,15 @@ export default function MenuPage() {
   const sendWaiterAlert = useCallback(async () => {
     try {
       if (tab?.id) {
-        await supabase.from('tab_telegram_messages').insert({
-          tab_id: tab.id,
-          message: 'Customer needs assistance',
-          initiated_by: 'customer',
-          customer_name: displayName,
-          status: 'pending',
-        } as any);
+        const response = await fetch(`/api/tabs/${tab.id}/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: 'Customer needs assistance',
+            customer_name: displayName,
+          }),
+        });
+        if (!response.ok) throw new Error('Failed to send alert');
         pushLog('alert');
       }
       showToast({
@@ -2642,59 +2644,23 @@ export default function MenuPage() {
         length: messageInput.trim().length
       });
       
-      const { error: contextError } = await (supabase as any).rpc('set_bar_context', { p_bar_id: tab.bar_id });
-      
-      if (contextError) {
-        console.warn('⚠️ Failed to set bar context:', contextError);
+      // Sent through the API route: the browser key cannot write messages for a
+      // tab it does not own, and the tab's existence is checked server-side.
+      const response = await fetch(`/api/tabs/${tab.id}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: messageInput.trim(),
+          customer_name: displayName,
+        }),
+      });
+
+      if (!response.ok) {
+        const failure = await response.json().catch(() => ({}));
+        throw new Error(failure.error || 'Failed to send message');
       }
-      
-      const { data, error: functionError } = await (supabase as any).rpc(
-        'create_telegram_message',
-        {
-          p_tab_id: tab.id,
-          p_message: messageInput.trim(),
-          p_initiated_by: 'customer',
-          p_metadata: {
-            type: 'general',
-            urgency: 'normal',
-            character_count: messageInput.trim().length,
-            platform: 'customer-web'
-          }
-        }
-      );
-      
-      if (functionError) {
-        console.warn('⚠️ Function failed, trying direct insert:', functionError);
-        
-        const { data: insertData, error: insertError } = await supabase
-          .from('tab_telegram_messages')
-          .insert({
-            tab_id: tab.id,
-            message: messageInput.trim(),
-            order_type: 'telegram',
-            status: 'pending',
-            message_metadata: {
-              type: 'general',
-              urgency: 'normal',
-              character_count: messageInput.trim().length,
-              platform: 'customer-web'
-            },
-            customer_notified: true,
-            customer_notified_at: new Date().toISOString(),
-            initiated_by: 'customer'
-          })
-          .select()
-          .single();
-        
-        if (insertError) {
-          console.error('❌ Direct insert failed:', insertError);
-          throw insertError;
-        }
-        
-        console.log('✅ Message sent via direct insert:', insertData);
-      } else {
-        console.log('✅ Message sent via function:', data);
-      }
+
+      console.log('✅ Message sent');
       
       setMessageInput('');
       setShowMessageModal(false);

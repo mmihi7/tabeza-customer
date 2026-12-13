@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Send, Clock, CheckCircle, AlertCircle, MessageCircle, User, ChevronLeft } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
 
 interface MessagePanelProps {
   isOpen: boolean;
@@ -47,25 +46,19 @@ export default function MessagePanel({ isOpen, onClose, tabId, initialMessages, 
     setSendingMessage(true);
     
     try {
-      const { error: insertError } = await supabase
-        .from('tab_telegram_messages')
-        .insert({
-          tab_id: tabId,
+      // Server-side insert: the publishable key cannot write into arbitrary tabs.
+      const response = await fetch(`/api/tabs/${tabId}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           message: messageInput.trim(),
-          order_type: 'telegram',
-          status: 'pending',
-          message_metadata: {
-            type: 'general',
-            urgency: 'normal',
-            character_count: messageInput.trim().length,
-            platform: 'customer-web'
-          },
-          customer_notified: true,
-          customer_notified_at: new Date().toISOString(),
-          initiated_by: 'customer'
-        } as any);
+        }),
+      });
 
-      if (insertError) throw insertError;
+      if (!response.ok) {
+        const failure = await response.json().catch(() => ({}));
+        throw new Error(failure.error || 'Failed to send message');
+      }
       
       // Clear input
       setMessageInput('');
