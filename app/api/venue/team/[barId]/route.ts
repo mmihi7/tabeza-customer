@@ -60,8 +60,14 @@ export async function GET(
       console.error('[venue/team] key staff error:', keyStaffError.message)
     }
 
+    // Guests only ever see people with a photo. The database enforces this on
+    // write; filtering here means a legacy row can never slip through either.
+    const visibleKeyStaff = (keyStaffRows ?? []).filter((s: any) =>
+      String(s.profile_photo_url ?? '').trim()
+    )
+
     const keyStaff = await Promise.all(
-      (keyStaffRows ?? []).map(async (s: any, index: number) => {
+      visibleKeyStaff.map(async (s: any, index: number) => {
         let name = String(s.display_name ?? '').trim()
         if (!name) {
           // No venue-local name — seed one from the account's email so guests
