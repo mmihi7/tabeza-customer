@@ -60,8 +60,8 @@ export async function GET(
       console.error('[venue/team] key staff error:', keyStaffError.message)
     }
 
-    // Guests only ever see people with a photo. The database enforces this on
-    // write; filtering here means a legacy row can never slip through either.
+    // Guests only see people the venue has flagged, and only with a photo —
+    // an initials-only card is never shown to a customer.
     const visibleKeyStaff = (keyStaffRows ?? []).filter((s: any) =>
       String(s.profile_photo_url ?? '').trim()
     )
