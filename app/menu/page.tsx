@@ -3747,11 +3747,11 @@ return [...barProducts].sort((a, b) => {
                                 className="flex flex-col overflow-hidden rounded-xl active:scale-95 transition-transform text-left"
                                 style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)' }}
                               >
-                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
+                                <div className="w-full overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
-                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-contain" style={{ objectFit: 'contain' }} />
+                                    <img src={imageUrl} alt={bp.product?.name} className="block w-full h-auto" loading="lazy" />
                                   ) : (
-                                    <div className="w-full h-full flex items-center justify-center">
+                                    <div className="w-full aspect-[3/2] flex items-center justify-center">
                                       <Martini size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
                                     </div>
                                   )}
@@ -3794,11 +3794,11 @@ return [...barProducts].sort((a, b) => {
                                 className="flex flex-col overflow-hidden rounded-xl active:scale-95 transition-transform text-left"
                                 style={{ backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.08)' }}
                               >
-                                <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
+                                <div className="w-full overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
-                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-contain" style={{ objectFit: 'contain' }} />
+                                    <img src={imageUrl} alt={bp.product?.name} className="block w-full h-auto" loading="lazy" />
                                   ) : (
-                                    <div className="w-full h-full flex items-center justify-center">
+                                    <div className="w-full aspect-[3/2] flex items-center justify-center">
                                       <Package size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
                                     </div>
                                   )}
