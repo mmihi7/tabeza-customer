@@ -31,7 +31,7 @@ export async function GET(
       console.error('[venue/reviews] read failed:', error.message)
       return NextResponse.json({
         reviews: [],
-        summary: { average: 0, count: 0 },
+        summary: { average: 0, count: 0, likes: 0, reviews: 0 },
         unavailable: true,
       })
     }
@@ -58,7 +58,13 @@ export async function GET(
 
     return NextResponse.json({
       reviews,
-      summary: { average: Math.round(average * 10) / 10, count },
+      summary: {
+        average: Math.round(average * 10) / 10,
+        count,
+        // total people who liked/rated the venue vs. those who also wrote a review
+        likes: count,
+        reviews: reviews.length,
+      },
     })
   } catch (err) {
     console.error('[venue/reviews] unhandled:', err)

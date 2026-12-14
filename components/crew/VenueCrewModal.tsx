@@ -72,7 +72,7 @@ export default function VenueCrewModal({
 
   // Customer reviews of the venue (About sheet).
   const [reviews, setReviews] = useState<Array<{ id: string; rating: number; comment: string; name: string; created_at: string }>>([])
-  const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0 })
+  const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0, likes: 0, reviews: 0 })
   const [reviewsLoading, setReviewsLoading] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [myRating, setMyRating] = useState(0)
@@ -117,7 +117,7 @@ export default function VenueCrewModal({
   const loadReviews = useCallback(async () => {
     if (!barId) {
       setReviews([])
-      setReviewSummary({ average: 0, count: 0 })
+      setReviewSummary({ average: 0, count: 0, likes: 0, reviews: 0 })
       return
     }
     setReviewsLoading(true)
@@ -125,13 +125,16 @@ export default function VenueCrewModal({
       const res = await fetch(`/api/venue/reviews/${encodeURIComponent(barId)}`)
       const data = await res.json().catch(() => ({}))
       setReviews(Array.isArray(data?.reviews) ? data.reviews : [])
+      const summaryCount = Number(data?.summary?.count) || 0
       setReviewSummary({
         average: Number(data?.summary?.average) || 0,
-        count: Number(data?.summary?.count) || 0,
+        count: summaryCount,
+        likes: Number(data?.summary?.likes) || summaryCount,
+        reviews: Number(data?.summary?.reviews) || 0,
       })
     } catch {
       setReviews([])
-      setReviewSummary({ average: 0, count: 0 })
+      setReviewSummary({ average: 0, count: 0, likes: 0, reviews: 0 })
     } finally {
       setReviewsLoading(false)
     }
@@ -401,7 +404,7 @@ export default function VenueCrewModal({
                       {reviewSummary.average.toFixed(1)}
                     </span>
                     <span style={{ fontSize: '0.72rem', color: 'rgba(0,0,0,0.5)' }}>
-                      ({reviewSummary.count} review{reviewSummary.count === 1 ? '' : 's'})
+                      {reviewSummary.likes} like{reviewSummary.likes === 1 ? '' : 's'} · {reviewSummary.reviews} review{reviewSummary.reviews === 1 ? '' : 's'}
                     </span>
                   </div>
                 ) : (
