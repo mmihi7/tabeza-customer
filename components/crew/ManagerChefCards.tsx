@@ -58,7 +58,7 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
           color: 'var(--muted)',
-          marginBottom: '0.4rem',
+          marginBottom: '0.6rem',
         }}
       >
         The people looking after you
@@ -67,66 +67,63 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
         style={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: '0.625rem',
+          gap: '1rem',
+          alignItems: 'flex-start',
         }}
       >
-      {staff.map((s) => {
-        const initial = (s.name || '?').trim().charAt(0).toUpperCase()
-        return (
-          <div
-            key={s.id}
-            style={{
-              flex: '1 1 92px',
-              minWidth: 84,
-              maxWidth: 140,
-              border: '1px solid var(--border)',
-              background: 'var(--amber-pale)',
-              borderRadius: '0.5rem',
-              padding: '0.75rem 0.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '0.45rem',
-            }}
-          >
+        {staff.map((s) => {
+          const initial = (s.name || '?').trim().charAt(0).toUpperCase()
+          return (
             <div
+              key={s.id}
               style={{
-                width: 44,
-                height: 44,
-                borderRadius: '50%',
-                flexShrink: 0,
-                overflow: 'hidden',
-                background: 'var(--fill-2)',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--accent-text)',
-                fontSize: '1.1rem',
-                fontWeight: 700,
+                width: 84,
+                textAlign: 'center',
+                flexShrink: 0,
               }}
             >
-              {s.photo_url ? (
-                <img
-                  src={s.photo_url}
-                  alt={s.name}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              ) : (
-                <span aria-hidden="true">{initial}</span>
-              )}
-            </div>
-
-            <div style={{ width: '100%', minWidth: 0, textAlign: 'center' }}>
+              <div
+                style={{
+                  width: 68,
+                  height: 68,
+                  borderRadius: '50%',
+                  flexShrink: 0,
+                  overflow: 'hidden',
+                  background: 'radial-gradient(circle at 35% 30%, rgba(0,0,0,0.12), rgba(0,0,0,0.04))',
+                  border: '3px solid rgba(0,0,0,0.18)',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--accent-text)',
+                  fontSize: '1.25rem',
+                  fontWeight: 700,
+                }}
+              >
+                {s.photo_url ? (
+                  <img
+                    src={s.photo_url}
+                    alt={s.name}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                ) : (
+                  <span aria-hidden="true">{initial}</span>
+                )}
+              </div>
               <p
                 style={{
                   fontFamily: "'Montserrat', sans-serif",
-                  fontSize: '0.8125rem',
-                  fontWeight: 700,
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
                   color: 'var(--cream)',
+                  marginTop: '0.4rem',
+                  maxWidth: '100%',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
-                  marginBottom: '0.1rem',
                 }}
               >
                 {s.name}
@@ -135,11 +132,13 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
                 <p
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: '0.625rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.08em',
+                    fontSize: '0.6rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.03em',
                     textTransform: 'uppercase',
                     color: 'var(--accent-text)',
+                    marginTop: '0.1rem',
+                    maxWidth: '100%',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -149,9 +148,8 @@ export default function ManagerChefCards({ barId }: KeyStaffCardsProps) {
                 </p>
               ) : null}
             </div>
-          </div>
-        )
-      })}
+          )
+        })}
       </div>
     </div>
   )

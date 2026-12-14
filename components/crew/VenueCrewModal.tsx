@@ -79,7 +79,6 @@ export default function VenueCrewModal({
   onRate,
 }: VenueCrewModalProps) {
   const [isVisible, setIsVisible] = useState(false)
-  const [team, setTeam] = useState<VenueTeamMember[]>([])
   const [keyStaff, setKeyStaff] = useState<VenueKeyStaff[]>([])
   const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState<VenueTeamMember | null>(null)
@@ -120,17 +119,18 @@ export default function VenueCrewModal({
 
   const loadTeam = useCallback(async () => {
     if (!barId) {
-      setTeam([])
+      setKeyStaff([])
       return
     }
     setLoading(true)
     try {
+      // Guests only see the venue's key staff. The waiter assigned to this
+      // tab comes from the tab itself (assignedCrew), never the whole roster.
       const res = await fetch(`/api/venue/team/${encodeURIComponent(barId)}`)
-      const data = await res.json().catch(() => ({ team: [], keyStaff: [] }))
-      setTeam((data.team ?? []) as VenueTeamMember[])
+      const data = await res.json().catch(() => ({ keyStaff: [] }))
       setKeyStaff((data.keyStaff ?? []) as VenueKeyStaff[])
     } catch {
-      setTeam([])
+      setKeyStaff([])
     } finally {
       setLoading(false)
     }
@@ -167,29 +167,19 @@ export default function VenueCrewModal({
     if (isOpen) loadReviews()
   }, [isOpen, loadReviews])
 
-  // Build the display list: assigned waiter first, then the venue roster.
+  // Guests only ever see the venue's key staff plus the waiter assigned to
+  // their own tab — never the venue's full crew roster.
   const members = useCallback((): VenueTeamMember[] => {
-    const list: VenueTeamMember[] = []
-    if (assignedMember) {
-      list.push({ ...assignedMember })
-    }
-    const seen = new Set(list.map((m) => m.id))
-    for (const m of team) {
-      if (!seen.has(m.id)) {
-        seen.add(m.id)
-        list.push(m)
-      }
-    }
-    return list
+    return assignedMember ? [{ ...assignedMember }] : []
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [team, assignedMember?.id])
+  }, [assignedMember?.id])
 
   useEffect(() => {
     if (isOpen) {
       const list = members()
       setSelected((prev) => prev && list.some((m) => m.id === prev.id) ? prev : (list[0] ?? null))
     }
-  }, [isOpen, team]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isOpen, assignedMember?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!isOpen) {
@@ -280,51 +270,48 @@ export default function VenueCrewModal({
             </div>
           ) : (
             <>
-              {keyStaff.length > 0 && (
-                <div style={{ paddingTop: '1.1rem' }}>
-                  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.45)', margin: '0 0 0.5rem' }}>
-                    Key staff
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    {keyStaff.map((s) => (
-                      <div
-                        key={s.id}
-                        style={{
-                          display: 'flex', alignItems: 'center', gap: '0.5rem',
-                          background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.10)',
-                          borderRadius: '0.75rem', padding: '0.4rem 0.7rem 0.4rem 0.4rem',
-                        }}
-                      >
-                        <div style={{
-                          width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', flexShrink: 0,
-                          background: 'rgba(0,0,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        }}>
-                          {s.photo_url ? (
-                            <img src={s.photo_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                          ) : (
-                            <User size={16} style={{ color: 'rgba(0,0,0,0.4)' }} />
-                          )}
-                        </div>
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#000000', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 130 }}>
-                            {s.name}
-                          </div>
-                          {s.title && (
-                            <div style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--amber, #f59e0b)' }}>
-                              {s.title}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+              {/* Bubbles — the venue's key staff and, when one is assigned to
+                  this customer's tab, their waiter. Same bubble style for
+                  everyone: round avatar, centred name below, role below. */}
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start', padding: '1.25rem 0 0.5rem' }}>
+                {keyStaff.map((s) => (
+                  <div
+                    key={`key-${s.id}`}
+                    style={{
+                      display: 'flex', flexDirection: 'column', alignItems: 'center',
+                      width: 84, textAlign: 'center', flexShrink: 0,
+                    }}
+                  >
+                    <div style={{
+                      width: 68, height: 68, borderRadius: '50%', overflow: 'hidden',
+                      background: 'radial-gradient(circle at 35% 30%, rgba(0,0,0,0.12), rgba(0,0,0,0.04))',
+                      border: '3px solid rgba(0,0,0,0.18)',
+                      boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      {s.photo_url ? (
+                        <img src={s.photo_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (
+                        <User size={26} style={{ color: 'rgba(0,0,0,0.4)' }} />
+                      )}
+                    </div>
+                    <span style={{
+                      marginTop: '0.4rem', fontSize: '0.72rem', fontWeight: 600, color: '#000000',
+                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
+                    }}>
+                      {s.name}
+                    </span>
+                    {s.title && (
+                      <span style={{
+                        fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em',
+                        color: 'var(--amber, #f59e0b)', marginTop: '0.1rem',
+                        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
+                      }}>
+                        {s.title}
+                      </span>
+                    )}
                   </div>
-                </div>
-              )}
-
-              {list.length > 0 && (
-              <>
-              {/* Bubbles */}
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', padding: '1.25rem 0 0.5rem' }}>
+                ))}
                 {list.map((m) => {
                   const photo = m.face_thumbnail_url || m.face_photo_url
                   const isSel = sel?.id === m.id
@@ -335,6 +322,7 @@ export default function VenueCrewModal({
                       style={{
                         display: 'flex', flexDirection: 'column', alignItems: 'center',
                         width: 84, background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+                        textAlign: 'center', flexShrink: 0,
                       }}
                     >
                       <div style={{
@@ -367,6 +355,8 @@ export default function VenueCrewModal({
                 })}
               </div>
 
+              {sel && (
+                <>
               {/* Selected detail + actions */}
               {sel && (
                 <div style={{
@@ -461,7 +451,7 @@ export default function VenueCrewModal({
                   )}
                 </div>
               )}
-              </>
+                </>
               )}
             </>
           )}
