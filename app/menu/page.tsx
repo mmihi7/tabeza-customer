@@ -1096,6 +1096,37 @@ export default function MenuPage() {
     }
   }, [tab?.id]);
 
+  // Poll orders while the menu is visible. Customer-side realtime on tab_orders
+  // relied on anon SELECT, which was revoked for security; API polling is what
+  // delivers staff-initiated orders (Send to Tab) to the customer promptly.
+  useEffect(() => {
+    if (!tab?.id) return;
+    let alive = true;
+    const refreshOrders = async () => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'visible') return;
+      try {
+        const res = await fetch(`/api/tabs/${tab.id}/orders`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json().catch(() => null);
+        if (alive && Array.isArray(data?.orders)) setOrders(data.orders);
+      } catch {
+        /* transient network error - next tick will retry */
+      }
+    };
+    const timer = setInterval(refreshOrders, 8000);
+    const onWake = () => {
+      if (document.visibilityState === 'visible') refreshOrders();
+    };
+    document.addEventListener('visibilitychange', onWake);
+    window.addEventListener('focus', onWake);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onWake);
+      window.removeEventListener('focus', onWake);
+    };
+  }, [tab?.id]);
+
   // Set up real-time subscriptions
   const realtimeConfigs = useMemo(() => {
     if (!tab?.id) return [];

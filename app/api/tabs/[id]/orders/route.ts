@@ -208,6 +208,41 @@ export async function PATCH(
       return NextResponse.json({ error: 'Failed to update order' }, { status: 500 });
     }
 
+    // Keep the linked POS receipt and print job in step with the customer's
+    // decision: accept -> receipt leaves the venue list (processed);
+    // decline -> receipt goes back to the venue's unmatched list.
+    try {
+      const { data: posReceipt } = await (supabase as any)
+        .from('pos_receipts')
+        .select('id, print_job_id')
+        .eq('order_id', orderId)
+        .eq('claimed_by_tab_id', tabId)
+        .maybeSingle();
+
+      if (posReceipt) {
+        await (supabase as any)
+          .from('pos_receipts')
+          .update({ status })
+          .eq('id', posReceipt.id);
+
+        if (posReceipt.print_job_id) {
+          if (status === 'confirmed') {
+            await supabase
+              .from('print_jobs')
+              .update({ status: 'processed', processed_at: new Date().toISOString() })
+              .eq('id', posReceipt.print_job_id);
+          } else {
+            await supabase
+              .from('print_jobs')
+              .update({ status: 'no_match', matched_tab_id: null, processed_at: null })
+              .eq('id', posReceipt.print_job_id);
+          }
+        }
+      }
+    } catch (syncErr) {
+      console.error('[orders PATCH] receipt sync failed (non-fatal):', syncErr);
+    }
+
     // Publish cross-app event: order confirmed or cancelled
     await publishEvent('orders', status === 'confirmed' ? 'confirmed' : 'cancelled', {
       tabId,
