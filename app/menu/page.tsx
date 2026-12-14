@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation';
 import { ShoppingCart, Plus, Search, X, CreditCard, Clock, CheckCircle, Minus, User, UserCog, ThumbsUp, ChevronDown, ChevronUp, Eye, EyeOff, Phone, CreditCardIcon, DollarSign, MessageCircle, Send, AlertCircle, FileText, ZoomIn, ZoomOut, Maximize2, Package,
   Coffee, Utensils, Pizza, Sandwich, Cookie, IceCream, Apple, Beef, Fish, Wine, Beer, Sunrise, Sunset, Moon, Star, Heart, Flame, Zap, Droplets, Leaf, Wheat, Milk, Egg, ChefHat, Cake, Candy, Popcorn, IceCream2, Glasses, Martini, LayoutGrid, UtensilsCrossed,
-  Bell, LogIn, UserCheck, Settings, Gift, Tag, Info } from 'lucide-react';
+  Bell, LogIn, UserCheck, Settings, Gift, Tag, Bookmark } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { formatCurrency } from '@/lib/formatUtils';
 import { useVibrate } from '@/hooks/useVibrate';
@@ -297,14 +297,17 @@ export default function MenuPage() {
 
   // Tip / rate any crew member surfaced in the venue crew modal (manager, chef,
   // assigned waiter…). Reuses the same API routes as the tab-level flows.
-  const sendTipTo = useCallback(async (crew: { id: string; display_name: string }, amount: number) => {
+  const sendTipTo = useCallback(async (crew: { id: string; display_name: string; kind?: 'crew' | 'key_staff' }, amount: number) => {
     if (!tab?.id) return;
     const { data: sessionData } = await supabase.auth.getSession();
     const accessToken = sessionData.session?.access_token;
+    const recipient = crew.kind === 'key_staff'
+      ? { key_staff_id: crew.id }
+      : { crew_member_id: crew.id };
     const res = await fetch('/api/crew/tip', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken || ''}` },
-      body: JSON.stringify({ crew_member_id: crew.id, tab_id: tab.id, amount }),
+      body: JSON.stringify({ ...recipient, tab_id: tab.id, amount }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to process tip');
@@ -2958,20 +2961,30 @@ return [...barProducts].sort((a, b) => {
                   onClick={toggleFavorite}
                   className="p-1 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
                   title={isFavorited ? 'Remove from saved' : 'Save this place'}
+                  aria-label={isFavorited ? 'Remove from saved' : 'Save this place'}
                 >
-                  <Star
+                  <Bookmark
                     size={20}
                     fill={isFavorited ? '#FFD700' : 'transparent'}
                     stroke={isFavorited ? '#FFD700' : '#fff'}
                     strokeWidth={2}
                   />
                 </button>
-                {/* Venue name opens the About sheet (team, key staff, reviews). */}
+                {/* Like your visit — opens the key staff & reviews sheet. */}
+                <button
+                  onClick={() => setShowCrewModal(true)}
+                  className="p-1 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+                  title="Like your visit"
+                  aria-label="Like your visit"
+                >
+                  <Heart size={20} stroke="#fff" strokeWidth={2} fill="transparent" />
+                </button>
+                {/* Venue name also opens the key staff & reviews sheet. */}
                 <button
                   onClick={() => setShowCrewModal(true)}
                   className="text-xs text-white text-opacity-90 hover:text-opacity-100 transition-colors inline-flex items-center gap-1"
-                  title={`About ${barName}`}
-                  aria-label={`About ${barName}`}
+                  title={barName}
+                  aria-label={barName}
                 >
                   {tab?.bar?.logo_url ? (
                     <img
@@ -2981,7 +2994,6 @@ return [...barProducts].sort((a, b) => {
                     />
                   ) : null}
                   {barName}
-                  <Info size={12} />
                 </button>
                 {selectedTable && (
                   <>
@@ -4736,7 +4748,6 @@ return [...barProducts].sort((a, b) => {
       tabId={tab?.id}
       assignedCrew={crewMember}
       onTip={sendTipTo}
-      onRate={rateCrewMember}
     />
 
     <ReceiptModal

@@ -13,10 +13,13 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json()
-  const { crew_member_id, tab_id, amount } = body
+  const { crew_member_id, key_staff_id, tab_id, amount } = body
 
-  if (!crew_member_id || !tab_id || !amount) {
-    return NextResponse.json({ error: 'Missing required fields: crew_member_id, tab_id, amount' }, { status: 400 })
+  if ((!crew_member_id && !key_staff_id) || !tab_id || !amount) {
+    return NextResponse.json({ error: 'Missing required fields: crew_member_id or key_staff_id, tab_id, amount' }, { status: 400 })
+  }
+  if (crew_member_id && key_staff_id) {
+    return NextResponse.json({ error: 'Provide either crew_member_id or key_staff_id, not both' }, { status: 400 })
   }
 
   if (typeof amount !== 'number' || amount <= 0) {
@@ -44,23 +47,46 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Tab not found' }, { status: 404 })
   }
 
-  const { data: crew, error: crewError } = await supabase
-    .from('crew_members')
-    .select('id')
-    .eq('id', crew_member_id)
-    .single()
+  let crewPhone = ''
+  let staffId: string | null = null
 
-  if (crewError || !crew) {
-    return NextResponse.json({ error: 'Crew member not found' }, { status: 404 })
+  if (key_staff_id) {
+    // Key staff are venue staff accounts (user_bars, is_key_staff = true).
+    const { data: staff, error: staffError } = await supabase
+      .from('user_bars')
+      .select('id, bar_id, is_key_staff, phone')
+      .eq('id', key_staff_id)
+      .eq('bar_id', tab.bar_id)
+      .eq('is_key_staff', true)
+      .maybeSingle()
+
+    if (staffError || !staff) {
+      return NextResponse.json({ error: 'Key staff member not found' }, { status: 404 })
+    }
+    staffId = (staff as any).id
+    crewPhone = typeof (staff as any).phone === 'string' ? (staff as any).phone : ''
+  } else {
+    const { data: crew, error: crewError } = await supabase
+      .from('crew_members')
+      .select('id, phone_number')
+      .eq('id', crew_member_id)
+      .single()
+
+    if (crewError || !crew) {
+      return NextResponse.json({ error: 'Crew member not found' }, { status: 404 })
+    }
+    crewPhone = typeof (crew as any).phone_number === 'string' ? (crew as any).phone_number : ''
   }
 
   const { data: tipRecord, error: tipError } = await (supabase as any)
     .from('crew_tips')
     .insert({
       customer_id: customer.id,
-      crew_member_id,
+      crew_member_id: crew_member_id || null,
+      key_staff_id: staffId,
       tab_id,
       amount,
+      mpesa_phone_number: typeof body.mpesa_phone_number === 'string' && body.mpesa_phone_number ? body.mpesa_phone_number : crewPhone,
       status: 'pending',
     })
     .select()
@@ -71,11 +97,12 @@ export async function POST(req: NextRequest) {
   }
 
   // TODO: Integrate actual M-Pesa STK push here.
-  // For now mark completed immediately so the flow is testable end-to-end.
+  // For now mark confirmed immediately so the flow is testable end-to-end.
+  // ('confirmed' is the crew_tips status the triggers and loyalty engine expect.)
   const { error: updateError } = await (supabase as any)
     .from('crew_tips')
     .update({
-      status: 'completed',
+      status: 'confirmed',
       confirmed_at: new Date().toISOString(),
     })
     .eq('id', tipRecord.id)
@@ -87,7 +114,7 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    tip: { ...tipRecord, status: 'completed' },
+    tip: { ...tipRecord, status: 'confirmed' },
     message: 'Tip processed successfully',
   })
 }

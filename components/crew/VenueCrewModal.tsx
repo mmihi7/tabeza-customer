@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { X, User, Star, Heart, ExternalLink, Users, Gift } from 'lucide-react'
-import CrewRatingModal from './CrewRatingModal'
-import CrewProfileView from './CrewProfileView'
+import { X, User, Star, Users } from 'lucide-react'
 import CrewTipButton from './CrewTipButton'
 import VenueReviewModal from '@/components/venue/VenueReviewModal'
 import type { CrewMember } from './CrewAvatar'
@@ -32,7 +30,7 @@ export interface VenueTeamMember {
 interface VenueCrewModalProps {
   isOpen: boolean
   onClose: () => void
-  /** Current venue. Used to fetch the venue's crew roster. */
+  /** Current venue. Used to fetch the venue's key staff. */
   barId?: string | null
   /** Venue display name for the sheet header. */
   venueName?: string
@@ -40,32 +38,21 @@ interface VenueCrewModalProps {
   tabId?: string | null
   /** The crew member currently assigned to this customer's tab. */
   assignedCrew?: CrewMember | null
-  /** Tip a crew member — provided by the menu page (tab context). */
-  onTip?: (crew: { id: string; display_name: string }, amount: number) => Promise<void>
-  /** Rate/comment a crew member — provided by the menu page (tab context). */
-  onRate?: (crew: { id: string; display_name: string }, rating: number, comment?: string) => Promise<void>
+  /** Tip a key staff member or the assigned waiter — provided by the menu page. */
+  onTip?: (
+    crew: { id: string; display_name: string; kind: 'crew' | 'key_staff' },
+    amount: number,
+  ) => Promise<void>
 }
 
-const ROLE_LABEL: Record<string, string> = {
-  assigned: 'Your waiter',
-  manager: 'Manager',
-  supervisor: 'Supervisor',
-  chef: 'Chef',
-  waiter: 'Waiter',
-  bartender: 'Bartender',
-  captain: 'Captain',
-  host: 'Host',
-}
-
-const ROLE_COLOR: Record<string, string> = {
-  assigned: '#22c55e',
-  manager: '#FFB300',
-  supervisor: '#2dd4bf',
-  chef: '#f97316',
-  waiter: '#22c55e',
-  bartender: '#38bdf8',
-  captain: '#a78bfa',
-  host: '#f472b6',
+interface TipTarget {
+  key: string
+  id: string
+  kind: 'crew' | 'key_staff'
+  display_name: string
+  role_label: string
+  photo_url: string | null
+  accent: string
 }
 
 export default function VenueCrewModal({
@@ -76,15 +63,11 @@ export default function VenueCrewModal({
   tabId,
   assignedCrew,
   onTip,
-  onRate,
 }: VenueCrewModalProps) {
   const [isVisible, setIsVisible] = useState(false)
   const [keyStaff, setKeyStaff] = useState<VenueKeyStaff[]>([])
   const [loading, setLoading] = useState(false)
-  const [selected, setSelected] = useState<VenueTeamMember | null>(null)
-  const [ratingCrew, setRatingCrew] = useState<VenueTeamMember | null>(null)
-  const [profileCrewId, setProfileCrewId] = useState<string | null>(null)
-  const [showTip, setShowTip] = useState(false)
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
 
   // Customer reviews of the venue (About sheet).
   const [reviews, setReviews] = useState<Array<{ id: string; rating: number; comment: string; name: string; created_at: string }>>([])
@@ -103,19 +86,6 @@ export default function VenueCrewModal({
     }
     setIsVisible(false)
   }, [isOpen])
-
-  const assignedMember: VenueTeamMember | null = assignedCrew
-    ? {
-        id: assignedCrew.id,
-        role: 'assigned',
-        display_name: assignedCrew.display_name,
-        face_photo_url: assignedCrew.face_photo_url,
-        face_thumbnail_url: assignedCrew.face_thumbnail_url,
-        total_likes: assignedCrew.total_likes,
-        total_shifts_completed: assignedCrew.total_shifts_completed,
-        performance_score: assignedCrew.performance_score,
-      }
-    : null
 
   const loadTeam = useCallback(async () => {
     if (!barId) {
@@ -167,36 +137,41 @@ export default function VenueCrewModal({
     if (isOpen) loadReviews()
   }, [isOpen, loadReviews])
 
-  // Guests only ever see the venue's key staff plus the waiter assigned to
-  // their own tab — never the venue's full crew roster.
-  const members = useCallback((): VenueTeamMember[] => {
-    return assignedMember ? [{ ...assignedMember }] : []
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [assignedMember?.id])
-
-  useEffect(() => {
-    if (isOpen) {
-      const list = members()
-      setSelected((prev) => prev && list.some((m) => m.id === prev.id) ? prev : (list[0] ?? null))
-    }
-  }, [isOpen, assignedMember?.id]) // eslint-disable-line react-hooks/exhaustive-deps
-
   useEffect(() => {
     if (!isOpen) {
-      setShowTip(false)
-      setRatingCrew(null)
-      setProfileCrewId(null)
+      setSelectedKey(null)
       setReviewOpen(false)
     }
   }, [isOpen])
 
   if (!isOpen) return null
 
-  const list = members()
-  const hasAnyone = list.length > 0 || keyStaff.length > 0
-  const sel = selected && list.some((m) => m.id === selected.id) ? selected : (list[0] ?? null)
+  // Key staff first, then the waiter assigned to this customer's tab (if any).
+  const targets: TipTarget[] = [
+    ...keyStaff.map((s) => ({
+      key: `key-${s.id}`,
+      id: s.id,
+      kind: 'key_staff' as const,
+      display_name: s.name,
+      role_label: s.title,
+      photo_url: s.photo_url,
+      accent: '#FFB300',
+    })),
+    ...(assignedCrew
+      ? [{
+          key: `crew-${assignedCrew.id}`,
+          id: assignedCrew.id,
+          kind: 'crew' as const,
+          display_name: assignedCrew.display_name,
+          role_label: 'Your waiter',
+          photo_url: assignedCrew.face_thumbnail_url || assignedCrew.face_photo_url || null,
+          accent: '#22c55e',
+        }]
+      : []),
+  ]
 
-  const roleColor = (m: VenueTeamMember) => ROLE_COLOR[m.role] || ROLE_COLOR.waiter
+  const selected = selectedKey ? targets.find((t) => t.key === selectedKey) ?? null : null
+  const hasAnyone = targets.length > 0
 
   return (
     <div
@@ -237,88 +212,46 @@ export default function VenueCrewModal({
         </button>
 
         <div style={{ padding: '0.25rem 1.25rem 1.75rem' }}>
-          {/* Title */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+          {/* Title — venue name only */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
             <Users size={18} style={{ color: 'var(--amber, #f59e0b)' }} />
             <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--cream, #fff)', margin: 0 }}>
-              About {venueName || 'this venue'}
+              {venueName || 'this venue'}
             </h3>
           </div>
-          <p style={{ fontSize: '0.8rem', color: 'rgba(0,0,0,0.55)', margin: 0 }}>
-            Key staff, your assigned waiter, and what other customers say.
-          </p>
 
-          {loading && list.length === 0 ? (
+          {loading && !hasAnyone ? (
             <p style={{ textAlign: 'center', color: 'rgba(0,0,0,0.5)', padding: '2rem 0', fontSize: '0.85rem' }}>
               Loading…
             </p>
           ) : !hasAnyone ? (
-            <div style={{ textAlign: 'center', padding: '2rem 0.5rem' }}>
+            <div style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
               <div style={{
                 width: 64, height: 64, borderRadius: '50%', margin: '0 auto 0.875rem',
                 background: 'rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <Users size={28} style={{ color: 'rgba(0,0,0,0.35)' }} />
               </div>
-              <p style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--cream, #fff)', marginBottom: '0.25rem' }}>
-                Meet the team, soon
-              </p>
-              <p style={{ fontSize: '0.8rem', color: 'rgba(0,0,0,0.5)', lineHeight: 1.5 }}>
-                {venueName || 'This venue'} is setting up its crew. When your waiter, manager and
-                kitchen join, they’ll appear here so you can thank them.
+              <p style={{ fontSize: '0.85rem', color: 'rgba(0,0,0,0.5)', lineHeight: 1.5 }}>
+                No key staff to show yet.
               </p>
             </div>
           ) : (
             <>
-              {/* Bubbles — the venue's key staff and, when one is assigned to
-                  this customer's tab, their waiter. Same bubble style for
-                  everyone: round avatar, centred name below, role below. */}
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start', padding: '1.25rem 0 0.5rem' }}>
-                {keyStaff.map((s) => (
-                  <div
-                    key={`key-${s.id}`}
-                    style={{
-                      display: 'flex', flexDirection: 'column', alignItems: 'center',
-                      width: 84, textAlign: 'center', flexShrink: 0,
-                    }}
-                  >
-                    <div style={{
-                      width: 68, height: 68, borderRadius: '50%', overflow: 'hidden',
-                      background: 'radial-gradient(circle at 35% 30%, rgba(0,0,0,0.12), rgba(0,0,0,0.04))',
-                      border: '3px solid rgba(0,0,0,0.18)',
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      {s.photo_url ? (
-                        <img src={s.photo_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : (
-                        <User size={26} style={{ color: 'rgba(0,0,0,0.4)' }} />
-                      )}
-                    </div>
-                    <span style={{
-                      marginTop: '0.4rem', fontSize: '0.72rem', fontWeight: 600, color: '#000000',
-                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
-                    }}>
-                      {s.name}
-                    </span>
-                    {s.title && (
-                      <span style={{
-                        fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em',
-                        color: 'var(--amber, #f59e0b)', marginTop: '0.1rem',
-                        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
-                      }}>
-                        {s.title}
-                      </span>
-                    )}
-                  </div>
-                ))}
-                {list.map((m) => {
-                  const photo = m.face_thumbnail_url || m.face_photo_url
-                  const isSel = sel?.id === m.id
+              <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.45)', margin: '0 0 0.75rem' }}>
+                Key staff
+              </p>
+
+              {/* Bubbles — same style for everyone: round avatar, centred
+                  name below, role below. Tap a person to tip them. */}
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start', padding: '0.25rem 0 0.5rem' }}>
+                {targets.map((t) => {
+                  const isSel = selected?.key === t.key
                   return (
                     <button
-                      key={m.id}
-                      onClick={() => { setSelected(m); setShowTip(false) }}
+                      key={t.key}
+                      type="button"
+                      onClick={() => setSelectedKey(isSel ? null : t.key)}
                       style={{
                         display: 'flex', flexDirection: 'column', alignItems: 'center',
                         width: 84, background: 'none', border: 'none', cursor: 'pointer', padding: 0,
@@ -328,12 +261,12 @@ export default function VenueCrewModal({
                       <div style={{
                         width: 68, height: 68, borderRadius: '50%', overflow: 'hidden',
                         background: 'radial-gradient(circle at 35% 30%, rgba(0,0,0,0.12), rgba(0,0,0,0.04))',
-                        border: `3px solid ${isSel ? roleColor(m) : 'rgba(0,0,0,0.18)'}`,
-                        boxShadow: isSel ? `0 4px 16px ${roleColor(m)}55` : '0 2px 8px rgba(0,0,0,0.3)',
+                        border: `3px solid ${isSel ? t.accent : 'rgba(0,0,0,0.18)'}`,
+                        boxShadow: isSel ? `0 4px 16px ${t.accent}55` : '0 2px 8px rgba(0,0,0,0.3)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                       }}>
-                        {photo ? (
-                          <img src={photo} alt={m.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        {t.photo_url ? (
+                          <img src={t.photo_url} alt={t.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (
                           <User size={26} style={{ color: 'rgba(0,0,0,0.4)' }} />
                         )}
@@ -342,116 +275,50 @@ export default function VenueCrewModal({
                         marginTop: '0.4rem', fontSize: '0.72rem', fontWeight: 600, color: '#000000',
                         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
                       }}>
-                        {m.display_name}
+                        {t.display_name}
                       </span>
-                      <span style={{
-                        fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em',
-                        color: roleColor(m), marginTop: '0.1rem',
-                      }}>
-                        {ROLE_LABEL[m.role] || m.role}
-                      </span>
+                      {t.role_label && (
+                        <span style={{
+                          fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em',
+                          color: t.accent, marginTop: '0.1rem',
+                          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
+                        }}>
+                          {t.role_label}
+                        </span>
+                      )}
                     </button>
                   )
                 })}
               </div>
 
-              {sel && (
-                <>
-              {/* Selected detail + actions */}
-              {sel && (
+              {/* Tip panel for the tapped person */}
+              {selected && (
                 <div style={{
-                  marginTop: '1rem',
+                  marginTop: '0.75rem',
                   background: 'rgba(0,0,0,0.04)',
                   border: '1px solid rgba(0,0,0,0.10)',
                   borderRadius: '1rem',
                   padding: '1rem',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#000000' }}>{sel.display_name}</div>
+                  <div style={{ marginBottom: '0.75rem' }}>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#000000' }}>{selected.display_name}</div>
+                    {selected.role_label && (
                       <div style={{ fontSize: '0.72rem', color: 'rgba(0,0,0,0.55)', textTransform: 'capitalize' }}>
-                        {ROLE_LABEL[sel.role] || sel.role}
-                        {sel.role === 'assigned' ? ' — serving you right now' : ` at ${venueName || 'this venue'}`}
+                        {selected.role_label}
                       </div>
-                      {(sel.total_shifts_completed != null || sel.performance_score != null) && (
-                        <div style={{ fontSize: '0.7rem', color: 'rgba(0,0,0,0.5)', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                          {sel.performance_score != null && (
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
-                              <Star size={11} style={{ color: '#FFB300', fill: '#FFB300' }} /> {sel.performance_score.toFixed(1)}
-                            </span>
-                          )}
-                          {sel.total_shifts_completed != null && sel.total_shifts_completed > 0 && (
-                            <span>{sel.total_shifts_completed} shifts</span>
-                          )}
-                          {sel.total_likes != null && sel.total_likes > 0 && (
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
-                              <Heart size={11} style={{ color: '#f87171', fill: '#f87171' }} /> {sel.total_likes}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    <button
-                      onClick={() => setProfileCrewId(sel.id)}
-                      style={{
-                        display: 'flex', alignItems: 'center', gap: '0.3rem', flexShrink: 0,
-                        padding: '0.4rem 0.7rem', borderRadius: '0.5rem',
-                        background: 'rgba(0,0,0,0.07)', border: '1px solid rgba(0,0,0,0.14)',
-                        color: '#000000', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer',
-                      }}
-                    >
-                      <ExternalLink size={12} /> Profile
-                    </button>
+                    )}
                   </div>
-
-                  {sel.bio && (
-                    <p style={{ fontSize: '0.8rem', color: 'rgba(0,0,0,0.6)', lineHeight: 1.5, margin: '0.75rem 0 0' }}>
-                      {sel.bio}
-                    </p>
-                  )}
-
-                  <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.875rem' }}>
-                    <button
-                      onClick={() => setShowTip(v => !v)}
-                      style={{
-                        flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem',
-                        padding: '0.6rem', borderRadius: '0.6rem',
-                        background: showTip ? 'var(--amber, #f59e0b)' : 'rgba(0,0,0,0.07)',
-                        border: '1px solid rgba(0,0,0,0.12)',
-                        color: '#000000', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer',
-                      }}
-                    >
-                      <Gift size={14} /> {showTip ? 'Close tip' : 'Send tip'}
-                    </button>
-                    <button
-                      onClick={() => setRatingCrew(sel)}
-                      style={{
-                        flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem',
-                        padding: '0.6rem', borderRadius: '0.6rem',
-                        background: 'var(--amber, #f59e0b)',
-                        border: 'none', color: '#000000', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer',
-                      }}
-                    >
-                      <Star size={14} /> Rate & review
-                    </button>
-                  </div>
-
-                  {showTip && onTip && (
-                    <div style={{ marginTop: '0.75rem' }}>
-                      <CrewTipButton
-                        crewName={sel.display_name}
-                        onTip={(amount) => onTip({ id: sel.id, display_name: sel.display_name }, amount)}
-                      />
-                    </div>
-                  )}
-                  {showTip && !onTip && (
-                    <p style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'rgba(0,0,0,0.5)' }}>
+                  {onTip ? (
+                    <CrewTipButton
+                      crewName={selected.display_name}
+                      onTip={(amount) => onTip({ id: selected.id, display_name: selected.display_name, kind: selected.kind }, amount)}
+                    />
+                  ) : (
+                    <p style={{ fontSize: '0.75rem', color: 'rgba(0,0,0,0.5)', margin: 0 }}>
                       Tipping is available once your tab is open.
                     </p>
                   )}
                 </div>
-              )}
-                </>
               )}
             </>
           )}
@@ -540,27 +407,6 @@ export default function VenueCrewModal({
           </div>
         </div>
       </div>
-
-      {/* Nested interaction overlays */}
-      {ratingCrew && onRate && (
-        <CrewRatingModal
-          isOpen
-          onClose={() => setRatingCrew(null)}
-          crewName={ratingCrew.display_name}
-          onSubmit={async (rating, comment) => {
-            await onRate({ id: ratingCrew.id, display_name: ratingCrew.display_name }, rating, comment)
-            setRatingCrew(null)
-          }}
-        />
-      )}
-
-      {profileCrewId && (
-        <CrewProfileView
-          isOpen
-          onClose={() => setProfileCrewId(null)}
-          crewId={profileCrewId}
-        />
-      )}
 
       {barId && (
         <VenueReviewModal

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { getDeviceId } from '@/lib/device-identity'
 import VisitFrequencyDots from '@/components/onboarding/VisitFrequencyDots'
-import { Star, AlertCircle } from 'lucide-react'
+import { Bookmark, AlertCircle } from 'lucide-react'
 import { formatCurrency } from '@/lib/formatUtils'
 import { usePlatformSettings } from '@/hooks/usePlatformSettings'
 
@@ -438,7 +438,7 @@ export default function StepHome({ user, onVenueSelected, onScan, onCodeSubmit, 
                     }}
                     title={venue.isSaved ? 'Remove from saved' : 'Save this place'}
                   >
-                    <Star
+                    <Bookmark
                       size={16}
                       fill={venue.isSaved ? '#FFD700' : 'transparent'}
                       stroke={venue.isSaved ? '#FFD700' : '#a0a0a0'}
