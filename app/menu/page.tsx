@@ -3247,7 +3247,7 @@ return [...barProducts].sort((a, b) => {
       {/* Promo notices live in the Activity Log below; the Promo button opens the modal. */}
       
       {/* Activity Log — shown across all menu plans */}
-      <div ref={promoRef} className="px-4 mb-4">
+      <div ref={promoRef} className="px-4 pt-6 mb-4">
           <div className="mb-3">
             <h2 className="text-xs font-semibold" style={{ color: 'rgba(0,0,0,0.5)' }}>ACTIVITY</h2>
           </div>
@@ -3749,7 +3749,7 @@ return [...barProducts].sort((a, b) => {
                               >
                                 <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
-                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-cover" />
+                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-contain" style={{ objectFit: 'contain' }} />
                                   ) : (
                                     <div className="w-full h-full flex items-center justify-center">
                                       <Martini size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
@@ -3796,7 +3796,7 @@ return [...barProducts].sort((a, b) => {
                               >
                                 <div className="w-full aspect-[3/2] overflow-hidden" style={{ backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                   {imageUrl ? (
-                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-cover" />
+                                    <img src={imageUrl} alt={bp.product?.name} className="w-full h-full object-contain" style={{ objectFit: 'contain' }} />
                                   ) : (
                                     <div className="w-full h-full flex items-center justify-center">
                                       <Package size={32} style={{ color: 'rgba(0,0,0,0.18)' }} />
@@ -3897,12 +3897,14 @@ return [...barProducts].sort((a, b) => {
 
             <div className="flex-1 overflow-y-auto scrollbar-hide px-4 flex items-center justify-center">
               {imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt={p?.name}
-                  className="block rounded-2xl mx-auto"
-                  style={{ objectFit: 'contain', maxWidth: '100%', maxHeight: '55vh', width: 'auto', height: 'auto' }}
-                />
+                <div className="w-full overflow-hidden rounded-2xl" style={{ height: '55vh' }}>
+                  <img
+                    src={imageUrl}
+                    alt={p?.name}
+                    className="block h-full w-full"
+                    style={{ objectFit: 'contain' }}
+                  />
+                </div>
               ) : (
                 <div className="w-full aspect-[16/9] rounded-2xl flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.06)' }}>
                   {IconComponent ? <IconComponent size={64} style={{ color: 'rgba(0,0,0,0.25)' }} /> : <Package size={64} style={{ color: 'rgba(0,0,0,0.25)' }} />}
