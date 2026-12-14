@@ -207,7 +207,7 @@ export default function PrivacyPage() {
             <li>complain to the Office of the Data Protection Commissioner (ODPC), Kenya.</li>
           </ul>
           <p style={p}>
-            To exercise any of these rights, email us at <strong>privacy@tabeza.co.ke</strong>. We may need to
+            To exercise any of these rights, email us at <strong>support@tabeza.co.ke</strong>. We may need to
             verify your identity before acting. You can also complain to the ODPC at{' '}
             <strong>www.odpc.go.ke</strong>.
           </p>
@@ -234,7 +234,7 @@ export default function PrivacyPage() {
 
           <h2 style={h2}>12. Contact</h2>
           <p style={p}>
-            Privacy questions or requests: <strong>privacy@tabeza.co.ke</strong><br />
+            Privacy questions or requests: <strong>support@tabeza.co.ke</strong><br />
             General support: <strong>support@tabeza.co.ke</strong>
           </p>
         </div>

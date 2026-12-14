@@ -152,8 +152,8 @@ export default function TermsPage() {
           <h2 style={h2}>14. Contact and security disclosure</h2>
           <p style={p}>
             Questions about these Terms: <strong>support@tabeza.co.ke</strong><br />
-            Privacy requests: <strong>privacy@tabeza.co.ke</strong><br />
-            Report a security vulnerability responsibly: <strong>security@tabeza.co.ke</strong> — please do not
+            Privacy requests: <strong>support@tabeza.co.ke</strong><br />
+            Report a security vulnerability responsibly: <strong>support@tabeza.co.ke</strong> — please do not
             test or probe our systems without authorisation; we will acknowledge reports and keep your details
             confidential.
           </p>
