@@ -713,15 +713,7 @@ function ConsentContent() {
     const deviceId = await getDeviceId();
     
     try {
-      // Set bar context for RLS policies
-      const { error: contextError } = await (supabase as any)
-        .rpc('set_bar_context', { p_bar_id: barId });
-      
-      if (contextError) {
-        console.warn('⚠️ Failed to set bar context:', contextError);
-        // Continue anyway - the function might still work
-      }
-
+      // No browser RLS context needed: tab creation now runs server-side.
       // Get or create customer record for this user
       const customerId = await getCustomerId(user.id);
       console.log('👤 Customer ID for tab creation:', customerId);
@@ -739,15 +731,24 @@ function ConsentContent() {
       }
       // If null, the database function generates "Tab N"
 
-      // Use atomic tab creation function to prevent race conditions
-      // User is guaranteed to be authenticated at this point
-      const { data: result, error } = await (supabase as any)
-        .rpc('create_tab_if_not_exists', {
-          p_bar_id: barId,
-          p_device_id: deviceId,
-          p_customer_id: customerId, // Use customer_id instead of user_id
-          p_display_name: displayName,
-          p_notes: {
+      // Create/reuse the tab through the server API. The anon key no longer
+      // has EXECUTE on create_tab_if_not_exists.
+      let accessToken = '';
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        accessToken = sessionData?.session?.access_token || '';
+      } catch {}
+      const createRes = await fetch('/api/tabs/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
+        body: JSON.stringify({
+          barId,
+          deviceId,
+          displayName,
+          notes: {
             has_nickname: identityMode === 'nickname',
             identity_mode: identityMode,
             device_id: deviceId,
@@ -759,7 +760,11 @@ function ConsentContent() {
             bar_name: barName,
             created_via: 'consent_page'
           }
-        });
+        }),
+      });
+      const createPayload = await createRes.json().catch(() => null);
+      const result = createPayload?.result ?? null;
+      const error = createRes.ok ? null : { message: createPayload?.error || 'Failed to create tab' };
 
       console.log('🔍 Tab creation response:', { result, error });
 
