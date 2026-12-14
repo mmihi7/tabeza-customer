@@ -488,6 +488,7 @@ export default function MenuPage() {
   const promoRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const ordersRef = useRef<HTMLDivElement>(null);
+  const announcedStaffOrderIdsRef = useRef<Set<string>>(new Set());
   const paymentRef = useRef<HTMLDivElement>(null);
   const cartRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
@@ -1023,6 +1024,7 @@ export default function MenuPage() {
       });
 
       if (newOrder.initiated_by === 'staff' && newOrder.status === 'pending') {
+        announcedStaffOrderIdsRef.current.add(newOrder.id);
         console.log('📢 [REALTIME] New staff order requires approval:', newOrder.id);
         
         showToast({
@@ -1126,6 +1128,37 @@ export default function MenuPage() {
       window.removeEventListener('focus', onWake);
     };
   }, [tab?.id]);
+
+  // Announce pending staff orders (e.g. Send to Tab) once: on initial load and
+  // when polling discovers a new one while the customer already has the menu open.
+  useEffect(() => {
+    const fresh = orders.filter(
+      (o: any) =>
+        o?.status === 'pending' &&
+        o?.initiated_by === 'staff' &&
+        !announcedStaffOrderIdsRef.current.has(o.id)
+    );
+    if (fresh.length === 0) return;
+    fresh.forEach((o: any) => announcedStaffOrderIdsRef.current.add(o.id));
+    const order = fresh[0];
+    let items: any = order.items;
+    if (typeof items === 'string') {
+      try { items = JSON.parse(items); } catch { items = []; }
+    }
+    const summary = Array.isArray(items)
+      ? items.slice(0, 3).map((it: any) => `${it.quantity || 1}x ${it.name || 'Item'}`).join(', ')
+      : '';
+    showToast({
+      type: 'info',
+      title: 'Order awaiting your approval',
+      message: summary
+        ? `Staff added: ${summary}. Review and approve.`
+        : 'Staff added an order to your tab. Please review and approve.',
+      duration: 8000,
+    });
+    if (notificationPrefs.soundEnabled) playAcceptanceSound();
+    if (notificationPrefs.vibrationEnabled) buzz([200, 100, 200]);
+  }, [orders, showToast, playAcceptanceSound, buzz, notificationPrefs.soundEnabled, notificationPrefs.vibrationEnabled]);
 
   // Set up real-time subscriptions
   const realtimeConfigs = useMemo(() => {
@@ -3072,6 +3105,43 @@ return [...barProducts].sort((a, b) => {
           </button>
         </div>
       </div>
+
+      {/* Pending staff order banner */}
+      {pendingStaffOrders > 0 && (
+        <div className="px-4 pt-3">
+          <button
+            type="button"
+            onClick={() => ordersRef.current?.scrollIntoView({ behavior: 'smooth' })}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              textAlign: 'left',
+              borderRadius: '1rem',
+              background: '#FBBF24',
+              color: '#111827',
+              border: 'none',
+              padding: '0.875rem 1rem',
+              cursor: 'pointer',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.35)',
+            }}
+          >
+            <UserCog size={20} style={{ flexShrink: 0 }} />
+            <span style={{ flex: 1, minWidth: 0 }}>
+              <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700 }}>
+                {pendingStaffOrders === 1
+                  ? 'A staff order is waiting for your approval'
+                  : `${pendingStaffOrders} staff orders are waiting for your approval`}
+              </span>
+              <span style={{ display: 'block', fontSize: '0.72rem', opacity: 0.8 }}>
+                Tap to review and approve or reject
+              </span>
+            </span>
+            <span style={{ fontSize: '0.75rem', fontWeight: 700, whiteSpace: 'nowrap' }}>Review →</span>
+          </button>
+        </div>
+      )}
 
       {/* Bottom navigation — fixed icon bar */}
       <nav
