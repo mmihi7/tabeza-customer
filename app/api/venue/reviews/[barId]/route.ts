@@ -23,7 +23,7 @@ export async function GET(
       .select('id, rating, comment, display_name, is_anonymous, created_at')
       .eq('bar_id', barId)
       .order('created_at', { ascending: false })
-      .limit(20)
+      .limit(500)
 
     if (error) {
       // A fresh environment may not have the migration yet. The About sheet
@@ -36,17 +36,24 @@ export async function GET(
       })
     }
 
-    const reviews = (rows ?? []).map((r: any) => ({
-      id: r.id,
-      rating: Number(r.rating) || 0,
-      comment: r.comment || '',
-      name: r.is_anonymous ? 'Anonymous' : (r.display_name || 'A customer'),
-      created_at: r.created_at,
-    }))
+    const all = rows ?? []
 
-    const count = reviews.length
+    // Everyone who rates counts toward the score, but the visible review list
+    // only shows people who wrote something — rating-only likes stay silent.
+    const reviews = all
+      .filter((r: any) => typeof r.comment === 'string' && r.comment.trim().length > 0)
+      .slice(0, 20)
+      .map((r: any) => ({
+        id: r.id,
+        rating: Number(r.rating) || 0,
+        comment: r.comment || '',
+        name: r.is_anonymous ? 'Anonymous' : (r.display_name || 'A customer'),
+        created_at: r.created_at,
+      }))
+
+    const count = all.length
     const average = count > 0
-      ? reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / count
+      ? all.reduce((sum: number, r: any) => sum + (Number(r.rating) || 0), 0) / count
       : 0
 
     return NextResponse.json({
