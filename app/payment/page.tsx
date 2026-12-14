@@ -61,14 +61,14 @@ export default function PaymentPage() {
 
   const verifyTabStatus = async (tabId: string) => {
     try {
-      const { data: fullTab, error } = await (supabase as any)
-        .from('tabs')
-        .select('*, bar:bars(id, name)')
-        .eq('id', tabId)
-        .single();
+      let fullTab: any = null;
+      try {
+        const res = await fetch(`/api/tabs/${tabId}`, { cache: 'no-store' });
+        if (res.ok) fullTab = (await res.json()).tab;
+      } catch {}
 
-      if (error || !fullTab) {
-        console.error('Tab not found or error:', error);
+      if (!fullTab) {
+        console.error('Tab not found or error');
         sessionStorage.removeItem('currentTab');
         router.push('/');
         return;

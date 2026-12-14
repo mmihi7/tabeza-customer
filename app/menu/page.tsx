@@ -1136,13 +1136,14 @@ export default function MenuPage() {
             
             if (!supabase) return;
             
-            const { data: fullTab, error } = await supabase
-              .from('tabs')
-              .select('*, bar:bars(id, name, location)')
-              .eq('id', tab.id)
-              .maybeSingle();
-            
-            if (!error && fullTab) {
+            // Server-side fetch: the anon key no longer has SELECT on tabs.
+            let fullTab: any = null;
+            try {
+              const res = await fetch(`/api/tabs/${tab.id}`, { cache: 'no-store' });
+              if (res.ok) fullTab = (await res.json()).tab;
+            } catch {}
+
+            if (fullTab) {
               setTab(fullTab as Tab);
               setBarName((fullTab as any).bar?.name || 'Bar');
               

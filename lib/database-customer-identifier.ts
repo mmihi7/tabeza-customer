@@ -3,7 +3,6 @@
  * The database IS the source of truth - local storage is just caching
  */
 
-import { supabase } from './supabase';
 
 export interface CustomerIdentifierFromDB {
   success: boolean;
@@ -22,158 +21,28 @@ export interface CustomerIdentifierFromDB {
 export async function getCustomerIdentifierFromDatabase(deviceId: string): Promise<CustomerIdentifierFromDB> {
   try {
     if (!deviceId || typeof deviceId !== 'string') {
-      return {
-        success: false,
-        error: 'Device ID is required'
-      };
+      return { success: false, error: 'Device ID is required' };
     }
 
-    console.log('🔍 Searching for tabs with device ID:', deviceId.substring(0, 12) + '...');
-
-    // Try multiple search strategies to handle different formats
-    let tabs = null;
-    let error = null;
-    let matchStrategy = 'none';
-
-    // Strategy 1: Exact prefix match (handles all formats: device_, pwa_, pwa_android_)
-    const { data: exactMatch, error: exactError } = await supabase
-      .from('tabs')
-      .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-      .like('owner_identifier', `${deviceId}_%`)
-      .in('status', ['open', 'overdue'])
-      .order('opened_at', { ascending: false })
-      .limit(1);
-
-    if (!exactError && exactMatch && exactMatch.length > 0) {
-      tabs = exactMatch;
-      matchStrategy = 'exact';
-      console.log('✅ Found tab using exact prefix match');
-    } else {
-      // Strategy 2: Try to find by device ID embedded in owner_identifier
-      // Handle cases where owner_identifier contains the device ID but not as prefix
-      const { data: embeddedMatch, error: embeddedError } = await supabase
-        .from('tabs')
-        .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-        .like('owner_identifier', `%${deviceId}%`)
-        .in('status', ['open', 'overdue'])
-        .order('opened_at', { ascending: false })
-        .limit(1);
-
-      if (!embeddedError && embeddedMatch && embeddedMatch.length > 0) {
-        tabs = embeddedMatch;
-        matchStrategy = 'embedded';
-        console.log('✅ Found tab using embedded device ID match');
-      } else {
-        // Strategy 3: Cross-format compatibility
-        // Try to match different device ID formats
-        const deviceIdParts = deviceId.split('_');
-        let alternativeSearches: string[] = [];
-        
-        if (deviceIdParts.length >= 3) {
-          const timestamp = deviceIdParts[deviceIdParts.length - 2]; // Second to last part is usually timestamp
-          const random = deviceIdParts[deviceIdParts.length - 1]; // Last part is usually random
-          
-          // Try different format combinations
-          alternativeSearches = [
-            `device_${timestamp}_${random}`,     // Standard web format
-            `pwa_${timestamp}_${random}`,        // PWA format
-            `pwa_android_${timestamp}_${random}` // Android PWA format
-          ];
-        }
-        
-        // Also try legacy timestamp matching for old format compatibility
-        if (deviceIdParts.length >= 2) {
-          const timestamp = deviceIdParts[1];
-          alternativeSearches.push(`%${timestamp}%`);
-        }
-        
-        for (const searchPattern of alternativeSearches) {
-          if (searchPattern === deviceId) continue; // Skip if same as original
-          
-          const { data: altMatch, error: altError } = await supabase
-            .from('tabs')
-            .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-            .like('owner_identifier', searchPattern.includes('%') ? searchPattern : `${searchPattern}_%`)
-            .in('status', ['open', 'overdue'])
-            .order('opened_at', { ascending: false })
-            .limit(1);
-
-          if (!altError && altMatch && altMatch.length > 0) {
-            tabs = altMatch;
-            matchStrategy = 'cross-format';
-            console.log('✅ Found tab using cross-format compatibility:', searchPattern);
-            break;
-          }
-        }
-
-        // Strategy 4: If still no match, try to find ANY open tab for this user
-        // This is a fallback for cases where device ID format changed
-        if (!tabs || tabs.length === 0) {
-          console.log('⚠️ No direct matches found, trying fallback strategies...');
-          
-          // Get the most recent open tab (this might be the user's tab)
-          const { data: fallbackMatch, error: fallbackError } = await supabase
-            .from('tabs')
-            .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-            .in('status', ['open', 'overdue'])
-            .order('opened_at', { ascending: false })
-            .limit(5); // Get a few recent tabs
-
-          if (!fallbackError && fallbackMatch && fallbackMatch.length > 0) {
-            // For now, just log this - don't automatically assign
-            console.log(`ℹ️ Found ${fallbackMatch.length} recent open tabs as potential matches`);
-            fallbackMatch.forEach((tab, index) => {
-              console.log(`   ${index + 1}. Tab #${tab.tab_number} - ${tab.owner_identifier?.substring(0, 20)}...`);
-            });
-          }
-        }
-      }
-    }
-
-    if (!tabs || tabs.length === 0) {
-      console.log('❌ No matching tabs found for device ID:', deviceId.substring(0, 12) + '...');
-      return {
-        success: false,
-        error: 'No open tab found for this device'
-      };
-    }
-
-    const tab = tabs[0];
-    
-    // The owner_identifier IS the customer identifier!
-    const customerIdentifier = tab.owner_identifier;
-    
-    // Validate that we have a customer identifier
-    if (!customerIdentifier) {
-      return {
-        success: false,
-        error: 'Tab found but missing customer identifier'
-      };
-    }
-
-    console.log('✅ Customer identifier retrieved from database:', {
-      tabId: tab.id,
-      tabNumber: tab.tab_number ?? undefined,
-      barId: tab.bar_id,
-      status: tab.status,
-      identifierLength: customerIdentifier.length,
-      matchStrategy: matchStrategy
+    const res = await fetch(`/api/tabs/identify?deviceId=${encodeURIComponent(deviceId)}`, {
+      cache: 'no-store',
     });
-
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.success) {
+      return { success: false, error: data?.error || 'No open tab found for this device' };
+    }
     return {
       success: true,
-      customerIdentifier,
-      barId: tab.bar_id ?? undefined,
-      tabNumber: tab.tab_number ?? undefined,
-      tabId: tab.id
+      customerIdentifier: data.customerIdentifier,
+      barId: data.barId,
+      tabNumber: data.tabNumber,
+      tabId: data.tabId,
     };
-
   } catch (error) {
     console.error('Failed to get customer identifier from database:', error);
-    
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Unknown database error'
+      error: error instanceof Error ? error.message : 'Unknown database error',
     };
   }
 }
@@ -353,30 +222,21 @@ export async function resolveCustomerIdentifier(): Promise<CustomerIdentifierFro
     // Fallback 2: Try to find any recent open tab (last resort)
     try {
       console.log('🔍 Trying to find any recent open tab as last resort...');
-      const { data: recentTabs, error } = await supabase
-        .from('tabs')
-        .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-        .in('status', ['open', 'overdue'])
-        .order('opened_at', { ascending: false })
-        .limit(1);
-      
-      if (!error && recentTabs && recentTabs.length > 0) {
-        const tab = recentTabs[0];
-        console.log('⚠️ Using most recent open tab as fallback - this may not be the correct user!');
-        console.log(`   Tab #${tab.tab_number} opened at ${tab.opened_at}`);
-        
+      const res = await fetch('/api/tabs/identify?recent=1', { cache: 'no-store' });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success && data.tabId) {
         return {
           success: true,
-          customerIdentifier: tab.owner_identifier ?? undefined,
-          barId: tab.bar_id ?? undefined,
-          tabNumber: tab.tab_number ?? undefined,
-          tabId: tab.id
+          customerIdentifier: data.customerIdentifier ?? undefined,
+          barId: data.barId ?? undefined,
+          tabNumber: data.tabNumber ?? undefined,
+          tabId: data.tabId,
         };
       }
     } catch (error) {
       console.error('Fallback tab search failed:', error);
     }
-    
+
     return {
       success: false,
       error: 'Device ID not found and no fallback tab available. Please refresh the page to register your device.'
@@ -431,16 +291,21 @@ export async function resolveCustomerIdentifier(): Promise<CustomerIdentifierFro
         
         console.log('🔍 Trying partial match with timestamp:', timestamp);
         
-        const { data: partialMatch, error: partialError } = await supabase
-          .from('tabs')
-          .select('id, bar_id, owner_identifier, tab_number, status, opened_at')
-          .like('owner_identifier', `%${timestamp}%`)
-          .in('status', ['open', 'overdue'])
-          .order('opened_at', { ascending: false })
-          .limit(1);
+        let tab: any = null;
+        try {
+          const res = await fetch(`/api/tabs/identify?timestamp=${encodeURIComponent(timestamp)}`, { cache: 'no-store' });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.success && data.tabId) {
+            tab = {
+              id: data.tabId,
+              bar_id: data.barId,
+              owner_identifier: data.customerIdentifier,
+              tab_number: data.tabNumber,
+            };
+          }
+        } catch {}
 
-        if (!partialError && partialMatch && partialMatch.length > 0) {
-          const tab = partialMatch[0];
+        if (tab) {
           console.log('✅ Found tab using partial timestamp match');
           console.log(`   Tab #${tab.tab_number} - ${tab.owner_identifier?.substring(0, 30)}...`);
           
