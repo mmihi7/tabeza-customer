@@ -454,6 +454,7 @@ export default function MenuPage() {
   });
 
   const [isFavorited, setIsFavorited] = useState(false);
+  const [venueRating, setVenueRating] = useState<{ average: number; count: number } | null>(null);
   const [showTableModal, setShowTableModal] = useState(false);
   const [selectedTable, setSelectedTable] = useState<number | null>(null);
   const [barTables, setBarTables] = useState<number[]>([]);
@@ -491,6 +492,9 @@ export default function MenuPage() {
   const promoRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const ordersRef = useRef<HTMLDivElement>(null);
+  const scrollToOrders = useCallback(() => {
+    ordersRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
   const announcedStaffOrderIdsRef = useRef<Set<string>>(new Set());
   const paymentRef = useRef<HTMLDivElement>(null);
   const cartRef = useRef<HTMLDivElement>(null);
@@ -1162,6 +1166,27 @@ export default function MenuPage() {
     if (notificationPrefs.soundEnabled) playAcceptanceSound();
     if (notificationPrefs.vibrationEnabled) buzz([200, 100, 200]);
   }, [orders, showToast, playAcceptanceSound, buzz, notificationPrefs.soundEnabled, notificationPrefs.vibrationEnabled]);
+
+  // Venue average rating — shown next to the venue name / like icon.
+  useEffect(() => {
+    const barId = tab?.bar?.id || (tab as any)?.bar_id;
+    if (!barId) {
+      setVenueRating(null);
+      return;
+    }
+    let cancelled = false;
+    fetch(`/api/venue/reviews/${encodeURIComponent(barId)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.summary) return;
+        setVenueRating({
+          average: Number(d.summary.average) || 0,
+          count: Number(d.summary.count) || 0,
+        });
+      })
+      .catch(() => { /* rating badge is best-effort */ });
+    return () => { cancelled = true; };
+  }, [tab?.bar?.id, (tab as any)?.bar_id]);
 
   // Set up real-time subscriptions
   const realtimeConfigs = useMemo(() => {
@@ -2970,16 +2995,7 @@ return [...barProducts].sort((a, b) => {
                     strokeWidth={2}
                   />
                 </button>
-                {/* Like your visit — opens the key staff & reviews sheet. */}
-                <button
-                  onClick={() => setShowCrewModal(true)}
-                  className="p-1 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
-                  title="Like your visit"
-                  aria-label="Like your visit"
-                >
-                  <Heart size={20} stroke="#fff" strokeWidth={2} fill="transparent" />
-                </button>
-                {/* Venue name also opens the key staff & reviews sheet. */}
+                {/* Venue name, followed by the like icon — both open the key staff & reviews sheet. */}
                 <button
                   onClick={() => setShowCrewModal(true)}
                   className="text-xs text-white text-opacity-90 hover:text-opacity-100 transition-colors inline-flex items-center gap-1"
@@ -2995,6 +3011,24 @@ return [...barProducts].sort((a, b) => {
                   ) : null}
                   {barName}
                 </button>
+                <button
+                  onClick={() => setShowCrewModal(true)}
+                  className="p-1 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+                  title="Like your visit"
+                  aria-label="Like your visit"
+                  style={{ marginLeft: '-0.35rem' }}
+                >
+                  <Heart size={16} stroke="#fff" strokeWidth={2} fill="transparent" />
+                </button>
+                {venueRating && venueRating.count > 0 && (
+                  <span
+                    className="inline-flex items-center gap-1 text-[11px] text-white text-opacity-90"
+                    title={`${venueRating.average.toFixed(1)} average rating from ${venueRating.count} like${venueRating.count === 1 ? '' : 's'}`}
+                  >
+                    <Star size={12} fill="#FFD700" stroke="#FFD700" />
+                    {venueRating.average.toFixed(1)}
+                  </span>
+                )}
                 {selectedTable && (
                   <>
                     <span className="text-xs text-white text-opacity-60">•</span>
@@ -3123,7 +3157,7 @@ return [...barProducts].sort((a, b) => {
         <div className="px-4 pt-3">
           <button
             type="button"
-            onClick={() => ordersRef.current?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={scrollToOrders}
             style={{
               width: '100%',
               display: 'flex',
@@ -3214,7 +3248,7 @@ return [...barProducts].sort((a, b) => {
           </button>
         )}
         <button
-          onClick={() => orders.length > 0 && ordersRef.current?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => orders.length > 0 && scrollToOrders()}
           disabled={orders.length === 0}
           style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
@@ -4095,7 +4129,7 @@ return [...barProducts].sort((a, b) => {
 
       {/* Orders Section */}
       {orders.length > 0 && (
-      <div ref={ordersRef} className="p-4">
+      <div ref={ordersRef} className="p-4" style={{ scrollMarginTop: '112px' }}>
         <div className="mb-3">
           <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide">ORDER HISTORY</h2>
         </div>
@@ -4255,6 +4289,9 @@ return [...barProducts].sort((a, b) => {
         </div>
       )}
       
+      {/* Scroll room so tapping Orders can bring ORDER HISTORY under the header */}
+      <div aria-hidden="true" style={{ height: '40vh' }} />
+
       {/* Pay & close — payment instructions modal */}
       {showPayInstructions && (
         <div className="fixed inset-0 z-[9999] flex items-end justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }} onClick={() => setShowPayInstructions(false)}>
@@ -4582,10 +4619,15 @@ return [...barProducts].sort((a, b) => {
               </h2>
               <button
                 onClick={() => setShowPromoModal(false)}
-                className="p-1.5 rounded-full hover:bg-white/10"
                 aria-label="Close promotions"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
+                  padding: '0.35rem 0.65rem', borderRadius: '999px',
+                  background: 'rgba(255,255,255,0.14)', border: 'none',
+                  color: '#ffffff', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer',
+                }}
               >
-                <X size={18} style={{ color: 'rgba(0,0,0,0.7)' }} />
+                <X size={16} style={{ color: '#ffffff' }} /> Close
               </button>
             </div>
 
@@ -4610,18 +4652,18 @@ return [...barProducts].sort((a, b) => {
               </div>
             ) : eligiblePromos.length === 0 ? (
               <div className="text-center py-12">
-                <Gift size={28} className="mx-auto mb-3" style={{ color: 'rgba(0,0,0,0.25)' }} />
-                <p className="text-sm" style={{ color: 'rgba(0,0,0,0.6)' }}>No active offers right now — check back soon.</p>
+                <Gift size={28} className="mx-auto mb-3" style={{ color: 'rgba(255,255,255,0.35)' }} />
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>No active offers right now — check back soon.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {eligiblePromos.map((promo: any) => (
-                  <div key={promo.id} className="rounded-xl p-4" style={{ backgroundColor: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.08)' }}>
+                  <div key={promo.id} className="rounded-xl p-4" style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-semibold text-white text-sm">{promo.name}</p>
                         {promo.description ? (
-                          <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.6)' }}>{promo.description}</p>
+                          <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.72)' }}>{promo.description}</p>
                         ) : null}
                         <p className="text-xs mt-1.5 font-medium text-amber-400">
                           <Tag size={12} className="inline mr-1" />
