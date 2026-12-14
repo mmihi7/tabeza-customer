@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { X, User, Star, Users } from 'lucide-react'
+import { X, User, Star, Users, Heart } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 import CrewTipButton from './CrewTipButton'
 import VenueReviewModal from '@/components/venue/VenueReviewModal'
 import type { CrewMember } from './CrewAvatar'
@@ -74,6 +75,9 @@ export default function VenueCrewModal({
   const [reviewSummary, setReviewSummary] = useState({ average: 0, count: 0 })
   const [reviewsLoading, setReviewsLoading] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
+  const [myRating, setMyRating] = useState(0)
+  const [quickBusy, setQuickBusy] = useState(false)
+  const [quickMessage, setQuickMessage] = useState('')
 
   useEffect(() => {
     if (isOpen) {
@@ -131,7 +135,55 @@ export default function VenueCrewModal({
     } finally {
       setReviewsLoading(false)
     }
+
+    // Signed-in customer's own rating (drives the Like / stars quick-rate UI).
+    try {
+      const { data: sessionData } = await supabase.auth.getSession()
+      const token = sessionData.session?.access_token
+      if (!token) {
+        setMyRating(0)
+        return
+      }
+      const mineRes = await fetch(`/api/venue/reviews/mine?barId=${encodeURIComponent(barId)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      if (mineRes.ok) {
+        const mine = await mineRes.json().catch(() => null)
+        setMyRating(Number(mine?.review?.rating) || 0)
+      }
+    } catch {
+      /* quick-rate state is best-effort */
+    }
   }, [barId])
+
+  // One-tap Like (5 stars) or star rating — no comment required.
+  const quickRate = useCallback(async (value: number) => {
+    if (!barId) return
+    setQuickBusy(true)
+    setQuickMessage('')
+    try {
+      const { data: sessionData } = await supabase.auth.getSession()
+      const token = sessionData.session?.access_token
+      if (!token) {
+        setQuickMessage('Please sign in to rate this venue.')
+        return
+      }
+      const res = await fetch('/api/venue/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ bar_id: barId, tab_id: tabId || undefined, rating: value }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data?.error || 'Could not save rating')
+      setMyRating(value)
+      setQuickMessage(value >= 4 ? 'Liked — thanks for your rating!' : 'Thanks for your rating!')
+      await loadReviews()
+    } catch (err: any) {
+      setQuickMessage(err?.message || 'Could not save rating')
+    } finally {
+      setQuickBusy(false)
+    }
+  }, [barId, tabId, loadReviews])
 
   useEffect(() => {
     if (isOpen) loadReviews()
@@ -141,6 +193,7 @@ export default function VenueCrewModal({
     if (!isOpen) {
       setSelectedKey(null)
       setReviewOpen(false)
+      setQuickMessage('')
     }
   }, [isOpen])
 
@@ -368,6 +421,52 @@ export default function VenueCrewModal({
                 Write a review
               </button>
             </div>
+
+            {/* One-tap Like / star rating — no comment needed */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
+              <button
+                type="button"
+                onClick={() => quickRate(5)}
+                disabled={quickBusy}
+                aria-label={myRating >= 4 ? 'Liked' : 'Like this venue'}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
+                  padding: '0.4rem 0.75rem', borderRadius: '999px',
+                  border: '1px solid rgba(0,0,0,0.12)',
+                  background: myRating >= 4 ? 'rgba(239,68,68,0.12)' : 'rgba(0,0,0,0.04)',
+                  color: myRating >= 4 ? '#dc2626' : '#000000',
+                  fontSize: '0.75rem', fontWeight: 700, cursor: quickBusy ? 'default' : 'pointer',
+                  opacity: quickBusy ? 0.6 : 1,
+                }}
+              >
+                <Heart size={14} style={{ color: myRating >= 4 ? '#dc2626' : '#000000', fill: myRating >= 4 ? '#dc2626' : 'transparent' }} />
+                {myRating >= 4 ? 'Liked' : 'Like'}
+              </button>
+              <span style={{ fontSize: '0.7rem', color: 'rgba(0,0,0,0.45)' }}>or rate</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.05rem' }}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => quickRate(n)}
+                    disabled={quickBusy}
+                    aria-label={`${n} star${n === 1 ? '' : 's'}`}
+                    style={{ background: 'none', border: 'none', padding: '0.1rem', cursor: quickBusy ? 'default' : 'pointer' }}
+                  >
+                    <Star
+                      size={20}
+                      style={{
+                        color: n <= myRating ? '#FFB300' : 'rgba(0,0,0,0.22)',
+                        fill: n <= myRating ? '#FFB300' : 'transparent',
+                      }}
+                    />
+                  </button>
+                ))}
+              </span>
+            </div>
+            {quickMessage && (
+              <p style={{ fontSize: '0.72rem', color: 'rgba(0,0,0,0.6)', margin: '0.35rem 0 0' }}>{quickMessage}</p>
+            )}
 
             {reviewsLoading && reviews.length === 0 && (
               <p style={{ fontSize: '0.78rem', color: 'rgba(0,0,0,0.5)', marginTop: '0.75rem' }}>Loading reviews…</p>

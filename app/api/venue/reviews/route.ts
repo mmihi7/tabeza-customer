@@ -33,7 +33,9 @@ export async function POST(req: NextRequest) {
   const barId = typeof body?.bar_id === 'string' ? body.bar_id : ''
   const requestedTabId = typeof body?.tab_id === 'string' ? body.tab_id : ''
   const rating = Number(body?.rating)
-  const comment = typeof body?.comment === 'string' ? body.comment.trim().slice(0, 1000) : null
+  const hasComment = typeof body?.comment === 'string'
+  const comment = hasComment ? body.comment.trim().slice(0, 1000) : null
+  const hasAnonymous = typeof body?.anonymous === 'boolean'
   const anonymous = body?.anonymous === true
 
   if (!barId) {
@@ -98,7 +100,7 @@ export async function POST(req: NextRequest) {
 
   const { data: existing } = await db
     .from('customer_venue_reviews')
-    .select('id')
+    .select('id, comment, is_anonymous')
     .eq('bar_id', barId)
     .eq('customer_id', customer.id)
     .maybeSingle()
@@ -111,9 +113,11 @@ export async function POST(req: NextRequest) {
       .from('customer_venue_reviews')
       .update({
         rating,
-        comment: comment || null,
+        // A quick rating/like omits `comment` entirely — keep any existing
+        // comment instead of wiping it.
+        comment: hasComment ? (comment || null) : (existing.comment ?? null),
         display_name: displayName,
-        is_anonymous: anonymous,
+        is_anonymous: hasAnonymous ? anonymous : Boolean(existing.is_anonymous),
         tab_id: tab?.id || null,
         updated_at: now,
       })
@@ -130,7 +134,7 @@ export async function POST(req: NextRequest) {
         customer_id: customer.id,
         tab_id: tab?.id || null,
         rating,
-        comment: comment || null,
+        comment: hasComment ? (comment || null) : null,
         display_name: displayName,
         is_anonymous: anonymous,
       })

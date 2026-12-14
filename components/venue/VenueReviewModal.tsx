@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Star, X } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 
 interface VenueReviewModalProps {
   isOpen: boolean
@@ -53,9 +54,16 @@ export default function VenueReviewModal({
     setSubmitting(true)
     setMessage('')
     try {
+      const { data: sessionData } = await supabase.auth.getSession()
+      const accessToken = sessionData.session?.access_token
+      if (!accessToken) {
+        setMessage('Please sign in to rate this venue.')
+        setSubmitting(false)
+        return
+      }
       const res = await fetch('/api/venue/reviews', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
         body: JSON.stringify({
           bar_id: barId,
           tab_id: tabId || undefined,
@@ -94,7 +102,7 @@ export default function VenueReviewModal({
               Rate {venueName}
             </h3>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.75rem', color: 'var(--muted)' }}>
-              Your review helps other customers and the venue.
+              Tap a star to rate — a comment is optional.
             </p>
           </div>
           <button
@@ -135,7 +143,7 @@ export default function VenueReviewModal({
             onChange={(e) => setComment(e.target.value)}
             maxLength={1000}
             rows={4}
-            placeholder="What stood out? Service, drinks, atmosphere…"
+            placeholder="Add a comment (optional) — service, drinks, atmosphere…"
             style={{
               width: '100%', marginTop: '0.9rem', resize: 'vertical',
               borderRadius: '0.75rem', border: '1px solid rgba(0,0,0,0.16)',
@@ -178,7 +186,7 @@ export default function VenueReviewModal({
               cursor: (submitting || saved) ? 'default' : 'pointer',
             }}
           >
-            {saved ? 'Saved' : submitting ? 'Saving…' : 'Submit review'}
+            {saved ? 'Saved' : submitting ? 'Saving…' : 'Submit rating'}
           </button>
         </div>
       </div>
