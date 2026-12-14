@@ -3719,7 +3719,7 @@ return [...barProducts].sort((a, b) => {
                               >
                                 <span className="flex-1 mr-2 min-w-0">
                                   <span className="flex items-center gap-1">
-                                    <span className="text-sm text-gray-100 font-medium truncate">
+                                    <span className="text-sm text-black font-medium truncate">
                                       {bp.product?.name}
                                     </span>
                                     {bp.is_promo && <PromoChip />}
@@ -3769,7 +3769,7 @@ return [...barProducts].sort((a, b) => {
                                   )}
                                 </div>
                                 <div className="p-3 flex flex-col gap-0.5">
-                                  <span className="text-gray-100 text-base font-medium leading-tight line-clamp-2">
+                                  <span className="text-black text-base font-medium leading-tight line-clamp-2">
                                     {bp.product?.name}
                                     {bp.is_promo && <PromoChip />}
                                   </span>
@@ -3816,7 +3816,7 @@ return [...barProducts].sort((a, b) => {
                                   )}
                                 </div>
                                 <div className="p-3 flex flex-col gap-0.5">
-                                  <span className="text-gray-100 text-base font-medium leading-tight line-clamp-2">
+                                  <span className="text-black text-base font-medium leading-tight line-clamp-2">
                                     {bp.product?.name}
                                     {bp.is_promo && <PromoChip />}
                                   </span>
