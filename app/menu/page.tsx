@@ -497,6 +497,9 @@ export default function MenuPage() {
   }, []);
   const announcedStaffOrderIdsRef = useRef<Set<string>>(new Set());
   const paymentRef = useRef<HTMLDivElement>(null);
+  const scrollToPayment = useCallback(() => {
+    paymentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
   const cartRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
 
@@ -1561,10 +1564,8 @@ export default function MenuPage() {
   }, []);
 
   const toggleCart = useCallback(() => {
-    if (paymentRef.current) {
-      paymentRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+    scrollToPayment();
+  }, [scrollToPayment]);
 
   const toggleStaticMenu = useCallback(() => {
     setShowStaticMenu(prev => !prev);
@@ -3276,7 +3277,7 @@ return [...barProducts].sort((a, b) => {
           <span style={{ fontSize: '0.62rem', fontWeight: 600 }}>Orders</span>
         </button>
         <button
-          onClick={() => balance > 0 && paymentRef.current?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => balance > 0 && scrollToPayment()}
           disabled={balance <= 0 && tabTotal <= 0}
           style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
@@ -4220,7 +4221,7 @@ return [...barProducts].sort((a, b) => {
 
       {/* Payment Section */}
       {balance > 0 && (
-        <div ref={paymentRef} className="p-4">
+        <div ref={paymentRef} className="p-4" style={{ scrollMarginTop: '112px' }}>
           <div className="mb-3">
             <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide">PAYMENT</h2>
           </div>
@@ -4290,7 +4291,7 @@ return [...barProducts].sort((a, b) => {
       )}
       
       {/* Scroll room so tapping Orders can bring ORDER HISTORY under the header */}
-      <div aria-hidden="true" style={{ height: '40vh' }} />
+      <div aria-hidden="true" style={{ height: '60vh' }} />
 
       {/* Pay & close — payment instructions modal */}
       {showPayInstructions && (
